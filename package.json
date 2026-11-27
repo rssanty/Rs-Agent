@@ -1,0 +1,77 @@
+{
+  "name": "rs-agent-ai",
+  "version": "0.3.2-beta.2",
+  "description": "Rs-Agent-Ai: agente de IA de escritorio multi-proveedor",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test",
+    "test:coverage": "node --test --experimental-test-coverage",
+    "dist": "electron-builder",
+    "dist:dir": "electron-builder --dir",
+    "selftest": "node src/main/betatester/selftest.js"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8"
+  },
+  "productName": "Rs-Agent-Ai",
+  "build": {
+    "appId": "com.rs.agentai",
+    "productName": "Rs-Agent-Ai",
+    "files": [
+      "**/*",
+      "!tests/**",
+      "!.github/**",
+      "!.agente/**",
+      "!docs/**",
+      "!security/**"
+    ],
+    "asarUnpack": [
+      "src/main/betatester/inject.js"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Development",
+      "icon": "build/icon.png"
+    },
+    "icon": "build/icon.png",
+    "deb": {
+      "depends": [
+        "libgtk-3-0",
+        "libnotify4",
+        "libnss3",
+        "libxss1",
+        "libxtst6",
+        "xdg-utils",
+        "libatspi2.0-0",
+        "libuuid1",
+        "libsecret-1-0",
+        "xdotool",
+        "imagemagick",
+        "tesseract-ocr",
+        "tesseract-ocr-spa"
+      ],
+      "recommends": [
+        "python3-gi",
+        "gir1.2-atspi-2.0",
+        "chromium-browser | chromium | google-chrome-stable"
+      ]
+    }
+  },
+  "author": "@Rs_Santi14",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=20.3"
+  },
+  "allowScripts": {
+    "electron@33.4.11": true
+  }
+}
