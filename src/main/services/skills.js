@@ -2,6 +2,7 @@
 // Skills: instrucciones reutilizables que se activan por chat.
 const fs = require('fs');
 const { skillsFile } = require('../core/paths');
+const { readJson } = require('../core/storage');
 
 const SEED = [
   { id: 'revisar', name: 'Revisor de código', cmd: 'revisar', desc: 'Revisa cambios y señala errores, estilo y riesgos.', text: 'Actúa como revisor de código: revisa el código o los cambios indicados, señala errores, problemas de estilo y riesgos, y propone correcciones concretas ordenadas por gravedad.', enabled: false },
@@ -11,8 +12,8 @@ const SEED = [
 ];
 
 function readSkills() {
-  try { const a = JSON.parse(fs.readFileSync(skillsFile(), 'utf8')); if (Array.isArray(a)) return a; } catch {}
-  return SEED;
+  const a = readJson(skillsFile(), null, 'skills.json');
+  return Array.isArray(a) ? a : SEED;
 }
 function skillsBlock(ids) {
   if (!Array.isArray(ids) || !ids.length) return '';

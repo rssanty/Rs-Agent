@@ -2,15 +2,15 @@
 // Configuración de servidores MCP (userData/mcp.json; env y cabeceras cifradas).
 const fs = require('fs');
 const { mcpFile } = require('../core/paths');
-const { enc, dec, writeJson } = require('../core/storage');
+const { enc, dec, writeJson, readJson } = require('../core/storage');
+const log = require('../core/log');
 
 function readMcp() {
-  let raw = [];
-  try { raw = JSON.parse(fs.readFileSync(mcpFile(), 'utf8')); } catch {}
+  const raw = readJson(mcpFile(), [], 'mcp.json');
   if (!Array.isArray(raw)) return [];
   return raw.filter(c => c && typeof c === 'object').map(c => {
     let sec = {};
-    try { if (c.secret) sec = JSON.parse(dec(c.secret)); } catch {}
+    try { if (c.secret) sec = JSON.parse(dec(c.secret)); } catch (e) { log.warn('mcp secretos de ' + (c.name || c.id || '?'), e); }
     const { secret, ...rest } = c;
     return { ...rest, env: sec.env || {}, headers: sec.headers || {} };
   });

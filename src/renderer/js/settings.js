@@ -98,6 +98,13 @@ const pushNotify = () => api.notifySet({ on: store.get('notify', true), onlyBg: 
 if (api.onSound) api.onSound(k => sfx(k));
 function cfgGeneral(p) {
   p.append(h('h1', '', 'General'), h('p', 'sub', 'Comportamiento del agente.'));
+  const lg = h('select');
+  [['auto', 'Automático'], ['es', 'Español'], ['en', 'English']].forEach(([v, t]) => lg.add(new Option(t, v)));
+  lg.value = store.get('lang', 'auto');
+  lg.style.width = '220px';
+  lg.setAttribute('aria-label', 'Idioma');
+  lg.onchange = () => { store.set('lang', lg.value); I18N.apply(); };
+  p.append(setRow('Idioma', 'Idioma de la interfaz. Los mensajes con datos variables pueden seguir en español.', lg));
   p.append(setRow('Aprobar ediciones solas', 'Crear y editar archivos sin pedir permiso. Eliminar y ejecutar comandos siempre preguntan.', switchEl(store.get('autoEdits', false), 'Aprobar ediciones solas', v => store.set('autoEdits', v))));
   p.append(setRow('Sonidos', 'Avisos sonoros al aprobar, ejecutar, terminar o fallar.', switchEl(store.get('sound', true), 'Sonidos', v => { store.set('sound', v); if (v) sfx('ok'); })));
   p.append(setRow('Notificaciones del sistema', 'Avisa cuando termina, falta tu permiso o se detiene por un error.', switchEl(store.get('notify', true), 'Notificaciones', v => { store.set('notify', v); pushNotify(); })));
@@ -112,6 +119,9 @@ function cfgGeneral(p) {
   const nt = h('button', 'btn', 'Probar aviso');
   nt.onclick = async () => { if (!(await api.notifyTest())) nt.textContent = 'No disponible en este sistema'; };
   p.append(setRow('Probar notificación', 'Muestra un aviso de ejemplo ahora mismo.', nt));
+  const lb = h('button', 'btn', 'Abrir registro');
+  lb.onclick = async () => { const e = await api.openLogs(); lb.textContent = e ? 'No se pudo abrir' : 'Abierto ✓'; setTimeout(() => { lb.textContent = 'Abrir registro'; }, 2500); };
+  p.append(setRow('Registro de errores', 'Abre la carpeta con el registro de errores de la app. Adjúntalo al reportar un problema.', lb));
   const tb = h('button', 'btn', 'Ver tutorial');
   tb.onclick = () => window.startTutorial && window.startTutorial();
   p.append(setRow('Tutorial', 'Repite el recorrido de bienvenida.', tb));

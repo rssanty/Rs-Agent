@@ -163,3 +163,28 @@ node security/poc/run-all.js        # 13 PoC: solo queda O-01/O-02 marcado
 node security/poc/check-residuos.js  # tabla rápida de cobertura de reglas
 npm test                             # suite del repo
 ```
+
+
+---
+
+# Revisión 3 — hallazgos abiertos
+
+| # | Estado | Qué se hizo |
+|---|---|---|
+| **O-01** | ✅ cerrado | `describe('test_open')` dice el puerto, la ventana y que podrá leer y controlar lo que muestre; nunca "undefined" (test en `robustez.test.js`) |
+| **O-02** | ✅ cerrado | Los textos del renderer, del aviso del runner y el README dicen "10 minutos" |
+| **O-03** | ✅ cerrado | `fetch_url` fija las direcciones validadas con un `lookup` propio (`pinnedFetch`); cada redirección se valida y se fija de nuevo |
+| **O-04** | 🟡 mejorado | Sin keyring las claves se cifran con AES-256-GCM y una semilla local (antes base64). Sigue sin proteger frente a quien copie también la semilla. `mode 0600` se sigue ignorando en Windows |
+| **O-05** | ✅ cerrado | Nombres temporales únicos en todas las escrituras atómicas; las lecturas de `keys`, `skills` y `mcp` conservan una copia del JSON dañado antes de sobrescribirlo |
+
+Además: registro de errores (`core/log.js`), manejo de `uncaughtException`/`unhandledRejection`, instancia única y aviso de lectura de `oauth` en el registro.
+
+## Revisión 4 — seguridad menor
+
+| Tema | Estado |
+|---|---|
+| Permisos privados en Windows | ✅ `core/private.js`: `icacls` (solo el usuario actual) para `keys.json`, `mcp.json`, la semilla y la carpeta del registro; chmod 0600/0700 en Linux. Si no se pueden aplicar se anota en el registro |
+| Claves antiguas sin keyring | ✅ `upgradeKeys()` pasa las claves en base64 al cifrado local al arrancar |
+| `catch {}` vacíos | 🟡 76 → los que ocultaban fallos reales (JSON de chats, permisos, notificaciones, OAuth, vista previa de cambios, `registro.log`) ahora se anotan; el resto es limpieza de procesos o respaldo con valor por defecto |
+| `permisos.json` dañado | ✅ `addCommand` ya no lo sobrescribe en silencio: guarda `permisos.json.corrupto-<fecha>` |
+| Semilla local | ⚠️ sigue sin proteger frente a quien pueda leer la carpeta de datos del usuario |

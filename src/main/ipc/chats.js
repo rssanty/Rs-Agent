@@ -7,6 +7,7 @@ const state = require('../core/state');
 const { chatsDir } = require('../core/paths');
 const { view, patchChat } = require('../services/chats');
 const { validWorkspace } = require('../services/workspace');
+const log = require('../core/log');
 
 const { histories, meta, pending, deleted } = state;
 
@@ -19,9 +20,9 @@ function register() {
         try {
           const d = JSON.parse(fs.readFileSync(path.join(chatsDir(), f), 'utf8'));
           if ((!tab || d.tab === tab) && Array.isArray(d.history)) out.push({ id: d.id, title: d.title, updated: d.updated, tab: d.tab, provider: d.provider, pinned: !!d.pinned, workspace: d.tab === 'work' ? d.workspace || null : null });
-        } catch {}
+        } catch (e) { log.warn('chat dañado ' + f, e); }
       }
-    } catch {}
+    } catch (e) { log.warn('chats:list', e); }
     return out.sort((a, b) => b.updated - a.updated);
   });
 

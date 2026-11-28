@@ -49,7 +49,14 @@ function describe(name, a = {}) {
   const at = a.item != null ? 'elemento #' + a.item : 'celda ' + (a.cell || '?');
   switch (name) {
     case 'test_detect': return 'Analizar el tipo de proyecto';
-    case 'test_open': return a.attach ? `Enganchar la ventana "${a.title}"` : `Lanzar y probar${a.command ? ': ' + a.command : ' el proyecto detectado'}${a.url ? ' en ' + a.url : ''}${a.session ? ' (sesión ' + a.session + ')' : ''}`;
+    case 'test_open': {
+      const ses = a.session ? ' (sesión ' + a.session + ')' : '';
+      if (a.attach) {
+        const who = a.port ? `el navegador o app con depuración remota en el puerto ${a.port}${a.title ? ` (ventana "${a.title}")` : ''}` : `la ventana "${a.title || '(sin título)'}"`;
+        return `Enganchar ${who}: podrá leer y controlar todo lo que muestre${ses}`;
+      }
+      return `Lanzar y probar${a.command ? ': ' + a.command : ' el proyecto detectado'}${a.url ? ' en ' + a.url : ''}${ses}`;
+    }
     case 'test_restart': return 'Cerrar la app por completo y abrirla de nuevo';
     case 'test_look': return a.zoom ? `Mirar la pantalla (zoom ${a.zoom})` : 'Mirar la pantalla';
     case 'test_wait': return a.text ? `Esperar a que aparezca "${String(a.text).slice(0, 40)}"` : a.gone ? `Esperar a que desaparezca "${String(a.gone).slice(0, 40)}"` : `Esperar ${a.seconds || 1} s`;

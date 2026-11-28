@@ -5,6 +5,7 @@ on:
     tags: ['v*']
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+  # Evita buscar certificados en el equipo. Para firmar el .exe añade los secretos WIN_CSC_LINK y WIN_CSC_KEY_PASSWORD.
   CSC_IDENTITY_AUTO_DISCOVERY: false
 jobs:
   build:
@@ -16,9 +17,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 22 }
+        with:
+          node-version: 22
+          cache: npm
       - run: npm ci || npm install
-      - run: npm run dist
+      - name: La etiqueta debe coincidir con package.json
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        run: |
+          V=$(node -p "require('./package.json').version")
+          if [ "v$V" != "${GITHUB_REF_NAME}" ]; then echo "La etiqueta ${GITHUB_REF_NAME} no coincide con la versión v$V de package.json"; exit 1; fi
+      - run: npm test
+      - name: Crear instaladores
+        run: npm run dist -- --publish never
+        env:
+          CSC_LINK: ${{ matrix.os == 'windows-latest' && secrets.WIN_CSC_LINK || '' }}
+          CSC_KEY_PASSWORD: ${{ matrix.os == 'windows-latest' && secrets.WIN_CSC_KEY_PASSWORD || '' }}
       - uses: actions/upload-artifact@v4
         with:
           name: instalador-${{ matrix.os }}
@@ -27,3 +41,21 @@ jobs:
             dist/*.AppImage
             dist/*.deb
           if-no-files-found: error
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Sumas de verificación
+        working-directory: dist
+        run: sha256sum * > SHA256SUMS.txt
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          generate_release_notes: true

@@ -56,6 +56,13 @@ npm run dist       # instalador para tu sistema (electron-builder)
 
 Más detalle en [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
+## Documentación
+
+- [`docs/INSTALACION.md`](docs/INSTALACION.md): instalar en Windows y Linux, dependencias y primer arranque.
+- [`docs/GUIA-DE-USO.md`](docs/GUIA-DE-USO.md): chats, proyectos, modos, Betatester y problemas frecuentes.
+- [`docs/betatester.md`](docs/betatester.md): cómo funciona el Betatester por dentro.
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): arquitectura.
+
 ## Betatester
 
 - **Web y Electron**: lee el DOM (botones, iconos con nombre, campos, shadow DOM, iframes) y la consola. Necesita Chrome/Edge/Chromium o, si no hay, usa una ventana propia. Funciona en Windows y Linux.
@@ -67,8 +74,13 @@ Más detalle en [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 - **Varias apps a la vez**: `test_open` con `session` abre otra app sin cerrar las demás; `test_use` cambia de una a otra.
 - **Reinicio completo**: `test_open` y `test_restart` cierran la app por completo antes de abrirla. Si el código cambia con la app abierta, la siguiente herramienta `test_*` la reabre sola con la versión nueva.
 - **Guiones de regresión**: `test_record` graba el recorrido en `.agente/scripts/` y `test_replay` lo repite; los `test_wait` con texto sirven de comprobación.
+- **Idioma**: Configuración › General › Idioma (Automático, Español o English). Traduce los textos fijos de la interfaz; los mensajes con datos variables pueden seguir en español.
+- **Registro de errores**: `userData/logs/app.log` (rota a 1 MB, oculta claves y tokens). Los errores inesperados se guardan ahí y se avisa una sola vez.
+- **Una sola instancia**: abrir la app otra vez trae al frente la ventana que ya existe.
+- **Claves sin keyring** (Linux): se cifran con AES-256-GCM y una semilla local en `userData/.seed`; es menos seguro que el keyring. Los JSON dañados se conservan como `*.corrupto-<fecha>` en vez de perderse.
+- `fetch_url` conecta solo a las direcciones ya validadas (anti DNS rebinding).
 - Cada error del reporte puede llevar su captura (`screenshot` = número `#`) y se incrusta en `.agente/reports/`.
-- Al pulsar "Permitir" en la primera acción se autoriza todo el Betatester hasta cerrar la app.
+- Al pulsar "Permitir" en la primera acción se autoriza todo el Betatester durante 10 minutos (o hasta que detengas al agente). `test_open`, `test_restart` y `test_replay` siempre piden permiso.
 - `npm run selftest` comprueba el control de ventanas en tu sistema.
 
 ## Seguridad

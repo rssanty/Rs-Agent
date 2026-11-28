@@ -9,6 +9,7 @@ const { bgDir } = require('../core/paths');
 const tools = require('../agent/tools');
 const mcp = require('../mcp/client');
 const { BG_MIME, bgRead, bgWipe } = require('../services/background');
+const log = require('../core/log');
 
 function register() {
   ipcMain.handle('bg:pick', async () => {
@@ -57,6 +58,12 @@ function register() {
     } catch (e) { return { error: e.message }; }
   });
   ipcMain.handle('app:user', () => ({ name: os.hostname() }));
+  ipcMain.handle('logs:open', async () => {
+    const d = log.dir();
+    if (!d) return 'El registro todavía no está activo.';
+    fs.mkdirSync(d, { recursive: true });
+    return (await shell.openPath(d)) || '';
+  });
   ipcMain.handle('open:url', (_e, u) => { if (/^https?:\/\//i.test(String(u))) shell.openExternal(String(u)); return true; });
 }
 

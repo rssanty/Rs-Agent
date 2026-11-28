@@ -29,6 +29,7 @@ contextBridge.exposeInMainWorld('api', {
   getAgent: id => ipcRenderer.invoke('agents:get', id),
   saveAgent: (id, t) => ipcRenderer.invoke('agents:save', id, t),
   openAgents: () => ipcRenderer.invoke('agents:open'),
+  openLogs: () => ipcRenderer.invoke('logs:open'),
   getPrices: () => ipcRenderer.invoke('prices:get'),
   setPrices: o => ipcRenderer.invoke('prices:set', o),
   files: q => ipcRenderer.invoke('ws:files', q),

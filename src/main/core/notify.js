@@ -45,7 +45,7 @@ function notify(title, body, force, kind) {
       n.on('click', focusMain);
       n.show();
     }
-  } catch {}
+  } catch (e) { require('./log').warn('notificación', e); }
 }
 
 module.exports = { notify, closeToast, focusMain };

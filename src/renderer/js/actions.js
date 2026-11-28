@@ -20,7 +20,7 @@ function decide(ev, yesLabel, done) {
   box.append(mk('Rechazar', '', false, null));
   if (ev.canRemember) {
     if (!ev.sessionOnly) box.append(mk('Siempre', 'ghost', true, 'always', 'Permitir siempre este comando (se guarda en permisos.json)'));
-    box.append(mk('Sesión', 'ghost', true, 'session', ev.sessionOnly ? 'Permitir las acciones del Betatester hasta cerrar la app' : 'Permitir este comando hasta cerrar la app'));
+    box.append(mk('Sesión', 'ghost', true, 'session', ev.sessionOnly ? 'Permitir las acciones del Betatester durante 10 minutos' : 'Permitir este comando hasta cerrar la app'));
   }
   box.append(mk(yesLabel, 'primary', true, null));
   return box;
@@ -224,7 +224,7 @@ function testAct(ev) {
       if (v) { row.remove(); box.append(line, body); lead.replaceChildren(working(ing)); }
       else { rstat.className = 'cstat error'; rstat.textContent = 'Rechazado'; }
     }));
-    row.append(top, h('div', 'csub', 'Controla el mouse y el teclado sobre la app. Al pulsar "Permitir" se autorizan todas las acciones del Betatester hasta cerrar Rs-Agent-Ai.'));
+    row.append(top, h('div', 'csub', 'Controla el mouse y el teclado sobre la app. Al pulsar "Permitir" se autorizan todas las acciones del Betatester durante 10 minutos (o hasta que detengas al agente).'));
     box.append(row);
   } else { box.append(line, body); lead.replaceChildren(working(ing)); }
   L().append(box);

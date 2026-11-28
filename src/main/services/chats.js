@@ -13,8 +13,9 @@ function saveChat(tab) {
   const data = { ...m, tab, workspace: tab === 'work' ? state.workspace : null, updated: Date.now(), history: histories[tab] };
   fs.mkdirSync(chatsDir(), { recursive: true });
   const f = path.join(chatsDir(), m.id + '.json');
-  fs.writeFileSync(f + '.tmp', JSON.stringify(data));
-  fs.renameSync(f + '.tmp', f);
+  const t = require('../core/storage').tmpName(f);
+  fs.writeFileSync(t, JSON.stringify(data));
+  fs.renameSync(t, f);
 }
 
 function view(history) {
@@ -40,8 +41,9 @@ function patchChat(id, fn) {
   if (!fs.existsSync(f)) return;
   const d = JSON.parse(fs.readFileSync(f, 'utf8'));
   fn(d);
-  fs.writeFileSync(f + '.tmp', JSON.stringify(d));
-  fs.renameSync(f + '.tmp', f);
+  const t = require('../core/storage').tmpName(f);
+  fs.writeFileSync(t, JSON.stringify(d));
+  fs.renameSync(t, f);
 }
 
 module.exports = { saveChat, view, patchChat };

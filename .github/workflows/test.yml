@@ -1,5 +1,8 @@
 name: tests
 on: [push, pull_request]
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 jobs:
@@ -12,17 +15,23 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 22 }
+        with:
+          node-version: 22
+          cache: npm
       - run: npm ci || npm install
-      - name: Pruebas (Linux con pantalla virtual)
+      - name: Pruebas
+        run: npm test
+      - name: Dependencias del Betatester (Linux)
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y xvfb xdotool imagemagick tesseract-ocr xterm
-          xvfb-run -a npm test
-      - name: Pruebas (Windows)
-        if: runner.os != 'Linux'
-        run: npm test
+          sudo apt-get install -y xvfb xdotool imagemagick tesseract-ocr tesseract-ocr-spa xterm
+      - name: Selftest nativo (Linux, pantalla virtual)
+        if: runner.os == 'Linux'
+        run: xvfb-run -a npm run selftest
       - name: Selftest nativo (Windows)
         if: runner.os == 'Windows'
-        run: npm test
+        run: npm run selftest
+      - name: Cobertura
+        if: runner.os == 'Linux'
+        run: npm run test:coverage 2>&1 | grep -E "^# (tests|pass|fail|all files)" >> "$GITHUB_STEP_SUMMARY" || true

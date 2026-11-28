@@ -17,8 +17,9 @@ function register() {
     if (!AGENT_FILES[id]) return { error: 'Proveedor inválido.' };
     fs.mkdirSync(agentsDir(), { recursive: true });
     const f = path.join(agentsDir(), AGENT_FILES[id]);
-    fs.writeFileSync(f + '.tmp', String(text).slice(0, 30000));
-    fs.renameSync(f + '.tmp', f);
+    const t = require('../core/storage').tmpName(f);
+    fs.writeFileSync(t, String(text).slice(0, 30000));
+    fs.renameSync(t, f);
     return { ok: true };
   });
   ipcMain.handle('agents:open', () => { fs.mkdirSync(agentsDir(), { recursive: true }); return shell.openPath(agentsDir()); });

@@ -12,8 +12,8 @@ function init(o) {
   io = o;
   tokens = {};
   let raw = {};
-  try { raw = o.read(); } catch {}
-  for (const [id, v] of Object.entries(raw || {})) { try { tokens[id] = JSON.parse(o.dec(v)); } catch {} }
+  try { raw = o.read(); } catch (e) { if (e.code !== 'ENOENT') require('../core/log').warn('oauth lectura', e); }
+  for (const [id, v] of Object.entries(raw || {})) { try { tokens[id] = JSON.parse(o.dec(v)); } catch (e) { require('../core/log').warn('oauth token ' + id, e); } }
 }
 function persist() {
   const out = {};

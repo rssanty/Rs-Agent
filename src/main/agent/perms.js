@@ -58,7 +58,8 @@ function save(root, text) {
 
 function addCommand(root, cmd) {
   let o = {};
-  try { o = JSON.parse(fs.readFileSync(file(root), 'utf8')); if (check(o)) o = {}; } catch {}
+  o = require('../core/storage').readJson(file(root), {}, 'permisos.json') || {};
+  if (check(o)) o = {};
   const n = norm(o);
   if (!n.comandos.permitir.includes(cmd)) n.comandos.permitir.push(cmd);
   fs.mkdirSync(path.dirname(file(root)), { recursive: true });
@@ -185,7 +186,7 @@ function log(root, state, tool, detail) {
   try {
     fs.mkdirSync(path.join(root, '.agente'), { recursive: true });
     fs.appendFileSync(path.join(root, '.agente', 'registro.log'), `${new Date().toISOString()}\t${state}\t${tool}\t${String(detail).replace(/\s+/g, ' ').slice(0, 300)}\n`);
-  } catch {}
+  } catch (e) { require('../core/log').warn('registro.log', e); }
 }
 
 const isBlocked = (rules, rel) => rules.rutas.bloquear.some(g => glob(g).test(rel));

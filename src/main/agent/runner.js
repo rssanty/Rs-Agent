@@ -47,7 +47,7 @@ function urlMentioned(history, url) {
 function previewFor(c, root) {
   try {
     const a = c.args;
-    if (bt.isTool(c.name)) return [{ t: ' ', s: bt.describe(c.name, a) }, { t: '!', s: 'Controla el mouse y el teclado sobre la app. Al permitir, el Betatester queda autorizado hasta cerrar Rs-Agent-Ai.' }];
+    if (bt.isTool(c.name)) return [{ t: ' ', s: bt.describe(c.name, a) }, { t: '!', s: 'Controla el mouse y el teclado sobre la app. Al permitir, el Betatester queda autorizado durante 10 minutos (o hasta que detengas al agente).' }];
     if (mcp.isTool(c.name)) { const l = mcp.label(c.name); return [{ t: ' ', s: l.server + ' › ' + l.tool }, ...JSON.stringify(a, null, 2).slice(0, 1500).split('\n').map(x => ({ t: ' ', s: x })), { t: '!', s: 'Es una herramienta de un servidor MCP externo: puede leer o cambiar datos fuera de la app.' }]; }
     if (c.name === 'fetch_url') return [{ t: ' ', s: a.url }, { t: '!', s: 'El contenido de la página se enviará al modelo.' }];
     if (c.name === 'run_command') return [{ t: ' ', s: 'cwd: ' + (a.cwd || root) }, { t: '!', s: 'Los comandos no se pueden deshacer.' }];
@@ -61,7 +61,7 @@ function previewFor(c, root) {
       return diff.diff(old, old.replace(a.old, () => a.new));
     }
     if (c.name === 'delete_path') return diff.listing(tools.safe(root, a.path), root);
-  } catch {}
+  } catch (e) { require('../core/log').warn('vista previa de cambios', e); }
   return null;
 }
 

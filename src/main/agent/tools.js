@@ -175,6 +175,30 @@ const BAD_HOST = /^(localhost|.*\.localhost|.*\.local|.*\.internal|metadata\.goo
 function isPrivateUrl(url) {
   try { const h = new URL(String(url).trim()).hostname.replace(/^\[|\]$/g, ''); return BAD_HOST.test(h) || isPrivateIp(h) || /^\d+$/.test(h) || /^0x[0-9a-f]+$/i.test(h); } catch { return false; }
 }
+// Anti DNS rebinding: la conexión usa SOLO las direcciones que ya se validaron, no vuelve a resolver el nombre.
+const NATIVE_FETCH = global.fetch;
+function pinnedFetch(u, init, addrs) {
+  const http = require('http'), https = require('https'), { Readable } = require('stream');
+  return new Promise((resolve, reject) => {
+    const mod = u.protocol === 'https:' ? https : http;
+    const lookup = (host, o, cb) => {
+      if (!addrs || !addrs.length) return require('dns').lookup(host, o, cb);
+      if (o && o.all) return cb(null, addrs.map(x => ({ address: x.address, family: x.family })));
+      cb(null, addrs[0].address, addrs[0].family);
+    };
+    const req = mod.request(u, { method: 'GET', headers: { ...init.headers, 'accept-encoding': 'identity' }, lookup, signal: init.signal }, res => {
+      const headers = new Headers();
+      for (const [k, v] of Object.entries(res.headers)) for (const x of [].concat(v)) headers.append(k, x);
+      const body = [204, 205, 304].includes(res.statusCode) ? null : Readable.toWeb(res);
+      resolve(new Response(body, { status: res.statusCode, statusText: res.statusMessage, headers }));
+    });
+    req.on('error', reject);
+    req.end();
+  });
+}
+// Si alguien sustituye global.fetch (pruebas, proxy), se respeta; en uso normal se fijan las direcciones.
+const transport = (u, init, addrs) => (global.fetch !== NATIVE_FETCH ? global.fetch(u, init) : pinnedFetch(u, init, addrs));
+
 async function checkTarget(u, allowPrivate) {
   if (!/^https?:$/.test(u.protocol)) throw new Error('Solo se permiten enlaces http o https.');
   const h = u.hostname.replace(/^\[|\]$/g, '');
@@ -183,15 +207,16 @@ async function checkTarget(u, allowPrivate) {
   try { addrs = await require('dns').promises.lookup(h, { all: true }); } catch {} // si no resuelve, fetch fallará por sí solo
   // Metadata de la nube: NUNCA, ni siquiera con allowPrivate (un nombre DNS puede apuntar a ella).
   if (addrs.some(x => /^169\.254\./.test(x.address) || x.address === '100.100.100.200' || /^fd00:ec2::254$/i.test(x.address))) throw new Error('Dirección bloqueada: el nombre resuelve a la metadata de la nube.');
-  if (allowPrivate) return;
+  if (allowPrivate) return addrs;
   if (isPrivateUrl(u.href)) throw new Error('Dirección bloqueada: apunta a esta máquina o a una red privada.');
   if (addrs.some(x => isPrivateIp(x.address))) throw new Error('Dirección bloqueada: el nombre resuelve a una red privada.');
+  return addrs;
 }
 
 async function fetchUrl(a, signal, opts = {}) {
   let u;
   try { u = new URL(String(a.url || '').trim()); } catch { throw new Error('URL no válida: ' + a.url); }
-  await checkTarget(u, opts.allowPrivate);
+  let addrs = await checkTarget(u, opts.allowPrivate);
   const max = Math.min(Math.max(Number(a.max_chars) || 15000, 1000), 40000);
   const ctl = new AbortController();
   const stop = () => ctl.abort();
@@ -200,13 +225,13 @@ async function fetchUrl(a, signal, opts = {}) {
   try {
     let res, finalUrl = u;
     for (let hop = 0; ; hop++) {
-      res = await fetch(finalUrl, { signal: ctl.signal, redirect: 'manual', headers: { 'user-agent': 'Mozilla/5.0 Rs-Agent-Ai', accept: 'text/html,text/plain,application/json;q=0.9,*/*;q=0.5' } });
+      res = await transport(finalUrl, { signal: ctl.signal, redirect: 'manual', headers: { 'user-agent': 'Mozilla/5.0 Rs-Agent-Ai', accept: 'text/html,text/plain,application/json;q=0.9,*/*;q=0.5' } }, addrs);
       if (res.status >= 300 && res.status < 400 && res.headers.get('location')) {
         if (hop >= 5) throw new Error('Demasiadas redirecciones.');
         try { await res.body?.cancel(); } catch {}
         let next;
         try { next = new URL(res.headers.get('location'), finalUrl); } catch { throw new Error('Redirección no válida.'); }
-        try { await checkTarget(next, opts.allowPrivate); } catch (e) { throw new Error('Redirección bloqueada: ' + e.message); }
+        try { addrs = await checkTarget(next, opts.allowPrivate); } catch (e) { throw new Error('Redirección bloqueada: ' + e.message); }
         finalUrl = next;
         continue;
       }
