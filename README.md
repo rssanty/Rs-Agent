@@ -1,6 +1,6 @@
 # Rs-Agent-Ai
 
-<img width="1408" height="768" alt="Rs-Agent-Ai" src="https://github.com/user-attachments/assets/8fec088e-8b3b-4e57-a1fa-692aecd1e6da" />
+<img width="400" height="370" alt="Rs-Agent-Ai" src="docs/image/icon.png">
 
 Agente de IA de escritorio para **Windows y Linux**, multi-proveedor (Claude, ChatGPT, Gemini, DeepSeek, NVIDIA, OpenRouter y cualquier URL compatible con OpenAI).
 
