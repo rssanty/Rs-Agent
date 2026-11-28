@@ -76,4 +76,4 @@ sudo apt install xdotool imagemagick tesseract-ocr tesseract-ocr-spa
 
 ## Si algo falla
 
-Mira [`docs/GUIA-DE-USO.md`](GUIA-DE-USO.md#problemas-frecuentes). Al pedir ayuda, adjunta el registro de errores (**Abrir registro**): oculta tus claves automáticamente.
+Mira [`GUIA-DE-USO.md`](docs/GUIA-DE-USO.md). Al pedir ayuda, adjunta el registro de errores (**Abrir registro**): oculta tus claves automáticamente.
