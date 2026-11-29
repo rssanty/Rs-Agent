@@ -71,7 +71,6 @@ function scan() {
     }
     let r = clean(el.innerText || el.textContent).slice(0, 60);
     if (!r) r = aria;
-    if (!r || (aria && r.length <= 2)) {  }
     if (!clean(el.innerText || el.textContent)) {
       st.icon = true;
       if (!r) r = iconName(el);

@@ -217,12 +217,10 @@ test('providers: http://localhost permitido, http remoto no', async () => {
 });
 test('providers: error HTTP con cuerpo no JSON y mensaje largo se recorta', async () => {
   const { s, port } = await srv((q, r) => { r.statusCode = 500; r.end('x'.repeat(2000)); });
-  try {
-    const orig = global.fetch; let n = 0;
-    global.fetch = async (...a) => { n++; return orig(...a); };
-    
-    s.close();
-  } finally {  }
+  const orig = global.fetch; let n = 0;
+  global.fetch = async (...a) => { n++; return orig(...a); };
+  
+  s.close();
   const s2 = await srv((q, r) => { r.statusCode = 400; r.end('y'.repeat(2000)); });
   try {
     await assert.rejects(pr.chat({ provider: 'custom', model: 'm', key: 'k', effort: 'auto', system: 's', history: [], tools: [], customUrl: `http://127.0.0.1:${s2.port}` }), e => e.message.length < 300 && /Error HTTP 400/.test(e.message));
