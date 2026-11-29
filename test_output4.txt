@@ -1,0 +1,2329 @@
+TAP version 13
+# Subtest: Betatester lee DOM, iconos, shadow DOM, iframes y consola de una app Electron
+ok 1 - Betatester lee DOM, iconos, shadow DOM, iframes y consola de una app Electron # SKIP electron no instalado
+  ---
+  duration_ms: 1.9366
+  type: 'test'
+  ...
+# Subtest: todos los .js tienen sintaxis válida
+ok 2 - todos los .js tienen sintaxis válida
+  ---
+  duration_ms: 117.0846
+  type: 'test'
+  ...
+# Subtest: package.json: campos y archivos referenciados existen
+ok 3 - package.json: campos y archivos referenciados existen
+  ---
+  duration_ms: 3.3125
+  type: 'test'
+  ...
+# Subtest: package-lock.json coincide con package.json
+ok 4 - package-lock.json coincide con package.json
+  ---
+  duration_ms: 11.1193
+  type: 'test'
+  ...
+# Subtest: HTML: scripts, estilos e imágenes referenciados existen
+ok 5 - HTML: scripts, estilos e imágenes referenciados existen
+  ---
+  duration_ms: 9.9714
+  type: 'test'
+  ...
+# Subtest: HTML: ids duplicados
+ok 6 - HTML: ids duplicados
+  ---
+  duration_ms: 6.0713
+  type: 'test'
+  ...
+# Subtest: renderer: los getElementById/$ apuntan a ids existentes en index.html
+ok 7 - renderer: los getElementById/$ apuntan a ids existentes en index.html
+  ---
+  duration_ms: 12.3144
+  type: 'test'
+  ...
+# Subtest: IPC: cada invoke/send de preload tiene handler en main
+ok 8 - IPC: cada invoke/send de preload tiene handler en main
+  ---
+  duration_ms: 20.6031
+  type: 'test'
+  ...
+# Subtest: IPC: cada canal que escucha preload (on) se emite desde main
+ok 9 - IPC: cada canal que escucha preload (on) se emite desde main
+  ---
+  duration_ms: 18.966
+  type: 'test'
+  ...
+# Subtest: IPC: sin handlers duplicados en main
+ok 10 - IPC: sin handlers duplicados en main
+  ---
+  duration_ms: 12.6407
+  type: 'test'
+  ...
+# Subtest: IPC: todo handle de main está expuesto en preload (o es del toast)
+ok 11 - IPC: todo handle de main está expuesto en preload (o es del toast)
+  ---
+  duration_ms: 14.2744
+  type: 'test'
+  ...
+# Subtest: renderer solo usa métodos de window.api que existen en preload
+ok 12 - renderer solo usa métodos de window.api que existen en preload
+  ---
+  duration_ms: 16.4461
+  type: 'test'
+  ...
+# Subtest: preload: cada función expuesta llama a su canal con los argumentos
+ok 13 - preload: cada función expuesta llama a su canal con los argumentos
+  ---
+  duration_ms: 3.4435
+  type: 'test'
+  ...
+# Subtest: proveedores: cada ctx de PROVIDERS es un nombre de archivo .md
+ok 14 - proveedores: cada ctx de PROVIDERS es un nombre de archivo .md
+  ---
+  duration_ms: 5.3214
+  type: 'test'
+  ...
+# Subtest: doc: README y betatester.md existen y no están vacíos
+ok 15 - doc: README y betatester.md existen y no están vacíos
+  ---
+  duration_ms: 2.9411
+  type: 'test'
+  ...
+# Subtest: .gitignore ignora node_modules y dist
+ok 16 - .gitignore ignora node_modules y dist
+  ---
+  duration_ms: 0.578
+  type: 'test'
+  ...
+# Subtest: renderer: las imágenes referenciadas desde CSS y JS existen y están en assets/
+ok 17 - renderer: las imágenes referenciadas desde CSS y JS existen y están en assets/
+  ---
+  duration_ms: 11.3329
+  type: 'test'
+  ...
+# Subtest: menú lateral: se cierra al navegar aunque el botón se redibuje
+ok 18 - menú lateral: se cierra al navegar aunque el botón se redibuje
+  ---
+  duration_ms: 1.2798
+  type: 'test'
+  ...
+# Subtest: configuración: tiene flecha para volver al chat, proyecto o inicio
+ok 19 - configuración: tiene flecha para volver al chat, proyecto o inicio
+  ---
+  duration_ms: 1.7754
+  type: 'test'
+  ...
+# Subtest: estilos: cada estilo de STYLES tiene paleta clara y oscura completa en el CSS
+ok 20 - estilos: cada estilo de STYLES tiene paleta clara y oscura completa en el CSS
+  ---
+  duration_ms: 1.9247
+  type: 'test'
+  ...
+# Subtest: estilos: los radios fijos usan la escala --rs (así los estilos cambian los bordes)
+ok 21 - estilos: los radios fijos usan la escala --rs (así los estilos cambian los bordes)
+  ---
+  duration_ms: 1.4221
+  type: 'test'
+  ...
+# Subtest: bienvenida: está en el HTML, se carga antes de events.js y el nombre viene del equipo
+ok 22 - bienvenida: está en el HTML, se carga antes de events.js y el nombre viene del equipo
+  ---
+  duration_ms: 17.5032
+  type: 'test'
+  ...
+# Subtest: tutorial: cubre las funciones principales
+ok 23 - tutorial: cubre las funciones principales
+  ---
+  duration_ms: 1.0543
+  type: 'test'
+  ...
+# Subtest: H-01: opciones que escriben ya no se consideran de solo lectura
+ok 24 - H-01: opciones que escriben ya no se consideran de solo lectura
+  ---
+  duration_ms: 7.8008
+  type: 'test'
+  ...
+# Subtest: H-04: los globs de rutas.bloquear se aplican a run_command
+ok 25 - H-04: los globs de rutas.bloquear se aplican a run_command
+  ---
+  duration_ms: 3.2399
+  type: 'test'
+  ...
+# Subtest: H-05: el bloqueo de rutas no distingue mayúsculas
+ok 26 - H-05: el bloqueo de rutas no distingue mayúsculas
+  ---
+  duration_ms: 0.8986
+  type: 'test'
+  ...
+# Subtest: H-10: un único motor de glob coherente
+ok 27 - H-10: un único motor de glob coherente
+  ---
+  duration_ms: 0.9118
+  type: 'test'
+  ...
+# Subtest: H-10: sin permisos.json se aplica la plantilla (.env bloqueado)
+ok 28 - H-10: sin permisos.json se aplica la plantilla (.env bloqueado)
+  ---
+  duration_ms: 3.0726
+  type: 'test'
+  ...
+# Subtest: H-11: comandos bloqueados se comparan por palabras completas
+ok 29 - H-11: comandos bloqueados se comparan por palabras completas
+  ---
+  duration_ms: 1.2866
+  type: 'test'
+  ...
+# Subtest: H-14: .agente pide permiso incluso para leer
+ok 30 - H-14: .agente pide permiso incluso para leer
+  ---
+  duration_ms: 0.3966
+  type: 'test'
+  ...
+# Subtest: B-03: path que no es texto no rompe evaluate
+ok 31 - B-03: path que no es texto no rompe evaluate
+  ---
+  duration_ms: 0.6724
+  type: 'test'
+  ...
+# Subtest: H-03: isPrivateUrl detecta loopback, redes privadas y variantes
+ok 32 - H-03: isPrivateUrl detecta loopback, redes privadas y variantes
+  ---
+  duration_ms: 2.9946
+  type: 'test'
+  ...
+# Subtest: H-03: fetch_url rechaza destinos privados por defecto
+ok 33 - H-03: fetch_url rechaza destinos privados por defecto
+  ---
+  duration_ms: 66.9106
+  type: 'test'
+  ...
+# Subtest: H-02: redirección hacia destino interno se bloquea en cada salto
+ok 34 - H-02: redirección hacia destino interno se bloquea en cada salto
+  ---
+  duration_ms: 39.2964
+  type: 'test'
+  ...
+# Subtest: H-02: redirección a localhost y a esquema no http también se bloquea
+ok 35 - H-02: redirección a localhost y a esquema no http también se bloquea
+  ---
+  duration_ms: 9.6729
+  type: 'test'
+  ...
+# Subtest: H-02: redirecciones legítimas (relativas y a sitios públicos) funcionan; bucle infinito se corta
+ok 36 - H-02: redirecciones legítimas (relativas y a sitios públicos) funcionan; bucle infinito se corta
+  ---
+  duration_ms: 16.505
+  type: 'test'
+  ...
+# Subtest: H-03: allowPrivate permite localhost solo cuando se concede, pero la metadata cloud sigue bloqueada
+ok 37 - H-03: allowPrivate permite localhost solo cuando se concede, pero la metadata cloud sigue bloqueada
+  ---
+  duration_ms: 2.6821
+  type: 'test'
+  ...
+# Subtest: H-13: read_file y list_dir respetan skip (rutas bloqueadas)
+ok 38 - H-13: read_file y list_dir respetan skip (rutas bloqueadas)
+  ---
+  duration_ms: 23.1753
+  type: 'test'
+  ...
+# Subtest: B-01: rutas legítimas que empiezan por ".." ya no se rechazan
+ok 39 - B-01: rutas legítimas que empiezan por ".." ya no se rechazan
+  ---
+  duration_ms: 3.8775
+  type: 'test'
+  ...
+# Subtest: B-07: el script temporal de comandos largos no deja residuos en %TEMP%
+ok 40 - B-07: el script temporal de comandos largos no deja residuos en %TEMP% # SKIP
+  ---
+  duration_ms: 0.1961
+  type: 'test'
+  ...
+# Subtest: H-12: key:set/use/del validan proveedor y nombre
+ok 41 - H-12: key:set/use/del validan proveedor y nombre
+  ---
+  duration_ms: 0.5162
+  type: 'test'
+  ...
+# Subtest: H-03: urlMentioned compara la URL completa, no solo el host
+ok 42 - H-03: urlMentioned compara la URL completa, no solo el host
+  ---
+  duration_ms: 0.5979
+  type: 'test'
+  ...
+# Subtest: H-09: ws:set rechaza raíces demasiado amplias
+ok 43 - H-09: ws:set rechaza raíces demasiado amplias
+  ---
+  duration_ms: 0.588
+  type: 'test'
+  ...
+# Subtest: H-06: win.js usa carpeta privada aleatoria, no una ruta fija en %TEMP%
+ok 44 - H-06: win.js usa carpeta privada aleatoria, no una ruta fija en %TEMP%
+  ---
+  duration_ms: 0.5878
+  type: 'test'
+  ...
+# Subtest: R-01: un nombre que resuelve a metadata cloud se bloquea aunque allowPrivate esté activo
+ok 45 - R-01: un nombre que resuelve a metadata cloud se bloquea aunque allowPrivate esté activo
+  ---
+  duration_ms: 1.6552
+  type: 'test'
+  ...
+# Subtest: R-01: nombre que resuelve a red privada: bloqueado sin allowPrivate
+ok 46 - R-01: nombre que resuelve a red privada: bloqueado sin allowPrivate
+  ---
+  duration_ms: 1.9833
+  type: 'test'
+  ...
+# Subtest: R-02: la plantilla bloquea secretos habituales a cualquier profundidad
+ok 47 - R-02: la plantilla bloquea secretos habituales a cualquier profundidad
+  ---
+  duration_ms: 3.8108
+  type: 'test'
+  ...
+# Subtest: R-07: get-* solo es lectura si es un cmdlet conocido
+ok 48 - R-07: get-* solo es lectura si es un cmdlet conocido
+  ---
+  duration_ms: 0.3042
+  type: 'test'
+  ...
+# Subtest: R-08: date -s ya no es solo lectura
+ok 49 - R-08: date -s ya no es solo lectura
+  ---
+  duration_ms: 1.1667
+  type: 'test'
+  ...
+# Subtest: R-03/R-09: URL con ruta bloqueada dentro de un comando pide permiso
+ok 50 - R-03/R-09: URL con ruta bloqueada dentro de un comando pide permiso
+  ---
+  duration_ms: 0.366
+  type: 'test'
+  ...
+# Subtest: H-08: la autorización del Betatester caduca y se revoca al parar
+ok 51 - H-08: la autorización del Betatester caduca y se revoca al parar
+  ---
+  duration_ms: 0.4963
+  type: 'test'
+  ...
+# Subtest: H-07: test_open siempre pide permiso, aunque el Betatester esté autorizado
+ok 52 - H-07: test_open siempre pide permiso, aunque el Betatester esté autorizado
+  ---
+  duration_ms: 0.2309
+  type: 'test'
+  ...
+# Subtest: analytics: sin claves o en desarrollo no envía nada
+ok 53 - analytics: sin claves o en desarrollo no envía nada
+  ---
+  duration_ms: 8.2905
+  type: 'test'
+  ...
+# Subtest: analytics: envía solo app_open con un ID anónimo estable
+ok 54 - analytics: envía solo app_open con un ID anónimo estable
+  ---
+  duration_ms: 10.6342
+  type: 'test'
+  ...
+# Subtest: analytics: un fallo de red se registra y no rompe la app
+ok 55 - analytics: un fallo de red se registra y no rompe la app
+  ---
+  duration_ms: 12.7277
+  type: 'test'
+  ...
+# Subtest: undo: restaura archivo sobrescrito
+ok 56 - undo: restaura archivo sobrescrito
+  ---
+  duration_ms: 34.3535
+  type: 'test'
+  ...
+# Subtest: undo: borra archivo que no existía
+ok 57 - undo: borra archivo que no existía
+  ---
+  duration_ms: 13.0799
+  type: 'test'
+  ...
+# Subtest: undo: restaura carpeta eliminada
+ok 58 - undo: restaura carpeta eliminada
+  ---
+  duration_ms: 33.8795
+  type: 'test'
+  ...
+# Subtest: undo: make_dir elimina solo lo creado
+ok 59 - undo: make_dir elimina solo lo creado
+  ---
+  duration_ms: 15.6422
+  type: 'test'
+  ...
+# Subtest: undo: make_dir sobre carpeta existente no borra nada
+ok 60 - undo: make_dir sobre carpeta existente no borra nada
+  ---
+  duration_ms: 14.5826
+  type: 'test'
+  ...
+# Subtest: undo: orden LIFO y marca undone
+ok 61 - undo: orden LIFO y marca undone
+  ---
+  duration_ms: 54.6497
+  type: 'test'
+  ...
+# Subtest: undo: sin historial devuelve null
+ok 62 - undo: sin historial devuelve null
+  ---
+  duration_ms: 2.8694
+  type: 'test'
+  ...
+# Subtest: undo: rechaza carpeta de trabajo distinta
+ok 63 - undo: rechaza carpeta de trabajo distinta
+  ---
+  duration_ms: 21.5579
+  type: 'test'
+  ...
+# Subtest: undo: rechaza ruta que escapa (manifest manipulado)
+ok 64 - undo: rechaza ruta que escapa (manifest manipulado)
+  ---
+  duration_ms: 21.4762
+  type: 'test'
+  ...
+# Subtest: undo: salta manifests corruptos
+ok 65 - undo: salta manifests corruptos
+  ---
+  duration_ms: 33.1903
+  type: 'test'
+  ...
+# Subtest: discard: elimina el respaldo
+ok 66 - discard: elimina el respaldo
+  ---
+  duration_ms: 15.6108
+  type: 'test'
+  ...
+# Subtest: record: numeración incremental y chats aislados
+ok 67 - record: numeración incremental y chats aislados
+  ---
+  duration_ms: 34.2841
+  type: 'test'
+  ...
+# Subtest: overlay: sin Electron no hace nada y no falla
+ok 68 - overlay: sin Electron no hace nada y no falla
+  ---
+  duration_ms: 6.966
+  type: 'test'
+  ...
+# Subtest: cdp.overlay: inyecta y quita el marco azul con la etiqueta
+ok 69 - cdp.overlay: inyecta y quita el marco azul con la etiqueta
+  ---
+  duration_ms: 99.378
+  type: 'test'
+  ...
+# Subtest: cdp.hover mueve el mouse hasta el punto
+ok 70 - cdp.hover mueve el mouse hasta el punto
+  ---
+  duration_ms: 17.1825
+  type: 'test'
+  ...
+# Subtest: cdp.drag: arrastre normal con mouse
+ok 71 - cdp.drag: arrastre normal con mouse
+  ---
+  duration_ms: 139.6838
+  type: 'test'
+  ...
+# Subtest: cdp.drag: arrastrar y soltar HTML5
+ok 72 - cdp.drag: arrastrar y soltar HTML5
+  ---
+  duration_ms: 49.0049
+  type: 'test'
+  ...
+# Subtest: cdp.resize: emula un tamaño y lo restaura
+ok 73 - cdp.resize: emula un tamaño y lo restaura
+  ---
+  duration_ms: 13.3403
+  type: 'test'
+  ...
+# Subtest: cdp: detecta diálogos de JavaScript y los responde
+ok 74 - cdp: detecta diálogos de JavaScript y los responde
+  ---
+  duration_ms: 110.6903
+  type: 'test'
+  ...
+# Subtest: cdp.upload: usa el campo de archivo bajo el punto
+ok 75 - cdp.upload: usa el campo de archivo bajo el punto
+  ---
+  duration_ms: 14.6118
+  type: 'test'
+  ...
+# Subtest: cdp.upload: intercepta el selector de archivos si no hay campo
+ok 76 - cdp.upload: intercepta el selector de archivos si no hay campo
+  ---
+  duration_ms: 24.9719
+  type: 'test'
+  ...
+# Subtest: cdp.upload: un selector que no existe da error claro
+ok 77 - cdp.upload: un selector que no existe da error claro
+  ---
+  duration_ms: 19.6751
+  type: 'test'
+  ...
+# Subtest: cdp.selectAt: envía la opción y devuelve el resultado
+ok 78 - cdp.selectAt: envía la opción y devuelve el resultado
+  ---
+  duration_ms: 16.2826
+  type: 'test'
+  ...
+# Subtest: cdp.perf: junta métricas de la página
+ok 79 - cdp.perf: junta métricas de la página
+  ---
+  duration_ms: 14.7567
+  type: 'test'
+  ...
+# Subtest: diff.compare: detecta la zona que cambió y guarda la imagen
+ok 80 - diff.compare: detecta la zona que cambió y guarda la imagen
+  ---
+  duration_ms: 56.1731
+  type: 'test'
+  ...
+# Subtest: diff.compare: sin cambios, otro tamaño y archivo ilegible
+ok 81 - diff.compare: sin cambios, otro tamaño y archivo ilegible
+  ---
+  duration_ms: 23.26
+  type: 'test'
+  ...
+# Subtest: diff.encodeRgb: genera un PNG válido que se vuelve a leer
+ok 82 - diff.encodeRgb: genera un PNG válido que se vuelve a leer
+  ---
+  duration_ms: 2.1219
+  type: 'test'
+  ...
+# Subtest: a11y: las funciones de página son autocontenidas
+ok 83 - a11y: las funciones de página son autocontenidas
+  ---
+  duration_ms: 1.4142
+  type: 'test'
+  ...
+# Subtest: a11y.format: sin problemas, con problemas y con teclado
+ok 84 - a11y.format: sin problemas, con problemas y con teclado
+  ---
+  duration_ms: 0.9632
+  type: 'test'
+  ...
+# Subtest: script: graba, guarda, lista y carga
+ok 85 - script: graba, guarda, lista y carga
+  ---
+  duration_ms: 12.4188
+  type: 'test'
+  ...
+# Subtest: script.load: guion inválido
+ok 86 - script.load: guion inválido
+  ---
+  duration_ms: 7.3046
+  type: 'test'
+  ...
+# Subtest: report: cada error incrusta su captura
+ok 87 - report: cada error incrusta su captura
+  ---
+  duration_ms: 49.1736
+  type: 'test'
+  ...
+# Subtest: report: sin capturas no incrusta imágenes
+ok 88 - report: sin capturas no incrusta imágenes
+  ---
+  duration_ms: 10.1503
+  type: 'test'
+  ...
+# Subtest: index: 25 herramientas únicas, descritas y clasificadas
+ok 89 - index: 25 herramientas únicas, descritas y clasificadas
+  ---
+  duration_ms: 1.8733
+  type: 'test'
+  ...
+# Subtest: index.describe: textos de las herramientas nuevas
+ok 90 - index.describe: textos de las herramientas nuevas
+  ---
+  duration_ms: 0.3292
+  type: 'test'
+  ...
+# Subtest: index.codeChanged: marca la app como desactualizada salvo cambios en .agente
+ok 91 - index.codeChanged: marca la app como desactualizada salvo cambios en .agente
+  ---
+  duration_ms: 0.7035
+  type: 'test'
+  ...
+# Subtest: session: varias sesiones, listado y cambio
+ok 92 - session: varias sesiones, listado y cambio
+  ---
+  duration_ms: 1.2721
+  type: 'test'
+  ...
+# Subtest: session.nextShot: nunca pisa capturas anteriores
+ok 93 - session.nextShot: nunca pisa capturas anteriores
+  ---
+  duration_ms: 9.5988
+  type: 'test'
+  ...
+# Subtest: linux: nuevas funciones y lectura por accesibilidad
+ok 94 - linux: nuevas funciones y lectura por accesibilidad
+  ---
+  duration_ms: 352.8128
+  type: 'test'
+  ...
+# Subtest: win.js: mouse, arrastre, tamaño, accesibilidad y capturas fuera de carpetas protegidas
+ok 95 - win.js: mouse, arrastre, tamaño, accesibilidad y capturas fuera de carpetas protegidas
+  ---
+  duration_ms: 0.9684
+  type: 'test'
+  ...
+# Subtest: docs: README y betatester.md mencionan todas las herramientas
+ok 96 - docs: README y betatester.md mencionan todas las herramientas
+  ---
+  duration_ms: 1.3694
+  type: 'test'
+  ...
+# Subtest: nativo: abrir, leer con accesibilidad y actuar
+ok 97 - nativo: abrir, leer con accesibilidad y actuar
+  ---
+  duration_ms: 5016.1383
+  type: 'test'
+  ...
+# Subtest: nativo: diálogos del sistema (Abrir/Guardar) y vuelta automática
+ok 98 - nativo: diálogos del sistema (Abrir/Guardar) y vuelta automática
+  ---
+  duration_ms: 2199.4457
+  type: 'test'
+  ...
+# Subtest: nativo: test_upload abre el diálogo y escribe la ruta
+ok 99 - nativo: test_upload abre el diálogo y escribe la ruta
+  ---
+  duration_ms: 2974.5894
+  type: 'test'
+  ...
+# Subtest: nativo: al cerrar una ventana enganchada no se cierra la app del usuario
+ok 100 - nativo: al cerrar una ventana enganchada no se cierra la app del usuario
+  ---
+  duration_ms: 12.151
+  type: 'test'
+  ...
+# Subtest: betatester: recorrido completo por todas las herramientas
+ok 101 - betatester: recorrido completo por todas las herramientas
+  ---
+  duration_ms: 17215.5012
+  type: 'test'
+  ...
+# Subtest: betatester: guion grabado y reproducido
+ok 102 - betatester: guion grabado y reproducido
+  ---
+  duration_ms: 13220.4897
+  type: 'test'
+  ...
+# Subtest: betatester: cambio de código reabre la app; varias sesiones
+ok 103 - betatester: cambio de código reabre la app; varias sesiones
+  ---
+  duration_ms: 39871.0937
+  type: 'test'
+  ...
+# Subtest: autoGrid: límites 4..24
+ok 104 - autoGrid: límites 4..24
+  ---
+  duration_ms: 5.1106
+  type: 'test'
+  ...
+# Subtest: parseCell
+ok 105 - parseCell
+  ---
+  duration_ms: 2.1288
+  type: 'test'
+  ...
+# Subtest: inGrid
+ok 106 - inGrid
+  ---
+  duration_ms: 0.4629
+  type: 'test'
+  ...
+# Subtest: cellCenter y cellOf son inversas
+ok 107 - cellCenter y cellOf son inversas
+  ---
+  duration_ms: 1.7417
+  type: 'test'
+  ...
+# Subtest: cellOf: se limita a bordes
+ok 108 - cellOf: se limita a bordes
+  ---
+  duration_ms: 0.3881
+  type: 'test'
+  ...
+# Subtest: zoomRegion: no se sale de la ventana
+ok 109 - zoomRegion: no se sale de la ventana
+  ---
+  duration_ms: 0.5159
+  type: 'test'
+  ...
+# Subtest: groupWords: une palabras cercanas y separa lejanas
+ok 110 - groupWords: une palabras cercanas y separa lejanas
+  ---
+  duration_ms: 1.0668
+  type: 'test'
+  ...
+# Subtest: groupWords: ordena por x dentro de la línea
+ok 111 - groupWords: ordena por x dentro de la línea
+  ---
+  duration_ms: 0.3827
+  type: 'test'
+  ...
+# Subtest: buildView: escala, celdas e ids ordenados
+ok 112 - buildView: escala, celdas e ids ordenados
+  ---
+  duration_ms: 2.0244
+  type: 'test'
+  ...
+# Subtest: buildDomView: filtra fuera de región, prioriza no-texto y limita a 150
+ok 113 - buildDomView: filtra fuera de región, prioriza no-texto y limita a 150
+  ---
+  duration_ms: 2.5908
+  type: 'test'
+  ...
+# Subtest: render: encabezado, lista, truncado y vacío
+ok 114 - render: encabezado, lista, truncado y vacío
+  ---
+  duration_ms: 1.158
+  type: 'test'
+  ...
+# Subtest: detect: Electron
+ok 115 - detect: Electron
+  ---
+  duration_ms: 10.6402
+  type: 'test'
+  ...
+# Subtest: detect: Electron sin script start usa npx
+ok 116 - detect: Electron sin script start usa npx
+  ---
+  duration_ms: 8.025
+  type: 'test'
+  ...
+# Subtest: detect: web con vite
+ok 117 - detect: web con vite
+  ---
+  duration_ms: 7.4171
+  type: 'test'
+  ...
+# Subtest: detect: Node con solo script start
+ok 118 - detect: Node con solo script start
+  ---
+  duration_ms: 8.6041
+  type: 'test'
+  ...
+# Subtest: detect: Tauri
+ok 119 - detect: Tauri
+  ---
+  duration_ms: 7.6054
+  type: 'test'
+  ...
+# Subtest: detect: package.json inválido no rompe
+ok 120 - detect: package.json inválido no rompe
+  ---
+  duration_ms: 5.6451
+  type: 'test'
+  ...
+# Subtest: detect: Python tkinter / flask / streamlit / consola
+ok 121 - detect: Python tkinter / flask / streamlit / consola
+  ---
+  duration_ms: 58.8384
+  type: 'test'
+  ...
+# Subtest: detect: Python ignora venv/node_modules
+ok 122 - detect: Python ignora venv/node_modules
+  ---
+  duration_ms: 11.1071
+  type: 'test'
+  ...
+# Subtest: detect: .NET WPF / WinForms / consola
+ok 123 - detect: .NET WPF / WinForms / consola
+  ---
+  duration_ms: 23.0433
+  type: 'test'
+  ...
+# Subtest: detect: HTML estático y desconocido
+ok 124 - detect: HTML estático y desconocido
+  ---
+  duration_ms: 11.4408
+  type: 'test'
+  ...
+# Subtest: detect: prioridad desktop > web y alternativas
+ok 125 - detect: prioridad desktop > web y alternativas
+  ---
+  duration_ms: 13.6537
+  type: 'test'
+  ...
+# Subtest: describe
+ok 126 - describe
+  ---
+  duration_ms: 8.5407
+  type: 'test'
+  ...
+# Subtest: report.write: genera markdown con errores, pasos, consola y capturas
+ok 127 - report.write: genera markdown con errores, pasos, consola y capturas
+  ---
+  duration_ms: 65.1765
+  type: 'test'
+  ...
+# Subtest: report.write: sin errores ni datos
+ok 128 - report.write: sin errores ni datos
+  ---
+  duration_ms: 10.4376
+  type: 'test'
+  ...
+# Subtest: report.write: solo últimas 5 capturas
+ok 129 - report.write: solo últimas 5 capturas
+  ---
+  duration_ms: 11.8098
+  type: 'test'
+  ...
+# Subtest: decodePng: gris, RGB y RGBA
+ok 130 - decodePng: gris, RGB y RGBA
+  ---
+  duration_ms: 5.7987
+  type: 'test'
+  ...
+# Subtest: decodePng: entradas inválidas
+ok 131 - decodePng: entradas inválidas
+  ---
+  duration_ms: 0.7569
+  type: 'test'
+  ...
+# Subtest: decodePng: decodifica el logo real del proyecto
+ok 132 - decodePng: decodifica el logo real del proyecto
+  ---
+  duration_ms: 12.2362
+  type: 'test'
+  ...
+# Subtest: isJunk
+ok 133 - isJunk
+  ---
+  duration_ms: 2.4675
+  type: 'test'
+  ...
+# Subtest: findIcons: archivo inexistente o no PNG → []
+ok 134 - findIcons: archivo inexistente o no PNG → []
+  ---
+  duration_ms: 5.6572
+  type: 'test'
+  ...
+# Subtest: findIcons: imagen lisa no produce iconos
+ok 135 - findIcons: imagen lisa no produce iconos
+  ---
+  duration_ms: 36.2828
+  type: 'test'
+  ...
+# Subtest: findIcons: detecta un bloque oscuro del tamaño de un icono
+ok 136 - findIcons: detecta un bloque oscuro del tamaño de un icono
+  ---
+  duration_ms: 47.7039
+  type: 'test'
+  ...
+# Subtest: betatester: DEFS, isTool, needsApproval, describe
+ok 137 - betatester: DEFS, isTool, needsApproval, describe
+  ---
+  duration_ms: 1.524
+  type: 'test'
+  ...
+# Subtest: betatester.run: detect, console, report, unknown
+ok 138 - betatester.run: detect, console, report, unknown
+  ---
+  duration_ms: 14.3473
+  type: 'test'
+  ...
+# Subtest: captura errores de consola, excepciones y fallos HTTP
+ok 139 - captura errores de consola, excepciones y fallos HTTP
+  ---
+  duration_ms: 110.0789
+  type: 'test'
+  ...
+# Subtest: un error repetido vuelve a contarse como nuevo
+ok 140 - un error repetido vuelve a contarse como nuevo
+  ---
+  duration_ms: 20.1721
+  type: 'test'
+  ...
+# Subtest: lee respuestas grandes (trama de 64 bits)
+ok 141 - lee respuestas grandes (trama de 64 bits)
+  ---
+  duration_ms: 21.517
+  type: 'test'
+  ...
+# Subtest: key envía modificadores y comandos de edición
+ok 142 - key envía modificadores y comandos de edición
+  ---
+  duration_ms: 20.5091
+  type: 'test'
+  ...
+# Subtest: plan: null si hay pocos turnos
+ok 143 - plan: null si hay pocos turnos
+  ---
+  duration_ms: 2.7183
+  type: 'test'
+  ...
+# Subtest: plan: divide conservando KEEP turnos
+ok 144 - plan: divide conservando KEEP turnos
+  ---
+  duration_ms: 0.4391
+  type: 'test'
+  ...
+# Subtest: plan: keep personalizado
+ok 145 - plan: keep personalizado
+  ---
+  duration_ms: 0.3312
+  type: 'test'
+  ...
+# Subtest: plan: ignora resúmenes como inicio de turno
+ok 146 - plan: ignora resúmenes como inicio de turno
+  ---
+  duration_ms: 0.6084
+  type: 'test'
+  ...
+# Subtest: transcript: formatea roles y herramientas
+ok 147 - transcript: formatea roles y herramientas
+  ---
+  duration_ms: 0.9639
+  type: 'test'
+  ...
+# Subtest: transcript: asistente sin contenido
+ok 148 - transcript: asistente sin contenido
+  ---
+  duration_ms: 1.6356
+  type: 'test'
+  ...
+# Subtest: transcript: limita a 60000 caracteres
+ok 149 - transcript: limita a 60000 caracteres
+  ---
+  duration_ms: 0.5704
+  type: 'test'
+  ...
+# Subtest: apply: reemplaza lo antiguo por resumen + ack
+ok 150 - apply: reemplaza lo antiguo por resumen + ack
+  ---
+  duration_ms: 0.3879
+  type: 'test'
+  ...
+# Subtest: apply: tras compactar, plan ya no compacta
+ok 151 - apply: tras compactar, plan ya no compacta
+  ---
+  duration_ms: 0.8481
+  type: 'test'
+  ...
+# Subtest: estimate: crece con el contenido
+ok 152 - estimate: crece con el contenido
+  ---
+  duration_ms: 1.0086
+  type: 'test'
+  ...
+# Subtest: detecta Electron como app de escritorio
+ok 153 - detecta Electron como app de escritorio
+  ---
+  duration_ms: 9.5526
+  type: 'test'
+  ...
+# Subtest: detecta Vite como web con su URL
+ok 154 - detecta Vite como web con su URL
+  ---
+  duration_ms: 6.4724
+  type: 'test'
+  ...
+# Subtest: Python usa python3 fuera de Windows
+ok 155 - Python usa python3 fuera de Windows
+  ---
+  duration_ms: 6.6018
+  type: 'test'
+  ...
+# Subtest: proyecto vacío es unknown
+ok 156 - proyecto vacío es unknown
+  ---
+  duration_ms: 3.5728
+  type: 'test'
+  ...
+# Subtest: diff: sin cambios
+ok 157 - diff: sin cambios
+  ---
+  duration_ms: 4.3803
+  type: 'test'
+  ...
+# Subtest: diff: línea añadida
+ok 158 - diff: línea añadida
+  ---
+  duration_ms: 0.7507
+  type: 'test'
+  ...
+# Subtest: diff: línea eliminada
+ok 159 - diff: línea eliminada
+  ---
+  duration_ms: 0.4212
+  type: 'test'
+  ...
+# Subtest: diff: línea modificada
+ok 160 - diff: línea modificada
+  ---
+  duration_ms: 0.6247
+  type: 'test'
+  ...
+# Subtest: diff: contexto limitado con separador
+ok 161 - diff: contexto limitado con separador
+  ---
+  duration_ms: 0.881
+  type: 'test'
+  ...
+# Subtest: diff: vacío a texto
+ok 162 - diff: vacío a texto
+  ---
+  duration_ms: 0.2631
+  type: 'test'
+  ...
+# Subtest: diff: acepta no-strings
+ok 163 - diff: acepta no-strings
+  ---
+  duration_ms: 0.3541
+  type: 'test'
+  ...
+# Subtest: diff: recorta vista a 400 líneas
+ok 164 - diff: recorta vista a 400 líneas
+  ---
+  duration_ms: 37.8219
+  type: 'test'
+  ...
+# Subtest: diff: archivos enormes caen a reemplazo total
+ok 165 - diff: archivos enormes caen a reemplazo total
+  ---
+  duration_ms: 6.5213
+  type: 'test'
+  ...
+# Subtest: added: marca + y recorta a 200
+ok 166 - added: marca + y recorta a 200
+  ---
+  duration_ms: 2.6946
+  type: 'test'
+  ...
+# Subtest: listing: no existe
+ok 167 - listing: no existe
+  ---
+  duration_ms: 4.156
+  type: 'test'
+  ...
+# Subtest: listing: archivo
+ok 168 - listing: archivo
+  ---
+  duration_ms: 5.5683
+  type: 'test'
+  ...
+# Subtest: listing: carpeta recursiva
+ok 169 - listing: carpeta recursiva
+  ---
+  duration_ms: 10.3632
+  type: 'test'
+  ...
+# Subtest: listing: recorta a 60
+ok 170 - listing: recorta a 60
+  ---
+  duration_ms: 89.8163
+  type: 'test'
+  ...
+# Subtest: docs: todos los enlaces internos apuntan a archivos y títulos que existen
+ok 171 - docs: todos los enlaces internos apuntan a archivos y títulos que existen
+  ---
+  duration_ms: 7.2892
+  type: 'test'
+  ...
+# Subtest: docs: la guía de instalación coincide con las dependencias declaradas del .deb
+ok 172 - docs: la guía de instalación coincide con las dependencias declaradas del .deb
+  ---
+  duration_ms: 1.6652
+  type: 'test'
+  ...
+# Subtest: docs: la guía de uso nombra los modos, los ajustes y las herramientas del Betatester
+ok 173 - docs: la guía de uso nombra los modos, los ajustes y las herramientas del Betatester
+  ---
+  duration_ms: 2.5619
+  type: 'test'
+  ...
+# Subtest: cdp.freePort: devuelve puertos libres y distintos usables
+ok 174 - cdp.freePort: devuelve puertos libres y distintos usables
+  ---
+  duration_ms: 52.3962
+  type: 'test'
+  ...
+# Subtest: cdp.getJson: json, json inválido, 404 y puerto cerrado
+ok 175 - cdp.getJson: json, json inválido, 404 y puerto cerrado
+  ---
+  duration_ms: 55.4111
+  type: 'test'
+  ...
+# Subtest: cdp.getJson: timeout con servidor que no responde
+ok 176 - cdp.getJson: timeout con servidor que no responde
+  ---
+  duration_ms: 1509.0309
+  type: 'test'
+  ...
+# Subtest: cdp.attach: sin páginas devuelve null al agotar el tiempo
+ok 177 - cdp.attach: sin páginas devuelve null al agotar el tiempo
+  ---
+  duration_ms: 834.1447
+  type: 'test'
+  ...
+# Subtest: cdp.attach: ignora devtools:// y páginas sin websocket
+ok 178 - cdp.attach: ignora devtools:// y páginas sin websocket
+  ---
+  duration_ms: 854.4043
+  type: 'test'
+  ...
+# Subtest: cdp.attach: respeta AbortSignal
+ok 179 - cdp.attach: respeta AbortSignal
+  ---
+  duration_ms: 7.4142
+  type: 'test'
+  ...
+# Subtest: cdp.findBrowser: devuelve ruta existente o null
+ok 180 - cdp.findBrowser: devuelve ruta existente o null
+  ---
+  duration_ms: 2.8611
+  type: 'test'
+  ...
+# Subtest: perms.classify: casos adicionales
+ok 181 - perms.classify: casos adicionales
+  ---
+  duration_ms: 12.2524
+  type: 'test'
+  ...
+# Subtest: perms.evaluate: globs especiales y sensibilidad
+ok 182 - perms.evaluate: globs especiales y sensibilidad
+  ---
+  duration_ms: 5.8304
+  type: 'test'
+  ...
+# Subtest: tools.search_text: salta archivos grandes (>1.5MB) y binarios
+ok 183 - tools.search_text: salta archivos grandes (>1.5MB) y binarios
+  ---
+  duration_ms: 28.1884
+  type: 'test'
+  ...
+# Subtest: tools.read_file: rechaza archivos >10MB
+ok 184 - tools.read_file: rechaza archivos >10MB
+  ---
+  duration_ms: 37.1424
+  type: 'test'
+  ...
+# Subtest: tools.read_file: rango inválido o fuera de límites
+ok 185 - tools.read_file: rango inválido o fuera de límites
+  ---
+  duration_ms: 38.6426
+  type: 'test'
+  ...
+# Subtest: tools.search_text: ignora .git y .agente
+ok 186 - tools.search_text: ignora .git y .agente
+  ---
+  duration_ms: 19.9049
+  type: 'test'
+  ...
+# Subtest: tools.find_files: glob con ? y caracteres especiales literales
+ok 187 - tools.find_files: glob con ? y caracteres especiales literales
+  ---
+  duration_ms: 12.0057
+  type: 'test'
+  ...
+# Subtest: tools.write_file: sobrescribe y conserva unicode
+ok 188 - tools.write_file: sobrescribe y conserva unicode
+  ---
+  duration_ms: 17.3224
+  type: 'test'
+  ...
+# Subtest: tools.run_command: no permite inyección vía cwd fuera, pero sí cwd absoluto existente
+ok 189 - tools.run_command: no permite inyección vía cwd fuera, pero sí cwd absoluto existente
+  ---
+  duration_ms: 220.5597
+  type: 'test'
+  ...
+# Subtest: tools.run_command: timeout/abort previo mata el proceso
+ok 190 - tools.run_command: timeout/abort previo mata el proceso
+  ---
+  duration_ms: 667.0644
+  type: 'test'
+  ...
+# Subtest: diff: cambios solo de espacios y líneas vacías
+ok 191 - diff: cambios solo de espacios y líneas vacías
+  ---
+  duration_ms: 1.6211
+  type: 'test'
+  ...
+# Subtest: diff: preserva orden de líneas en reemplazos múltiples
+ok 192 - diff: preserva orden de líneas en reemplazos múltiples
+  ---
+  duration_ms: 1.1459
+  type: 'test'
+  ...
+# Subtest: backup: respalda y restaura contenido binario
+ok 193 - backup: respalda y restaura contenido binario
+  ---
+  duration_ms: 42.779
+  type: 'test'
+  ...
+# Subtest: backup: undo anidado de delete_path con subcarpetas
+ok 194 - backup: undo anidado de delete_path con subcarpetas
+  ---
+  duration_ms: 116.1912
+  type: 'test'
+  ...
+# Subtest: compact: plan con herramientas intercaladas cuenta solo turnos de usuario
+ok 195 - compact: plan con herramientas intercaladas cuenta solo turnos de usuario
+  ---
+  duration_ms: 0.8587
+  type: 'test'
+  ...
+# Subtest: compact.transcript: usa JSON truncado de args a 200
+ok 196 - compact.transcript: usa JSON truncado de args a 200
+  ---
+  duration_ms: 0.657
+  type: 'test'
+  ...
+# Subtest: providers: http://localhost permitido, http remoto no
+ok 197 - providers: http://localhost permitido, http remoto no
+  ---
+  duration_ms: 192.5339
+  type: 'test'
+  ...
+# Subtest: providers: error HTTP con cuerpo no JSON y mensaje largo se recorta
+ok 198 - providers: error HTTP con cuerpo no JSON y mensaje largo se recorta
+  ---
+  duration_ms: 32.3055
+  type: 'test'
+  ...
+# Subtest: providers: stream que se corta con error de red lanza error (no cuelga)
+ok 199 - providers: stream que se corta con error de red lanza error (no cuelga)
+  ---
+  duration_ms: 74.6392
+  type: 'test'
+  ...
+# Subtest: providers.listModels: formato {models:[...]} de Gemini
+ok 200 - providers.listModels: formato {models:[...]} de Gemini
+  ---
+  duration_ms: 21.1958
+  type: 'test'
+  ...
+# Subtest: buildDomView asigna celdas e ids estables
+ok 201 - buildDomView asigna celdas e ids estables
+  ---
+  duration_ms: 2.9031
+  type: 'test'
+  ...
+# Subtest: buildDomView descarta lo que queda fuera de la región (zoom)
+ok 202 - buildDomView descarta lo que queda fuera de la región (zoom)
+  ---
+  duration_ms: 0.2044
+  type: 'test'
+  ...
+# Subtest: render muestra el tipo y avisa del modo DOM
+ok 203 - render muestra el tipo y avisa del modo DOM
+  ---
+  duration_ms: 0.3649
+  type: 'test'
+  ...
+# Subtest: parseCell acepta "col,fila" y rechaza basura
+ok 204 - parseCell acepta "col,fila" y rechaza basura
+  ---
+  duration_ms: 0.2707
+  type: 'test'
+  ...
+# Subtest: decodePng lee un PNG en gris
+ok 205 - decodePng lee un PNG en gris
+  ---
+  duration_ms: 10.7223
+  type: 'test'
+  ...
+# Subtest: findIcons detecta un icono sin texto
+ok 206 - findIcons detecta un icono sin texto
+  ---
+  duration_ms: 43.8769
+  type: 'test'
+  ...
+# Subtest: findIcons ignora zonas ocupadas por texto del OCR
+ok 207 - findIcons ignora zonas ocupadas por texto del OCR
+  ---
+  duration_ms: 24.5194
+  type: 'test'
+  ...
+# Subtest: isJunk reconoce símbolos sueltos del OCR
+ok 208 - isJunk reconoce símbolos sueltos del OCR
+  ---
+  duration_ms: 0.7974
+  type: 'test'
+  ...
+# Subtest: interfaz: arranca sin errores y carga proveedores, claves y modelos
+ok 209 - interfaz: arranca sin errores y carga proveedores, claves y modelos
+  ---
+  duration_ms: 932.3907
+  type: 'test'
+  ...
+# Subtest: interfaz: enviar un mensaje llama a api.send con proveedor y modelo
+ok 210 - interfaz: enviar un mensaje llama a api.send con proveedor y modelo
+  ---
+  duration_ms: 496.4751
+  type: 'test'
+  ...
+# Subtest: interfaz: el idioma automático sigue al sistema
+ok 211 - interfaz: el idioma automático sigue al sistema
+  ---
+  duration_ms: 816.5102
+  type: 'test'
+  ...
+# Subtest: interfaz: con idioma inglés los textos fijos salen traducidos
+ok 212 - interfaz: con idioma inglés los textos fijos salen traducidos
+  ---
+  duration_ms: 308.2833
+  type: 'test'
+  ...
+# Subtest: interfaz: ajustes con selector de idioma y botón del registro de errores
+ok 213 - interfaz: ajustes con selector de idioma y botón del registro de errores
+  ---
+  duration_ms: 533.1203
+  type: 'test'
+  ...
+# Subtest: interfaz: si el registro no se puede abrir lo dice
+ok 214 - interfaz: si el registro no se puede abrir lo dice
+  ---
+  duration_ms: 387.2381
+  type: 'test'
+  ...
+# Subtest: interfaz: skills activadas aparecen y las claves ausentes se avisan
+ok 215 - interfaz: skills activadas aparecen y las claves ausentes se avisan
+  ---
+  duration_ms: 284.7331
+  type: 'test'
+  ...
+# Subtest: linux: lista ventanas, descarta las pequeñas o sin título y lee el primer plano
+ok 216 - linux: lista ventanas, descarta las pequeñas o sin título y lee el primer plano
+  ---
+  duration_ms: 16.0595
+  type: 'test'
+  ...
+# Subtest: linux: soporte según DISPLAY y herramientas instaladas
+ok 217 - linux: soporte según DISPLAY y herramientas instaladas
+  ---
+  duration_ms: 4.253
+  type: 'test'
+  ...
+# Subtest: linux: clic, texto, rueda, teclas, mouse, arrastre y tamaño construyen bien los comandos
+ok 218 - linux: clic, texto, rueda, teclas, mouse, arrastre y tamaño construyen bien los comandos
+  ---
+  duration_ms: 13.1253
+  type: 'test'
+  ...
+# Subtest: linux: si no se puede activar la ventana usa windowfocus y falla con nofocus
+ok 219 - linux: si no se puede activar la ventana usa windowfocus y falla con nofocus
+  ---
+  duration_ms: 3.5445
+  type: 'test'
+  ...
+# Subtest: linux: captura con recorte y escala, y OCR con idioma de respaldo
+ok 220 - linux: captura con recorte y escala, y OCR con idioma de respaldo
+  ---
+  duration_ms: 11.7486
+  type: 'test'
+  ...
+# Subtest: linux: accesibilidad (AT-SPI), cerrar ventanas y matar procesos
+ok 221 - linux: accesibilidad (AT-SPI), cerrar ventanas y matar procesos
+  ---
+  duration_ms: 1.8808
+  type: 'test'
+  ...
+# Subtest: linux: cancelar propaga el error de aborto
+ok 222 - linux: cancelar propaga el error de aborto
+  ---
+  duration_ms: 5.3305
+  type: 'test'
+  ...
+# Subtest: parseKeys traduce combinaciones a nombres de xdotool
+ok 223 - parseKeys traduce combinaciones a nombres de xdotool
+  ---
+  duration_ms: 3.5234
+  type: 'test'
+  ...
+# Subtest: NOT_SUPPORTED explica qué falta
+ok 224 - NOT_SUPPORTED explica qué falta
+  ---
+  duration_ms: 0.3839
+  type: 'test'
+  ...
+# Subtest: MCP: conecta, lista herramientas y las expone con prefijo
+ok 225 - MCP: conecta, lista herramientas y las expone con prefijo
+  ---
+  duration_ms: 448.7586
+  type: 'test'
+  ...
+# Subtest: MCP: ejecuta herramientas, propaga errores y respeta "sin preguntar"
+ok 226 - MCP: ejecuta herramientas, propaga errores y respeta "sin preguntar"
+  ---
+  duration_ms: 548.2589
+  type: 'test'
+  ...
+# Subtest: MCP: un servidor que no arranca queda en error sin afectar a los demás
+ok 227 - MCP: un servidor que no arranca queda en error sin afectar a los demás
+  ---
+  duration_ms: 909.503
+  type: 'test'
+  ...
+# Subtest: Menciones: \#herramienta se resuelve a su nombre MCP
+ok 228 - Menciones: \#herramienta se resuelve a su nombre MCP
+  ---
+  duration_ms: 841.6972
+  type: 'test'
+  ...
+# Subtest: Menciones: si dos servidores repiten el nombre, se distingue con servidor.herramienta
+ok 229 - Menciones: si dos servidores repiten el nombre, se distingue con servidor.herramienta
+  ---
+  duration_ms: 886.1627
+  type: 'test'
+  ...
+# Subtest: oauth: inicio de sesión completo con PKCE y tokens guardados cifrados
+ok 230 - oauth: inicio de sesión completo con PKCE y tokens guardados cifrados
+  ---
+  duration_ms: 248.7212
+  type: 'test'
+  ...
+# Subtest: oauth: rechazos del usuario, estado falso, código inválido y servidores sin registro
+ok 231 - oauth: rechazos del usuario, estado falso, código inválido y servidores sin registro
+  ---
+  duration_ms: 282.0754
+  type: 'test'
+  ...
+# Subtest: oauth: descubrimiento con cabecera WWW-Authenticate y sin recurso protegido
+ok 232 - oauth: descubrimiento con cabecera WWW-Authenticate y sin recurso protegido
+  ---
+  duration_ms: 99.9948
+  type: 'test'
+  ...
+# Subtest: oauth: renovación de tokens (una sola petición a la vez) y fallo de renovación
+ok 233 - oauth: renovación de tokens (una sola petición a la vez) y fallo de renovación
+  ---
+  duration_ms: 162.0114
+  type: 'test'
+  ...
+# Subtest: oauth: tokens dañados se ignoran y se anotan en el registro
+ok 234 - oauth: tokens dañados se ignoran y se anotan en el registro
+  ---
+  duration_ms: 174.8718
+  type: 'test'
+  ...
+# Subtest: overlay: crea una ventana transparente que sigue a la app y se oculta al capturar
+ok 235 - overlay: crea una ventana transparente que sigue a la app y se oculta al capturar
+  ---
+  duration_ms: 1178.5897
+  type: 'test'
+  ...
+# Subtest: overlay: sin Electron listo no hace nada, y un error al seguir la ventana no rompe
+ok 236 - overlay: sin Electron listo no hace nada, y un error al seguir la ventana no rompe
+  ---
+  duration_ms: 590.0886
+  type: 'test'
+  ...
+# Subtest: scan: botones, enlaces, campos, listas y casillas con su tipo y su posición
+ok 237 - scan: botones, enlaces, campos, listas y casillas con su tipo y su posición
+  ---
+  duration_ms: 502.5994
+  type: 'test'
+  ...
+# Subtest: scan: iconos sin texto toman su nombre de la clase, el alt, el título o el aria-label
+ok 238 - scan: iconos sin texto toman su nombre de la clase, el alt, el título o el aria-label
+  ---
+  duration_ms: 112.7807
+  type: 'test'
+  ...
+# Subtest: scan: ignora lo oculto, lo diminuto y lo que está fuera de la pantalla
+ok 239 - scan: ignora lo oculto, lo diminuto y lo que está fuera de la pantalla
+  ---
+  duration_ms: 43.4652
+  type: 'test'
+  ...
+# Subtest: scan: elementos con cursor pointer, textos sueltos y anidados sin duplicar
+ok 240 - scan: elementos con cursor pointer, textos sueltos y anidados sin duplicar
+  ---
+  duration_ms: 45.3696
+  type: 'test'
+  ...
+# Subtest: scan: scroll vertical y componentes con shadow DOM
+ok 241 - scan: scroll vertical y componentes con shadow DOM
+  ---
+  duration_ms: 49.3361
+  type: 'test'
+  ...
+# Subtest: a11y.audit: detecta imágenes, campos, controles, orden y repetidos
+ok 242 - a11y.audit: detecta imágenes, campos, controles, orden y repetidos
+  ---
+  duration_ms: 70.8188
+  type: 'test'
+  ...
+# Subtest: a11y.audit: página correcta sin problemas y título/idioma
+ok 243 - a11y.audit: página correcta sin problemas y título/idioma
+  ---
+  duration_ms: 51.1509
+  type: 'test'
+  ...
+# Subtest: a11y.audit: contraste insuficiente según tamaño y fondo
+ok 244 - a11y.audit: contraste insuficiente según tamaño y fondo
+  ---
+  duration_ms: 80.7588
+  type: 'test'
+  ...
+# Subtest: a11y: foco del teclado y elementos enfocables
+ok 245 - a11y: foco del teclado y elementos enfocables
+  ---
+  duration_ms: 66.187
+  type: 'test'
+  ...
+# 2026-11-29T16:33:14.741Z ERROR [permisos.json] SyntaxError: Unexpected token 'b', "basura" is not valid JSON
+#     at JSON.parse (<anonymous>)
+#     at Object.readJson (C:\\Users\\santi\\Desktop\\Rs-Agent\\src\\main\\core\\storage.js:55:21)
+#     at Object.addCommand (C:\\Users\\santi\\Desktop\\Rs-Agent\\src\\main\\agent\\perms.js:61:34)
+#     at TestContext.<anonymous> (C:\\Users\\santi\\Desktop\\Rs-Agent\\tests\\unit\\perms.test.js:161:7)
+#     at Test.runInAsyncScope (node:async_hooks:214:14)
+#     at Test.run (node:internal/test_runner/test:1047:25)
+#     at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+#     at Test.postRun (node:internal/test_runner/test:1173:19)
+#     at Test.run (node:internal/test_runner/test:1101:12)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+# Subtest: classify: comandos de solo lectura son seguros
+ok 246 - classify: comandos de solo lectura son seguros
+  ---
+  duration_ms: 9.8324
+  type: 'test'
+  ...
+# Subtest: classify: comandos que mutan no son seguros
+ok 247 - classify: comandos que mutan no son seguros
+  ---
+  duration_ms: 2.0961
+  type: 'test'
+  ...
+# Subtest: classify: redirecciones, backticks, $() y & bloquean
+ok 248 - classify: redirecciones, backticks, $() y & bloquean
+  ---
+  duration_ms: 2.3561
+  type: 'test'
+  ...
+# Subtest: classify: 2>&1 se ignora
+ok 249 - classify: 2>&1 se ignora
+  ---
+  duration_ms: 1.167
+  type: 'test'
+  ...
+# Subtest: classify: destructivos no son elegibles
+ok 250 - classify: destructivos no son elegibles
+  ---
+  duration_ms: 0.48
+  type: 'test'
+  ...
+# Subtest: classify: familias de dos palabras
+ok 251 - classify: familias de dos palabras
+  ---
+  duration_ms: 0.4534
+  type: 'test'
+  ...
+# Subtest: classify: filtros no cuentan como familia
+ok 252 - classify: filtros no cuentan como familia
+  ---
+  duration_ms: 0.5689
+  type: 'test'
+  ...
+# Subtest: classify: NEVER no es elegible (intérpretes, red)
+ok 253 - classify: NEVER no es elegible (intérpretes, red)
+  ---
+  duration_ms: 0.5224
+  type: 'test'
+  ...
+# Subtest: classify: rutas con .exe y mayúsculas
+ok 254 - classify: rutas con .exe y mayúsculas
+  ---
+  duration_ms: 0.9345
+  type: 'test'
+  ...
+# Subtest: classify: get-* de PowerShell es lectura
+ok 255 - classify: get-* de PowerShell es lectura
+  ---
+  duration_ms: 1.1631
+  type: 'test'
+  ...
+# Subtest: canRemember
+ok 256 - canRemember
+  ---
+  duration_ms: 2.1048
+  type: 'test'
+  ...
+# Subtest: evaluate: bloquear comando por prefijo exacto
+ok 257 - evaluate: bloquear comando por prefijo exacto
+  ---
+  duration_ms: 1.2477
+  type: 'test'
+  ...
+# Subtest: evaluate: destructivo siempre pregunta
+ok 258 - evaluate: destructivo siempre pregunta
+  ---
+  duration_ms: 0.2594
+  type: 'test'
+  ...
+# Subtest: evaluate: permitir solo si canRemember
+ok 259 - evaluate: permitir solo si canRemember
+  ---
+  duration_ms: 0.3786
+  type: 'test'
+  ...
+# Subtest: evaluate: preguntar tiene prioridad sobre permitir
+ok 260 - evaluate: preguntar tiene prioridad sobre permitir
+  ---
+  duration_ms: 0.3189
+  type: 'test'
+  ...
+# Subtest: evaluate: comando que menciona ruta bloqueada pregunta
+ok 261 - evaluate: comando que menciona ruta bloqueada pregunta
+  ---
+  duration_ms: 0.5046
+  type: 'test'
+  ...
+# Subtest: evaluate: rutas bloqueadas con glob
+ok 262 - evaluate: rutas bloqueadas con glob
+  ---
+  duration_ms: 1.4514
+  type: 'test'
+  ...
+# Subtest: evaluate: lecturas permitidas, mutaciones por defecto
+ok 263 - evaluate: lecturas permitidas, mutaciones por defecto
+  ---
+  duration_ms: 0.7698
+  type: 'test'
+  ...
+# Subtest: evaluate: .agente siempre pregunta al mutar
+ok 264 - evaluate: .agente siempre pregunta al mutar
+  ---
+  duration_ms: 0.4154
+  type: 'test'
+  ...
+# Subtest: evaluate: permitir y preguntar en rutas
+ok 265 - evaluate: permitir y preguntar en rutas
+  ---
+  duration_ms: 0.6806
+  type: 'test'
+  ...
+# Subtest: evaluate: ruta fuera de root o sin path es default
+ok 266 - evaluate: ruta fuera de root o sin path es default
+  ---
+  duration_ms: 0.344
+  type: 'test'
+  ...
+# Subtest: isBlocked
+ok 267 - isBlocked
+  ---
+  duration_ms: 0.4344
+  type: 'test'
+  ...
+# Subtest: load: sin archivo → reglas vacías
+ok 268 - load: sin archivo → reglas vacías
+  ---
+  duration_ms: 3.1559
+  type: 'test'
+  ...
+# Subtest: save + load roundtrip
+ok 269 - save + load roundtrip
+  ---
+  duration_ms: 8.5893
+  type: 'test'
+  ...
+# Subtest: save: valida JSON y esquema
+ok 270 - save: valida JSON y esquema
+  ---
+  duration_ms: 3.4455
+  type: 'test'
+  ...
+# Subtest: load: archivo inválido devuelve error
+ok 271 - load: archivo inválido devuelve error
+  ---
+  duration_ms: 7.102
+  type: 'test'
+  ...
+# Subtest: read: plantilla por defecto bloquea .env
+ok 272 - read: plantilla por defecto bloquea .env
+  ---
+  duration_ms: 1.9153
+  type: 'test'
+  ...
+# Subtest: addCommand: añade sin duplicar y conserva reglas
+ok 273 - addCommand: añade sin duplicar y conserva reglas
+  ---
+  duration_ms: 36.3061
+  type: 'test'
+  ...
+# Subtest: addCommand: reemplaza archivo inválido
+ok 274 - addCommand: reemplaza archivo inválido
+  ---
+  duration_ms: 26.8919
+  type: 'test'
+  ...
+# Subtest: log: escribe línea limpia y truncada
+ok 275 - log: escribe línea limpia y truncada
+  ---
+  duration_ms: 10.4536
+  type: 'test'
+  ...
+# Subtest: log: no lanza si root es inválido
+ok 276 - log: no lanza si root es inválido
+  ---
+  duration_ms: 2.7964
+  type: 'test'
+  ...
+# Subtest: MUT contiene las 4 herramientas de escritura
+ok 277 - MUT contiene las 4 herramientas de escritura
+  ---
+  duration_ms: 0.2808
+  type: 'test'
+  ...
+# Subtest: regresión: addCommand no contamina EMPTY compartido
+ok 278 - regresión: addCommand no contamina EMPTY compartido
+  ---
+  duration_ms: 6.9167
+  type: 'test'
+  ...
+# Subtest: PROVIDERS: estructura válida
+ok 279 - PROVIDERS: estructura válida
+  ---
+  duration_ms: 4.327
+  type: 'test'
+  ...
+# Subtest: chat: URL inválida, http remoto y vacía
+ok 280 - chat: URL inválida, http remoto y vacía
+  ---
+  duration_ms: 3.301
+  type: 'test'
+  ...
+# Subtest: chat openai: streaming de texto y uso
+ok 281 - chat openai: streaming de texto y uso
+  ---
+  duration_ms: 224.8718
+  type: 'test'
+  ...
+# Subtest: chat openai: tool_calls fragmentadas por índice
+ok 282 - chat openai: tool_calls fragmentadas por índice
+  ---
+  duration_ms: 45.8747
+  type: 'test'
+  ...
+# Subtest: chat openai: tool_calls sin index y JSON inválido marca bad
+ok 283 - chat openai: tool_calls sin index y JSON inválido marca bad
+  ---
+  duration_ms: 25.506
+  type: 'test'
+  ...
+# Subtest: chat openai: id vacío se genera y nombre con <| se limpia
+ok 284 - chat openai: id vacío se genera y nombre con <| se limpia
+  ---
+  duration_ms: 22.0881
+  type: 'test'
+  ...
+# Subtest: chat openai: convierte historial (assistant+calls, tool)
+ok 285 - chat openai: convierte historial (assistant+calls, tool)
+  ---
+  duration_ms: 46.1336
+  type: 'test'
+  ...
+# Subtest: chat openai: ignora líneas inválidas y comentarios SSE
+ok 286 - chat openai: ignora líneas inválidas y comentarios SSE
+  ---
+  duration_ms: 22.9396
+  type: 'test'
+  ...
+# Subtest: chat openai: reasoning_effort y stream_options según proveedor
+ok 287 - chat openai: reasoning_effort y stream_options según proveedor
+  ---
+  duration_ms: 12.4913
+  type: 'test'
+  ...
+# Subtest: chat openai: reintenta sin stream_options si el servidor lo rechaza
+ok 288 - chat openai: reintenta sin stream_options si el servidor lo rechaza
+  ---
+  duration_ms: 10.4937
+  type: 'test'
+  ...
+# Subtest: chat: errores HTTP traducidos
+ok 289 - chat: errores HTTP traducidos
+  ---
+  duration_ms: 194.2022
+  type: 'test'
+  ...
+# Subtest: chat: 429 por cuota no reintenta
+ok 290 - chat: 429 por cuota no reintenta
+  ---
+  duration_ms: 14.2328
+  type: 'test'
+  ...
+# Subtest: chat: 429 transitorio reintenta y notifica
+ok 291 - chat: 429 transitorio reintenta y notifica
+  ---
+  duration_ms: 1234.7461
+  type: 'test'
+  ...
+# Subtest: chat: abort durante la espera
+ok 292 - chat: abort durante la espera
+  ---
+  duration_ms: 171.9223
+  type: 'test'
+  ...
+# Subtest: chat: signal ya abortada
+ok 293 - chat: signal ya abortada
+  ---
+  duration_ms: 4.0523
+  type: 'test'
+  ...
+# Subtest: chat anthropic: texto, tool_use, uso y thinking
+ok 294 - chat anthropic: texto, tool_use, uso y thinking
+  ---
+  duration_ms: 3.2181
+  type: 'test'
+  ...
+# Subtest: chat anthropic: sin thinking en auto, JSON de tool inválido, error de stream
+ok 295 - chat anthropic: sin thinking en auto, JSON de tool inválido, error de stream
+  ---
+  duration_ms: 3.2515
+  type: 'test'
+  ...
+# Subtest: chat anthropic: historial (raw, tool_results agrupados, texto vacío)
+ok 296 - chat anthropic: historial (raw, tool_results agrupados, texto vacío)
+  ---
+  duration_ms: 1.4585
+  type: 'test'
+  ...
+# Subtest: listModels: openai-compat, prefijo models/ y orden
+ok 297 - listModels: openai-compat, prefijo models/ y orden
+  ---
+  duration_ms: 20.8999
+  type: 'test'
+  ...
+# Subtest: listModels: error HTTP
+ok 298 - listModels: error HTTP
+  ---
+  duration_ms: 12.0938
+  type: 'test'
+  ...
+# Subtest: listModels: anthropic pagina
+ok 299 - listModels: anthropic pagina
+  ---
+  duration_ms: 1.9005
+  type: 'test'
+  ...
+# Subtest: speedTest: ok, tps y error
+ok 300 - speedTest: ok, tps y error
+  ---
+  duration_ms: 32.9442
+  type: 'test'
+  ...
+# Subtest: workingModels: filtra, ordena y reporta progreso
+ok 301 - workingModels: filtra, ordena y reporta progreso
+  ---
+  duration_ms: 1236.7364
+  type: 'test'
+  ...
+# Subtest: probeModel vía workingModels: reintenta con max_completion_tokens
+ok 302 - probeModel vía workingModels: reintenta con max_completion_tokens
+  ---
+  duration_ms: 3.1429
+  type: 'test'
+  ...
+# Subtest: chat gemini: guarda la firma de pensamiento de cada llamada
+ok 303 - chat gemini: guarda la firma de pensamiento de cada llamada
+  ---
+  duration_ms: 1.5775
+  type: 'test'
+  ...
+# Subtest: chat gemini: reenvía la firma guardada en el historial
+ok 304 - chat gemini: reenvía la firma guardada en el historial
+  ---
+  duration_ms: 1.1844
+  type: 'test'
+  ...
+# Subtest: chat gemini 3: chats antiguos sin firma usan la firma de relleno solo en la primera llamada
+ok 305 - chat gemini 3: chats antiguos sin firma usan la firma de relleno solo en la primera llamada
+  ---
+  duration_ms: 1.9759
+  type: 'test'
+  ...
+# Subtest: chat: otros proveedores nunca reciben extra_content
+ok 306 - chat: otros proveedores nunca reciben extra_content
+  ---
+  duration_ms: 1.229
+  type: 'test'
+  ...
+# Subtest: chat deepseek: captura reasoning_content y lo devuelve junto a las herramientas
+ok 307 - chat deepseek: captura reasoning_content y lo devuelve junto a las herramientas
+  ---
+  duration_ms: 5.5698
+  type: 'test'
+  ...
+# Subtest: chat openrouter: une reasoning_details del stream y los devuelve (sin firma de relleno)
+ok 308 - chat openrouter: une reasoning_details del stream y los devuelve (sin firma de relleno)
+  ---
+  duration_ms: 3.2302
+  type: 'test'
+  ...
+# Subtest: chat: el razonamiento guardado solo se envía a la familia que lo usa
+ok 309 - chat: el razonamiento guardado solo se envía a la familia que lo usa
+  ---
+  duration_ms: 2.4814
+  type: 'test'
+  ...
+# Subtest: log: escribe con fecha y nivel, y oculta claves y tokens
+ok 310 - log: escribe con fecha y nivel, y oculta claves y tokens
+  ---
+  duration_ms: 302.2685
+  type: 'test'
+  ...
+# Subtest: log: rota al pasar de 1 MB y funciona sin carpeta
+ok 311 - log: rota al pasar de 1 MB y funciona sin carpeta
+  ---
+  duration_ms: 262.3198
+  type: 'test'
+  ...
+# Subtest: storage: cifrado local sin keyring, ida y vuelta, y compatibilidad con valores antiguos
+ok 312 - storage: cifrado local sin keyring, ida y vuelta, y compatibilidad con valores antiguos
+  ---
+  duration_ms: 231.8998
+  type: 'test'
+  ...
+# Subtest: storage: escritura atómica con nombres temporales únicos
+ok 313 - storage: escritura atómica con nombres temporales únicos
+  ---
+  duration_ms: 169.5236
+  type: 'test'
+  ...
+# Subtest: storage.readJson: guarda una copia del archivo dañado y lo registra
+ok 314 - storage.readJson: guarda una copia del archivo dañado y lo registra
+  ---
+  duration_ms: 220.5557
+  type: 'test'
+  ...
+# Subtest: fetch_url: se conecta solo a las direcciones ya validadas (no vuelve a resolver el nombre)
+ok 315 - fetch_url: se conecta solo a las direcciones ya validadas (no vuelve a resolver el nombre)
+  ---
+  duration_ms: 269.2195
+  type: 'test'
+  ...
+# Subtest: fetch_url: un nombre que cambia a una red privada después de validar no sale
+ok 316 - fetch_url: un nombre que cambia a una red privada después de validar no sale
+  ---
+  duration_ms: 21.0261
+  type: 'test'
+  ...
+# Subtest: describe test_open: dice puerto, ventana y URL (nunca "undefined")
+ok 317 - describe test_open: dice puerto, ventana y URL (nunca "undefined")
+  ---
+  duration_ms: 1.6582
+  type: 'test'
+  ...
+# Subtest: main.js: instancia única, registro de errores y avisos
+ok 318 - main.js: instancia única, registro de errores y avisos
+  ---
+  duration_ms: 2.8018
+  type: 'test'
+  ...
+# Subtest: textos de autorización del Betatester: 10 minutos, no "hasta cerrar la app"
+ok 319 - textos de autorización del Betatester: 10 minutos, no "hasta cerrar la app"
+  ---
+  duration_ms: 5.8055
+  type: 'test'
+  ...
+# Subtest: i18n: en inglés traduce textos y atributos; en español no toca nada
+ok 320 - i18n: en inglés traduce textos y atributos; en español no toca nada
+  ---
+  duration_ms: 9.8799
+  type: 'test'
+  ...
+# Subtest: i18n: idioma automático según el sistema y textos que la app cambia después
+ok 321 - i18n: idioma automático según el sistema y textos que la app cambia después
+  ---
+  duration_ms: 44.6051
+  type: 'test'
+  ...
+# Subtest: i18n: el observador traduce lo que se crea después
+ok 322 - i18n: el observador traduce lo que se crea después
+  ---
+  duration_ms: 14.3105
+  type: 'test'
+  ...
+# Subtest: i18n: el diccionario es coherente con la interfaz
+ok 323 - i18n: el diccionario es coherente con la interfaz
+  ---
+  duration_ms: 53.4348
+  type: 'test'
+  ...
+# Subtest: scan.js es una función autocontenida que se puede inyectar
+ok 324 - scan.js es una función autocontenida que se puede inyectar
+  ---
+  duration_ms: 9.252
+  type: 'test'
+  ...
+# 2026-11-29T16:33:16.683Z ERROR [keys.json] SyntaxError: Unexpected end of JSON input
+#     at JSON.parse (<anonymous>)
+#     at readJson (C:\\Users\\santi\\Desktop\\Rs-Agent\\src\\main\\core\\storage.js:55:21)
+#     at Object.readKeys (C:\\Users\\santi\\Desktop\\Rs-Agent\\src\\main\\services\\keys.js:9:15)
+#     at C:\\Users\\santi\\Desktop\\Rs-Agent\\tests\\unit\\seguridad2.test.js:130:35
+#     at sandbox (C:\\Users\\santi\\Desktop\\Rs-Agent\\tests\\unit\\seguridad2.test.js:31:16)
+#     at TestContext.<anonymous> (C:\\Users\\santi\\Desktop\\Rs-Agent\\tests\\unit\\seguridad2.test.js:107:5)
+#     at Test.runInAsyncScope (node:async_hooks:214:14)
+#     at Test.run (node:internal/test_runner/test:1047:25)
+#     at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+#     at Test.postRun (node:internal/test_runner/test:1173:19)
+# 2026-11-29T16:33:17.365Z ERROR [permisos.json] SyntaxError: Unexpected end of JSON input
+#     at JSON.parse (<anonymous>)
+#     at Object.readJson (C:\\Users\\santi\\Desktop\\Rs-Agent\\src\\main\\core\\storage.js:55:21)
+#     at Object.addCommand (C:\\Users\\santi\\Desktop\\Rs-Agent\\src\\main\\agent\\perms.js:61:34)
+#     at TestContext.<anonymous> (C:\\Users\\santi\\Desktop\\Rs-Agent\\tests\\unit\\seguridad2.test.js:189:11)
+#     at Test.runInAsyncScope (node:async_hooks:214:14)
+#     at Test.run (node:internal/test_runner/test:1047:25)
+#     at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+#     at Test.postRun (node:internal/test_runner/test:1173:19)
+#     at Test.run (node:internal/test_runner/test:1101:12)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+# Subtest: private.restrict: chmod en Linux y icacls en Windows
+ok 325 - private.restrict: chmod en Linux y icacls en Windows
+  ---
+  duration_ms: 38.8873
+  type: 'test'
+  ...
+# Subtest: storage y log aplican permisos privados a claves, semilla y carpeta del registro
+ok 326 - storage y log aplican permisos privados a claves, semilla y carpeta del registro
+  ---
+  duration_ms: 125.9201
+  type: 'test'
+  ...
+# Subtest: storage.upgrade y keys.upgradeKeys: las claves en base64 pasan al cifrado local
+ok 327 - storage.upgrade y keys.upgradeKeys: las claves en base64 pasan al cifrado local
+  ---
+  duration_ms: 421.3638
+  type: 'test'
+  ...
+# Subtest: IPC logs:open: abre la carpeta del registro o explica por qué no puede
+ok 328 - IPC logs:open: abre la carpeta del registro o explica por qué no puede
+  ---
+  duration_ms: 398.5611
+  type: 'test'
+  ...
+# Subtest: chats:list anota los chats dañados en vez de ocultarlos
+ok 329 - chats:list anota los chats dañados en vez de ocultarlos
+  ---
+  duration_ms: 236.3291
+  type: 'test'
+  ...
+# Subtest: perms.addCommand: un permisos.json dañado no se pierde al guardar un comando nuevo
+ok 330 - perms.addCommand: un permisos.json dañado no se pierde al guardar un comando nuevo
+  ---
+  duration_ms: 76.8172
+  type: 'test'
+  ...
+# Subtest: main.js: mejora las claves antiguas cuando no hay keyring
+ok 331 - main.js: mejora las claves antiguas cuando no hay keyring
+  ---
+  duration_ms: 4.262
+  type: 'test'
+  ...
+# Subtest: CI: el selftest nativo corre en Linux (pantalla virtual) y en Windows
+ok 332 - CI: el selftest nativo corre en Linux (pantalla virtual) y en Windows
+  ---
+  duration_ms: 1.4852
+  type: 'test'
+  ...
+# Subtest: CI: la publicación crea una Release con los instaladores y sumas de verificación
+ok 333 - CI: la publicación crea una Release con los instaladores y sumas de verificación
+  ---
+  duration_ms: 2.3492
+  type: 'test'
+  ...
+# Subtest: paquete: dependencias del .deb y jsdom solo para desarrollo
+ok 334 - paquete: dependencias del .deb y jsdom solo para desarrollo
+  ---
+  duration_ms: 3.3116
+  type: 'test'
+  ...
+# Subtest: safe: acepta rutas internas y rechaza ../
+ok 335 - safe: acepta rutas internas y rechaza ../
+  ---
+  duration_ms: 36.544
+  type: 'test'
+  ...
+# Subtest: safe: bloquea symlink que escapa
+ok 336 - safe: bloquea symlink que escapa # SKIP
+  ---
+  duration_ms: 0.5457
+  type: 'test'
+  ...
+# Subtest: safe: symlink roto
+ok 337 - safe: symlink roto # SKIP
+  ---
+  duration_ms: 0.3225
+  type: 'test'
+  ...
+# Subtest: list_dir
+ok 338 - list_dir
+  ---
+  duration_ms: 55.0941
+  type: 'test'
+  ...
+# Subtest: read_file: completo y por rango
+ok 339 - read_file: completo y por rango
+  ---
+  duration_ms: 51.8568
+  type: 'test'
+  ...
+# Subtest: read_file: errores
+ok 340 - read_file: errores
+  ---
+  duration_ms: 40.8618
+  type: 'test'
+  ...
+# Subtest: read_file: recorta a 20000 caracteres
+ok 341 - read_file: recorta a 20000 caracteres
+  ---
+  duration_ms: 17.4333
+  type: 'test'
+  ...
+# Subtest: write_file: crea carpetas padre
+ok 342 - write_file: crea carpetas padre
+  ---
+  duration_ms: 22.1765
+  type: 'test'
+  ...
+# Subtest: write_file: valida content y ruta
+ok 343 - write_file: valida content y ruta
+  ---
+  duration_ms: 4.0511
+  type: 'test'
+  ...
+# Subtest: edit_file: reemplazo único
+ok 344 - edit_file: reemplazo único
+  ---
+  duration_ms: 100.4201
+  type: 'test'
+  ...
+# Subtest: edit_file: no interpreta $& en el reemplazo
+ok 345 - edit_file: no interpreta $& en el reemplazo
+  ---
+  duration_ms: 89.4695
+  type: 'test'
+  ...
+# Subtest: edit_file: errores (0 o varias coincidencias, vacíos)
+ok 346 - edit_file: errores (0 o varias coincidencias, vacíos)
+  ---
+  duration_ms: 28.3533
+  type: 'test'
+  ...
+# Subtest: make_dir y delete_path
+ok 347 - make_dir y delete_path
+  ---
+  duration_ms: 40.125
+  type: 'test'
+  ...
+# Subtest: search_text: básico, ignora node_modules y binarios
+ok 348 - search_text: básico, ignora node_modules y binarios
+  ---
+  duration_ms: 67.1229
+  type: 'test'
+  ...
+# Subtest: search_text: case_sensitive, regex, glob, path, sin resultados
+ok 349 - search_text: case_sensitive, regex, glob, path, sin resultados
+  ---
+  duration_ms: 105.5034
+  type: 'test'
+  ...
+# Subtest: search_text: max_results trunca y skip excluye
+ok 350 - search_text: max_results trunca y skip excluye
+  ---
+  duration_ms: 24.527
+  type: 'test'
+  ...
+# Subtest: search_text: recorta líneas largas a 200
+ok 351 - search_text: recorta líneas largas a 200
+  ---
+  duration_ms: 18.1362
+  type: 'test'
+  ...
+# Subtest: find_files: por nombre, por ruta y ** 
+ok 352 - find_files: por nombre, por ruta y ** 
+  ---
+  duration_ms: 114.3203
+  type: 'test'
+  ...
+# Subtest: find_files: max_results
+ok 353 - find_files: max_results
+  ---
+  duration_ms: 45.4292
+  type: 'test'
+  ...
+# Subtest: run_command: salida y exit code
+ok 354 - run_command: salida y exit code
+  ---
+  duration_ms: 395.3553
+  type: 'test'
+  ...
+# Subtest: run_command: cwd, cwd inexistente y comando enorme
+ok 355 - run_command: cwd, cwd inexistente y comando enorme
+  ---
+  duration_ms: 101.4004
+  type: 'test'
+  ...
+# Subtest: run_command: comando largo (>6000) por script temporal
+ok 356 - run_command: comando largo (>6000) por script temporal # SKIP
+  ---
+  duration_ms: 0.3007
+  type: 'test'
+  ...
+# Subtest: run_command: recorta salida enorme
+ok 357 - run_command: recorta salida enorme
+  ---
+  duration_ms: 593.5651
+  type: 'test'
+  ...
+# Subtest: run_command: AbortSignal cancela
+ok 358 - run_command: AbortSignal cancela
+  ---
+  duration_ms: 789.5363
+  type: 'test'
+  ...
+# Subtest: fetch_url: valida URL, protocolo y metadata
+ok 359 - fetch_url: valida URL, protocolo y metadata
+  ---
+  duration_ms: 7.6858
+  type: 'test'
+  ...
+# Subtest: fetch_url: servidor local (html, json, errores, tipo no compatible)
+ok 360 - fetch_url: servidor local (html, json, errores, tipo no compatible)
+  ---
+  duration_ms: 172.0945
+  type: 'test'
+  ...
+# Subtest: run: herramienta desconocida
+ok 361 - run: herramienta desconocida
+  ---
+  duration_ms: 1.1696
+  type: 'test'
+  ...
+# Subtest: toolsFor: modos plan / test / normal
+ok 362 - toolsFor: modos plan / test / normal
+  ---
+  duration_ms: 0.8575
+  type: 'test'
+  ...
+# Subtest: find / onlyCommand / listFiles
+ok 363 - find / onlyCommand / listFiles
+  ---
+  duration_ms: 16.8103
+  type: 'test'
+  ...
+# Subtest: READ_ONLY y EDITS
+ok 364 - READ_ONLY y EDITS
+  ---
+  duration_ms: 0.2935
+  type: 'test'
+  ...
+# Subtest: tutorial: tiene pasos con título, texto y capítulo
+ok 365 - tutorial: tiene pasos con título, texto y capítulo
+  ---
+  duration_ms: 3.0466
+  type: 'test'
+  ...
+# Subtest: tutorial: todos los textos, capítulos y ejemplos están traducidos al inglés
+ok 366 - tutorial: todos los textos, capítulos y ejemplos están traducidos al inglés
+  ---
+  duration_ms: 2.4572
+  type: 'test'
+  ...
+# Subtest: tutorial: los ejemplos corresponden a un paso real
+ok 367 - tutorial: los ejemplos corresponden a un paso real
+  ---
+  duration_ms: 0.3917
+  type: 'test'
+  ...
+# Subtest: tutorial: los pasos de Configuración apuntan a filas que existen
+ok 368 - tutorial: los pasos de Configuración apuntan a filas que existen
+  ---
+  duration_ms: 1345.0621
+  type: 'test'
+  ...
+# Subtest: judge: no decide antes de 10 s
+ok 369 - judge: no decide antes de 10 s
+  ---
+  duration_ms: 3.6566
+  type: 'test'
+  ...
+# Subtest: judge: inactivo = sin log, sin CPU y sin procesos nuevos
+ok 370 - judge: inactivo = sin log, sin CPU y sin procesos nuevos
+  ---
+  duration_ms: 3.182
+  type: 'test'
+  ...
+# Subtest: judge: con puertos escuchando es app en segundo plano
+ok 371 - judge: con puertos escuchando es app en segundo plano
+  ---
+  duration_ms: 0.723
+  type: 'test'
+  ...
+# Subtest: judge: la CPU, el log o los procesos nuevos cuentan como actividad
+ok 372 - judge: la CPU, el log o los procesos nuevos cuentan como actividad
+  ---
+  duration_ms: 0.8383
+  type: 'test'
+  ...
+# Subtest: parsePsLinux y descendants
+ok 373 - parsePsLinux y descendants
+  ---
+  duration_ms: 4.368
+  type: 'test'
+  ...
+# Subtest: parseSs: puertos y conexiones solo del árbol
+ok 374 - parseSs: puertos y conexiones solo del árbol
+  ---
+  duration_ms: 1.33
+  type: 'test'
+  ...
+# Subtest: fromWin acepta objetos sueltos y listas
+ok 375 - fromWin acepta objetos sueltos y listas
+  ---
+  duration_ms: 2.4033
+  type: 'test'
+  ...
+# Subtest: describeRun: diagnóstico según el veredicto
+ok 376 - describeRun: diagnóstico según el veredicto
+  ---
+  duration_ms: 1.7213
+  type: 'test'
+  ...
+# Subtest: start: si hay una ventana nueva no da el proceso por muerto (diálogo de error)
+ok 377 - start: si hay una ventana nueva no da el proceso por muerto (diálogo de error)
+  ---
+  duration_ms: 560.479
+  type: 'test'
+  ...
+# Subtest: ventana: sin datos guardados abre con el tamaño por defecto
+ok 378 - ventana: sin datos guardados abre con el tamaño por defecto
+  ---
+  duration_ms: 30.3382
+  type: 'test'
+  ...
+# Subtest: ventana: restaura tamaño, posición y maximizado guardados
+ok 379 - ventana: restaura tamaño, posición y maximizado guardados
+  ---
+  duration_ms: 28.2372
+  type: 'test'
+  ...
+# Subtest: ventana: ignora datos corruptos o una posición fuera de todas las pantallas
+ok 380 - ventana: ignora datos corruptos o una posición fuera de todas las pantallas
+  ---
+  duration_ms: 35.8373
+  type: 'test'
+  ...
+# Subtest: ventana: guarda al redimensionar (con pausa) y al cerrar
+ok 381 - ventana: guarda al redimensionar (con pausa) y al cerrar
+  ---
+  duration_ms: 630.3688
+  type: 'test'
+  ...
+1..381
+# tests 381
+# suites 0
+# pass 376
+# fail 0
+# cancelled 0
+# skipped 5
+# todo 0
+# duration_ms 72416.8113

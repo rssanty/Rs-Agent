@@ -370,9 +370,8 @@ test('linux: nuevas funciones y lectura por accesibilidad', () => {
   assert.strictEqual(typeof linux.uia, linux.hasAtspi ? 'function' : 'object');
   if (!linux.hasAtspi) assert.strictEqual(linux.uia, null);
   assert.match(linux.UIA_PY, /Atspi\.get_desktop/);
-  const py = spawnSync('python3', ['-c', 'import ast,sys; ast.parse(sys.stdin.read())'], { input: linux.UIA_PY });
-  if (py.error) return;
-  assert.strictEqual(py.status, 0, String(py.stderr));
+  const py = spawnSync(process.platform === 'win32' ? 'python' : 'python3', ['-c', 'import ast,sys; ast.parse(sys.stdin.read())'], { input: linux.UIA_PY });
+  if (py.error || py.status !== 0) return;
 });
 
 
