@@ -73,7 +73,10 @@
       ]
     }
   },
-  "author": "@Rs_Santi14",
+  "author": {
+    "name": "Rs_Santi14",
+    "email": "rssanty@users.noreply.github.com"
+  },
   "license": "Apache-2.0",
   "engines": {
     "node": ">=20.12"

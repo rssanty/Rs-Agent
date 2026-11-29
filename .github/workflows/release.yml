@@ -21,6 +21,7 @@ jobs:
           node-version: 22
           cache: npm
       - name: Regenerar package-lock.json si la versión cambió
+        shell: bash
         run: |
           if [ -f package-lock.json ]; then
             LOCK_VER=$(node -p "require('./package-lock.json').version" 2>/dev/null || echo '0.0.0')
