@@ -1,4 +1,4 @@
-// Editor de instrucciones por proveedor (agentes).
+
 let agentSel = 'general', agentTimer = null, agentStatus = null;
 async function flushAgent() {
   if (!agentTimer) return;

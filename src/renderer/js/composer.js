@@ -1,6 +1,6 @@
-// Compositor: adjuntos, arrastrar/pegar, chips y envío.
+
 let attached = [];
-// /permiso-chat all: aprueba todo sin preguntar en esa pestaña, hasta cambiarlo o abrir otro chat.
+
 const permAll = { chat: false, work: false };
 const MAX_FILE = 15 * 1024 * 1024, MAX_FILES = 8;
 let readingFiles = 0;

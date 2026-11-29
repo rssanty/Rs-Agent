@@ -1,4 +1,4 @@
-// Árbol de archivos del proyecto.
+
 let treeTimer = null;
 const refreshTree = () => { clearTimeout(treeTimer); treeTimer = setTimeout(() => { if (tab === 'work') renderTree(); }, 250); };
 

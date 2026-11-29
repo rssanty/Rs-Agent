@@ -150,7 +150,7 @@ function Prep($h) {
 
 const cleanErr = s => String(s).split('\n').map(l => l.trim()).filter(l => l && !/^(At |\+|CategoryInfo|FullyQualifiedErrorId|\s*~)/.test(l)).join(' ').slice(0, 300);
 
-// Carpeta privada y aleatoria por proceso (nombre impredecible): evita que otro proceso plante una DLL o un .ps1 en una ruta adivinable de %TEMP%.
+
 let privDir = null;
 function priv() {
   if (!privDir) {

@@ -152,7 +152,7 @@ async function resize(hwnd, w, h, signal) {
 
 const hasAtspi = process.platform === 'linux' && spawnSync('python3', ['-c', 'import gi; gi.require_version("Atspi", "2.0"); from gi.repository import Atspi'], { stdio: 'ignore' }).status === 0;
 
-// Árbol de accesibilidad (AT-SPI): nombres de botones e iconos que el OCR no puede leer.
+
 const UIA_PY = `
 import sys, json
 import gi

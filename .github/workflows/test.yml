@@ -19,6 +19,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci || npm install
+      - name: Linter
+        run: npm run lint
       - name: Pruebas
         run: npm test
       - name: Dependencias del Betatester (Linux)
@@ -32,6 +34,9 @@ jobs:
       - name: Selftest nativo (Windows)
         if: runner.os == 'Windows'
         run: npm run selftest
-      - name: Cobertura
+      - name: Cobertura (mínimo 70 % de líneas)
         if: runner.os == 'Linux'
-        run: npm run test:coverage 2>&1 | grep -E "^# (tests|pass|fail|all files)" >> "$GITHUB_STEP_SUMMARY" || true
+        shell: bash
+        run: |
+          set -o pipefail
+          npm run test:coverage 2>&1 | tee cobertura.log | grep -E "^# (tests|pass|fail|all files)" >> "$GITHUB_STEP_SUMMARY"

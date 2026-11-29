@@ -103,11 +103,11 @@ async function open(url, headers, body, signal, onRetry) {
   }
 }
 
-// Razonamiento que hay que devolver al proveedor en los pasos siguientes (si no, responde 400).
-// Se captura de cualquier proveedor compatible con OpenAI y solo se reenvía a la familia que lo exige:
-//  - google: firma de pensamiento de cada llamada (extra_content.google.thought_signature).
-//  - openrouter: reasoning_details del mensaje (incluye la firma de Gemini 3 y otros modelos).
-//  - deepseek: reasoning_content del mensaje (obligatorio en modo pensamiento con herramientas).
+
+
+
+
+
 const DUMMY_SIGNATURE = 'skip_thought_signature_validator';
 function family(provider, url) {
   const u = String(url || '');
@@ -116,14 +116,14 @@ function family(provider, url) {
   if (provider === 'deepseek' || /api\.deepseek\.com/.test(u)) return 'deepseek';
   return null;
 }
-// Gemini 3 admite una firma de relleno en la primera llamada si el chat es anterior a guardarla.
+
 function thoughtSig(call, index, fam, model) {
   if (fam !== 'google') return {};
   if (call.extra) return { extra_content: call.extra };
   if (index === 0 && /gemini-3/i.test(model || '')) return { extra_content: { google: { thought_signature: DUMMY_SIGNATURE } } };
   return {};
 }
-// Une los fragmentos de reasoning_details que llegan por streaming (mismo index y tipo = mismo bloque).
+
 function mergeDetails(list, items) {
   for (const it of items) {
     if (!it || typeof it !== 'object') continue;
@@ -132,7 +132,7 @@ function mergeDetails(list, items) {
     for (const [k, v] of Object.entries(it)) prev[k] = (k === 'text' || k === 'summary') && typeof v === 'string' ? (prev[k] || '') + v : v;
   }
 }
-// Mensaje del asistente tal como lo espera cada familia.
+
 function assistantMessage(m, fam, model, hasTools) {
   const msg = { role: 'assistant', content: m.content || null };
   if (m.calls?.length) msg.tool_calls = m.calls.map((c, i) => ({ id: c.id, type: 'function', function: { name: c.name, arguments: JSON.stringify(c.args) }, ...thoughtSig(c, i, fam, model) }));

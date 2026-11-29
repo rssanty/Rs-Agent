@@ -1,5 +1,5 @@
 'use strict';
-// Arranca la interfaz real (index.html + sus scripts) en jsdom con un "api" falso que registra las llamadas.
+
 const path = require('path');
 const { JSDOM, VirtualConsole } = require('jsdom');
 const { PROVIDERS } = require('../src/main/agent/providers');

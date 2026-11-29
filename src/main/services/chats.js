@@ -1,5 +1,5 @@
 'use strict';
-// Persistencia de chats y conversión del historial a lo que ve el renderer.
+
 const fs = require('fs');
 const path = require('path');
 const state = require('../core/state');

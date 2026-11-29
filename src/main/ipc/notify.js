@@ -1,5 +1,5 @@
 'use strict';
-// IPC: avisos, toast y tema de la barra de título.
+
 const { ipcMain } = require('electron');
 const state = require('../core/state');
 const { notify, closeToast, focusMain } = require('../core/notify');

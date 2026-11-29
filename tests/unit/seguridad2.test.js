@@ -1,4 +1,4 @@
-// Permisos privados, claves antiguas, registro desde los ajustes, chats dañados, permisos y flujos de CI.
+
 const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs');
@@ -22,7 +22,7 @@ function withEnv(env, fn) {
   for (const k of Object.keys(env)) { old[k] = process.env[k]; if (env[k] === undefined) delete process.env[k]; else process.env[k] = env[k]; }
   try { return fn(); } finally { for (const k of Object.keys(env)) { if (old[k] === undefined) delete process.env[k]; else process.env[k] = old[k]; } }
 }
-// Carga módulos con 'child_process.spawnSync' y 'electron' sustituidos.
+
 function sandbox({ spawn, electron }, mods, fn) {
   const origSpawn = cp.spawnSync, load = Module._load;
   if (spawn) cp.spawnSync = spawn;
@@ -86,7 +86,7 @@ test('storage y log aplican permisos privados a claves, semilla y carpeta del re
         log.init(null);
       }));
     });
-    // si icacls falla se anota en el registro (la 2.ª llamada del doble falla)
+    
     const logDir = path.join(d, 'logs2');
     sandbox({ spawn: () => ({ status: 1 }) }, ['core/private.js', 'core/log.js', 'core/storage.js'], () => {
       withEnv({ USERNAME: 'ana' }, () => asPlatform('win32', () => {
@@ -125,7 +125,7 @@ test('storage.upgrade y keys.upgradeKeys: las claves en base64 pasan al cifrado 
       assert.strictEqual(keys.getKey('anthropic', 'principal'), 'sk-formato-antiguo');
       assert.strictEqual(keys.upgradeKeys(), 0, 'la segunda vez no cambia nada');
 
-      // archivo dañado: se conserva una copia y no se pierde al guardar otra clave
+      
       fs.writeFileSync(path.join(d, 'keys.json'), '{"openai":');
       assert.deepStrictEqual(keys.readKeys(), {});
       assert.ok(fs.readdirSync(d).some(n => n.startsWith('keys.json.corrupto-')));
@@ -202,7 +202,7 @@ test('main.js: mejora las claves antiguas cuando no hay keyring', () => {
   assert.match(m, /if \(!safeStorage\.isEncryptionAvailable\(\)\) \{\s*try \{ const n = require\('\.\/services\/keys'\)\.upgradeKeys\(\)/);
 });
 
-// ---- CI y empaquetado
+
 const wf = n => fs.readFileSync(path.join(root, '.github/workflows', n), 'utf8');
 
 test('CI: el selftest nativo corre en Linux (pantalla virtual) y en Windows', () => {

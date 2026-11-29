@@ -1,4 +1,4 @@
-// Detección heurística de iconos sin texto en una captura PNG (apps nativas, sin DOM).
+
 const fs = require('fs');
 const zlib = require('zlib');
 
@@ -39,7 +39,7 @@ function decodePng(buf) {
   return { w, h, g };
 }
 
-// Palabra que el OCR probablemente leyó de un icono (símbolos sueltos o baja confianza).
+
 const isJunk = k => (k.c != null && k.c < 70 && String(k.t).length <= 3) || /^[^\p{L}\p{N}]{1,3}$/u.test(String(k.t)) || (String(k.t).length <= 2 && k.w >= 30 && k.h >= 30);
 
 function findIcons(file, allWords = [], { min = 12, max = 72, scale = 1, limit = 30 } = {}) {

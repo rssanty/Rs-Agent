@@ -1,5 +1,5 @@
 'use strict';
-// IPC: carpeta de trabajo, árbol de archivos, permisos del proyecto y deshacer cambios.
+
 const fs = require('fs');
 const path = require('path');
 const { ipcMain, dialog } = require('electron');

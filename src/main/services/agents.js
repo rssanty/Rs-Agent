@@ -1,5 +1,5 @@
 'use strict';
-// Instrucciones personalizadas por proveedor (archivos .md en userData/agents).
+
 const fs = require('fs');
 const path = require('path');
 const { agentsDir } = require('../core/paths');

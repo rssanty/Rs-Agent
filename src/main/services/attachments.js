@@ -1,5 +1,5 @@
 'use strict';
-// Adjuntos del chat: imágenes y PDF como bloques nativos, texto dentro del mensaje, el resto a disco.
+
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
@@ -11,7 +11,7 @@ const IMG_MIME = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jp
 const TEXT_EXT = new Set(['.txt', '.md', '.json', '.js', '.mjs', '.cjs', '.ts', '.tsx', '.jsx', '.css', '.html', '.htm', '.xml', '.csv', '.tsv', '.log', '.yml', '.yaml', '.toml', '.ini', '.py', '.java', '.c', '.h', '.cpp', '.cs', '.go', '.rs', '.php', '.rb', '.sh', '.bat', '.ps1', '.sql', '.svg', '.conf', '.cfg', '.vue', '.kt', '.swift']);
 const MB = 1024 * 1024;
 
-// Convierte los adjuntos en: imágenes/PDF (bloques nativos), texto (dentro del mensaje) u otros (copiados al disco).
+
 function buildUser(text, files, s) {
   const atts = [], notes = [], names = [], list = [];
   let total = 0;

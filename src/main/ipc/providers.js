@@ -1,5 +1,5 @@
 'use strict';
-// IPC: proveedores, API keys y modelos.
+
 const { ipcMain } = require('electron');
 const { PROVIDERS, listModels, speedTest, workingModels } = require('../agent/providers');
 const { enc } = require('../core/storage');

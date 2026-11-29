@@ -1,4 +1,4 @@
-// La interfaz real (index.html y sus scripts) en jsdom con un api falso.
+
 const test = require('node:test');
 const assert = require('node:assert');
 const { boot } = require('../renderer-env');
@@ -85,7 +85,7 @@ test('interfaz: ajustes con selector de idioma y botón del registro de errores'
     assert.ok(u.calls.some(c => c[0] === 'openLogs'));
     assert.strictEqual(log.textContent, 'Abierto ✓');
 
-    // cambiar a inglés traduce al instante y se recuerda
+    
     sel.value = 'en';
     sel.dispatchEvent(new u.w.Event('change'));
     await sleep(40);
@@ -96,7 +96,7 @@ test('interfaz: ajustes con selector de idioma y botón del registro de errores'
     assert.strictEqual(log.textContent, 'Opened ✓');
     assert.deepStrictEqual([...u.doc.querySelectorAll('#vConfig .cm')].map(text), ['General', 'Providers', 'Usage and costs', 'Appearance', 'Projects', 'MCP', 'Shortcuts'], 'el menú de ajustes entero en inglés');
 
-    // y de vuelta al español
+    
     sel.value = 'es';
     sel.dispatchEvent(new u.w.Event('change'));
     await sleep(40);

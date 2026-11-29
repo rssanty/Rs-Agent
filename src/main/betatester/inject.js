@@ -1,5 +1,5 @@
-// Se precarga en el proceso principal de Electron (NODE_OPTIONS=--require) y abre el puerto de depuración
-// justo cuando la app pide 'electron', antes de que arranque.
+
+
 if (process.type === 'browser' && process.env.RSAGENT_CDP_PORT) {
   const Module = require('module');
   const orig = Module._load;

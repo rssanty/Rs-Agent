@@ -1,5 +1,5 @@
 'use strict';
-// Registro de errores en userData/logs/app.log (rota a 1 MB). Oculta claves y tokens.
+
 const fs = require('fs');
 const path = require('path');
 const { restrict } = require('./private');

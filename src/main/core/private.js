@@ -1,5 +1,5 @@
 'use strict';
-// Deja un archivo o carpeta accesible solo para el usuario actual (0600/0700 en Linux; icacls en Windows).
+
 const fs = require('fs');
 const { spawnSync } = require('child_process');
 

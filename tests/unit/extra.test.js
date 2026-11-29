@@ -15,7 +15,7 @@ const { tmp, rm } = require('../helpers');
 
 const srv = h => new Promise(r => { const s = http.createServer(h); s.listen(0, '127.0.0.1', () => r({ s, port: s.address().port })); });
 
-// ---- cdp
+
 test('cdp.freePort: devuelve puertos libres y distintos usables', async () => {
   const a = await cdp.freePort();
   assert.ok(a > 0 && a < 65536);
@@ -54,7 +54,7 @@ test('cdp.findBrowser: devuelve ruta existente o null', () => {
   assert.ok(b === null || fs.existsSync(b));
 });
 
-// ---- perms: casos adicionales
+
 test('perms.classify: casos adicionales', () => {
   const c = perms.classify;
   assert.strictEqual(c('git diff HEAD~1').safe, true);
@@ -87,7 +87,7 @@ test('perms.classify: casos adicionales', () => {
 test('perms.evaluate: globs especiales y sensibilidad', () => {
   const root = path.resolve('/tmp/p');
   const r = { comandos: perms.EMPTY.comandos, rutas: { permitir: [], preguntar: [], bloquear: ['a.b', 'dir/*.key', './x/**'] } };
-  assert.strictEqual(perms.evaluate(r, 'read_file', { path: 'aXb' }, root), 'allow'); // el punto es literal
+  assert.strictEqual(perms.evaluate(r, 'read_file', { path: 'aXb' }, root), 'allow'); 
   assert.strictEqual(perms.evaluate(r, 'read_file', { path: 'a.b' }, root), 'block');
   assert.strictEqual(perms.evaluate(r, 'read_file', { path: 'dir/z.key' }, root), 'block');
   assert.strictEqual(perms.evaluate(r, 'read_file', { path: 'dir/sub/z.key' }, root), 'allow');
@@ -95,7 +95,7 @@ test('perms.evaluate: globs especiales y sensibilidad', () => {
   assert.strictEqual(perms.evaluate(r, 'read_file', { path: 'a.b/hijo' }, root), 'block');
 });
 
-// ---- tools: casos adicionales
+
 test('tools.search_text: salta archivos grandes (>1.5MB) y binarios', async () => {
   const d = tmp();
   try {
@@ -160,7 +160,7 @@ test('tools.run_command: timeout/abort previo mata el proceso', async () => {
   } finally { rm(d); }
 });
 
-// ---- diff / backup / compact: adicionales
+
 test('diff: cambios solo de espacios y líneas vacías', () => {
   assert.ok(diff('a', 'a ').some(o => o.t === '+'));
   assert.ok(diff('a\n', 'a').some(o => o.t !== ' '));
@@ -205,7 +205,7 @@ test('compact.transcript: usa JSON truncado de args a 200', () => {
   assert.ok(t.length < 300);
 });
 
-// ---- providers: adicionales
+
 test('providers: http://localhost permitido, http remoto no', async () => {
   const { s, port } = await srv((q, r) => r.end('data: [DONE]\n\n'));
   try {
@@ -220,9 +220,9 @@ test('providers: error HTTP con cuerpo no JSON y mensaje largo se recorta', asyn
   try {
     const orig = global.fetch; let n = 0;
     global.fetch = async (...a) => { n++; return orig(...a); };
-    // 500 reintenta MAX_RETRIES veces; se acelera usando retry-after=0 no disponible, por eso se usa 400
+    
     s.close();
-  } finally { /* noop */ }
+  } finally {  }
   const s2 = await srv((q, r) => { r.statusCode = 400; r.end('y'.repeat(2000)); });
   try {
     await assert.rejects(pr.chat({ provider: 'custom', model: 'm', key: 'k', effort: 'auto', system: 's', history: [], tools: [], customUrl: `http://127.0.0.1:${s2.port}` }), e => e.message.length < 300 && /Error HTTP 400/.test(e.message));

@@ -24,7 +24,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 const { fakeBrowser, withBrowser } = require('../fake-browser');
 
-// ---- overlay
+
 test('overlay: sin Electron no hace nada y no falla', async () => {
   assert.strictEqual(overlay.show('x', async () => null), false);
   await overlay.suspend();
@@ -35,7 +35,7 @@ test('overlay: sin Electron no hace nada y no falla', async () => {
   assert.match(overlay.HTML, /#1e90ff/);
 });
 
-// ---- cdp: marco azul
+
 test('cdp.overlay: inyecta y quita el marco azul con la etiqueta', async () => {
   const seen = [];
   await withBrowser(msg => { seen.push(msg); return { result: msg.method === 'Page.addScriptToEvaluateOnNewDocument' ? { identifier: 'id1' } : {} }; }, async c => {
@@ -49,7 +49,7 @@ test('cdp.overlay: inyecta y quita el marco azul con la etiqueta', async () => {
   });
 });
 
-// ---- cdp: hover, arrastrar, tamaño
+
 test('cdp.hover mueve el mouse hasta el punto', async () => {
   const ev = [];
   await withBrowser(msg => { if (msg.method === 'Input.dispatchMouseEvent') ev.push(msg.params); return {}; }, async c => {
@@ -100,7 +100,7 @@ test('cdp.resize: emula un tamaño y lo restaura', async () => {
   });
 });
 
-// ---- cdp: diálogos y archivos
+
 test('cdp: detecta diálogos de JavaScript y los responde', async () => {
   const ev = [];
   await withBrowser(msg => {
@@ -175,7 +175,7 @@ test('cdp.perf: junta métricas de la página', async () => {
   });
 });
 
-// ---- diff
+
 const gray = (w, h, fn) => { const rgb = Buffer.alloc(w * h * 3); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const v = fn(x, y), i = (y * w + x) * 3; rgb[i] = rgb[i + 1] = rgb[i + 2] = v; } return df.encodeRgb(w, h, rgb); };
 
 test('diff.compare: detecta la zona que cambió y guarda la imagen', () => {
@@ -219,7 +219,7 @@ test('diff.encodeRgb: genera un PNG válido que se vuelve a leer', () => {
   assert.ok(img.g[7] > 150);
 });
 
-// ---- accesibilidad
+
 test('a11y: las funciones de página son autocontenidas', () => {
   for (const f of [a11y.audit, a11y.active, a11y.countFocusable]) {
     assert.strictEqual(typeof new Function('return (' + f.toString() + ')')(), 'function');
@@ -237,7 +237,7 @@ test('a11y.format: sin problemas, con problemas y con teclado', () => {
   assert.match(t, /Foco fuera de la pantalla \(1\)/);
 });
 
-// ---- guiones
+
 test('script: graba, guarda, lista y carga', () => {
   const d = tmp();
   try {
@@ -270,7 +270,7 @@ test('script.load: guion inválido', () => {
   } finally { rm(d); }
 });
 
-// ---- reporte con capturas por error
+
 test('report: cada error incrusta su captura', () => {
   const d = tmp();
   try {
@@ -293,7 +293,7 @@ test('report: sin capturas no incrusta imágenes', () => {
   } finally { rm(d); }
 });
 
-// ---- herramientas
+
 test('index: 25 herramientas únicas, descritas y clasificadas', () => {
   const names = bt.DEFS.map(d => d.name);
   assert.strictEqual(new Set(names).size, names.length);
@@ -335,7 +335,7 @@ test('index.codeChanged: marca la app como desactualizada salvo cambios en .agen
   } finally { Object.assign(S, saved); }
 });
 
-// ---- sesiones
+
 test('session: varias sesiones, listado y cambio', async () => {
   const first = session.S.name;
   try {
@@ -364,7 +364,7 @@ test('session.nextShot: nunca pisa capturas anteriores', () => {
   } finally { S.n = n0; rm(d); }
 });
 
-// ---- Linux
+
 test('linux: nuevas funciones y lectura por accesibilidad', () => {
   for (const f of ['move', 'drag', 'resize']) assert.strictEqual(typeof linux[f], 'function', f);
   assert.strictEqual(typeof linux.uia, linux.hasAtspi ? 'function' : 'object');
@@ -375,7 +375,7 @@ test('linux: nuevas funciones y lectura por accesibilidad', () => {
   assert.strictEqual(py.status, 0, String(py.stderr));
 });
 
-// ---- Windows (se comprueba el código fuente: aquí no se puede ejecutar)
+
 test('win.js: mouse, arrastre, tamaño, accesibilidad y capturas fuera de carpetas protegidas', () => {
   const src = fs.readFileSync(dir('win.js'), 'utf8');
   for (const s of ['public static void Move', 'public static void Drag', 'public static void Resize', 'SetWindowPos', 'UIAutomationClient']) assert.ok(src.includes(s), s);
@@ -385,7 +385,7 @@ test('win.js: mouse, arrastre, tamaño, accesibilidad y capturas fuera de carpet
   assert.ok(!/file, lang: lang \|\| null/.test(src), 'PowerShell no debe escribir en la carpeta del proyecto');
 });
 
-// ---- documentación
+
 test('docs: README y betatester.md mencionan todas las herramientas', () => {
   const readme = fs.readFileSync(path.join(__dirname, '../../README.md'), 'utf8');
   const docs = fs.readFileSync(path.join(__dirname, '../../docs/betatester.md'), 'utf8');

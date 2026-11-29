@@ -1,4 +1,4 @@
-// OAuth de servidores MCP (contra un servidor de pruebas real) y marco azul nativo (con Electron simulado).
+
 const test = require('node:test');
 const assert = require('node:assert');
 const http = require('http');
@@ -12,7 +12,7 @@ const log = require('../../src/main/core/log');
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
-// ---------- servidor OAuth de pruebas
+
 async function authServer(opts = {}) {
   const st = { registered: 0, tokens: [], challenge: null, redirect: null, scope: null, resource: null, tokenCalls: 0, failRefresh: false, noRegister: false, noProtected: opts.noProtected };
   const srv = http.createServer((req, res) => {
@@ -53,7 +53,7 @@ function newIo(saved = {}) {
   return { io, mem };
 }
 
-// simula al navegador: abre la dirección de inicio de sesión y vuelve a la dirección de retorno
+
 function browser(mem, st, answer) {
   return u => {
     const q = new URL(u).searchParams;
@@ -85,7 +85,7 @@ test('oauth: inicio de sesión completo con PKCE y tokens guardados cifrados', a
     assert.deepStrictEqual([tk.grant_type, tk.client_id, tk.resource], ['authorization_code', 'cid-1', A.url]);
     assert.ok(mem.saved.srv1.startsWith('E:'), 'se guarda cifrado');
     assert.ok(!JSON.stringify(mem.saved).includes('acceso-1'));
-    // reiniciar la app: los tokens se recuperan
+    
     oauth.init(newIo(mem.saved).io);
     assert.strictEqual(oauth.bearer('srv1'), 'acceso-1');
     oauth.clear('srv1');
@@ -136,7 +136,7 @@ test('oauth: renovación de tokens (una sola petición a la vez) y fallo de reno
     assert.strictEqual(A.st.tokenCalls, calls0, 'un token vigente no se renueva');
     assert.strictEqual(await oauth.refresh('nada'), false);
 
-    // caducado: dos renovaciones a la vez comparten la misma petición
+    
     const saved = JSON.parse(io.dec(mem.saved.r)); saved.expires = Date.now() - 1000;
     oauth.init(newIo({ r: io.enc(JSON.stringify(saved)) }).io);
     const both = await Promise.all([oauth.refresh('r'), oauth.refresh('r')]);
@@ -172,7 +172,7 @@ test('oauth: tokens dañados se ignoran y se anotan en el registro', () => {
   } finally { log.init(null); fs.rmSync(d, { recursive: true, force: true }); }
 });
 
-// ---------- marco azul nativo con Electron simulado
+
 function fakeElectron({ ready = true } = {}) {
   const wins = [];
   class BrowserWindow {
@@ -222,7 +222,7 @@ test('overlay: crea una ventana transparente que sigue a la app y se oculta al c
     await sleep(40);
     assert.strictEqual(w.visible, true);
 
-    rect = null; // la ventana de la app ya no existe
+    rect = null; 
     await sleep(450);
     assert.strictEqual(w.visible, false);
     rect = { x: 0, y: 0, w: 200, h: 100 };
@@ -230,7 +230,7 @@ test('overlay: crea una ventana transparente que sigue a la app y se oculta al c
     assert.strictEqual(w.visible, true);
     assert.deepStrictEqual(w.bounds, { x: 0, y: 0, width: 100, height: 50 });
 
-    overlay.show('a', async () => rect); // se reemplaza, no se duplica
+    overlay.show('a', async () => rect); 
     assert.strictEqual(f.wins[0].destroyed, true);
     assert.strictEqual(f.wins.length, 2);
     overlay.hide('a');

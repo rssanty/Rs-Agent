@@ -1,5 +1,5 @@
 'use strict';
-// Guiones repetibles: graba el recorrido del Betatester y lo reproduce como prueba de regresión.
+
 const fs = require('fs');
 const path = require('path');
 

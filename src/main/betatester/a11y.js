@@ -1,5 +1,5 @@
 'use strict';
-// Accesibilidad. audit, active y countFocusable se ejecutan DENTRO de la página (vía CDP): deben ser autocontenidas.
+
 
 function audit() {
   const issues = [], seen = new Set();

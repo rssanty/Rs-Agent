@@ -1,4 +1,4 @@
-// Bienvenida: logo y saludo con el nombre del equipo en un chat vacío; desaparece con el primer mensaje.
+
 let userName = '';
 function syncWelcome() {
   const w = $('welcome'), log = $(tab === 'work' ? 'logWork' : 'logChat');

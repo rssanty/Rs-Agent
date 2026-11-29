@@ -1,4 +1,4 @@
-// Estado del turno: uso de tokens, indicador de pensando, ocupado y sonidos.
+
 const usageByTab = { chat: null, work: null };
 const fmtTok = n => (n >= 1e6 ? (n / 1e6).toFixed(2) + 'M' : n >= 1000 ? (n / 1000).toFixed(1) + 'k' : String(n));
 function setUsage(u) {

@@ -1,5 +1,5 @@
 'use strict';
-// Configuración de servidores MCP (userData/mcp.json; env y cabeceras cifradas).
+
 const fs = require('fs');
 const { mcpFile } = require('../core/paths');
 const { enc, dec, writeJson, readJson } = require('../core/storage');

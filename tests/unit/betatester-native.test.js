@@ -1,4 +1,4 @@
-// Modo nativo (ventanas del sistema) del Betatester con el módulo de ventanas sustituido por un doble.
+
 const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs');

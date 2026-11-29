@@ -1,5 +1,5 @@
 'use strict';
-// Compara dos capturas y marca en rojo lo que cambió.
+
 const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');

@@ -1,6 +1,6 @@
 'use strict';
-// Vigilancia de comportamiento: si la app no abre ventana ni escribe log, observa qué hace el proceso
-// (procesos hijos, CPU, memoria, puertos, red y archivos) y explica el resultado.
+
+
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
@@ -69,7 +69,7 @@ function fromWin(out) {
   return { procs, listen: [...listen], conns };
 }
 
-// Foto del árbol de procesos que cuelga de rootPid. Devuelve null si el sistema no lo permite.
+
 async function snapshot(rootPid) {
   if (!rootPid) return null;
   try {
@@ -112,7 +112,7 @@ function changedFiles(root, since) {
 
 const cpuOf = s => (s.snap ? s.snap.procs.reduce((a, p) => a + p.cpu, 0) : 0);
 
-// Decide si el proceso está inactivo: sin salida, sin CPU y sin procesos nuevos durante la ventana.
+
 function judge(samples, t0, now = Date.now()) {
   if (now - t0 < IDLE_AFTER) return null;
   const win = samples.filter(s => s.snap && now - s.t <= IDLE_WINDOW);
@@ -147,7 +147,7 @@ function describeRun(o) {
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
-// Empieza a vigilar el proceso lanzado. o: { child, root, logSize, isExited, exitCode, fresh, tail, onVerdict }
+
 function start(o) {
   const t0 = Date.now(), samples = [];
   let stopped = false, verdict = null, windowSeen = false;
@@ -159,7 +159,7 @@ function start(o) {
       if (samples.length > 40) samples.shift();
       const v = o.isExited() ? { kind: 'exited', code: o.exitCode() } : judge(samples, t0);
       if (v) {
-        // Antes de dar el proceso por muerto o inactivo, mira si dejó una ventana (p. ej. un diálogo de error).
+        
         let n = 0;
         if (o.fresh) { try { n = await o.fresh(); } catch {} }
         if (n > 0) { windowSeen = true; o.onWindow && o.onWindow(); }

@@ -1,4 +1,4 @@
-// Autocompletado del compositor: /skills, @archivos y #herramientas MCP.
+
 let acState = null, acSeq = 0;
 function hideAc() { acState = null; acSeq++; $('ac').hidden = true; }
 function renderAc() {

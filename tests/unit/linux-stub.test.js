@@ -1,4 +1,4 @@
-// Capa de Linux con los comandos del sistema (xdotool, import, tesseract, python3) sustituidos por un doble.
+
 const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs');

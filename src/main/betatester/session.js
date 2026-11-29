@@ -48,8 +48,8 @@ function friendly(e) {
   return e;
 }
 
-// Ejecuta fn con una señal que se corta sola si vigilar el proceso lo da por muerto o inactivo.
-// Devuelve { value, report, verdict }: si value es null, report explica qué hizo la app.
+
+
 async function guarded(ctx, before, limitS, fn, watchWin = true) {
   if (!S.child) return { value: await fn(ctx.signal), report: '', verdict: null, windowSeen: false };
   const ctl = new AbortController();
@@ -439,8 +439,8 @@ function shutdown() {
   for (const x of SESSIONS.values()) if (x.dir) { try { fs.rmSync(x.dir, { recursive: true, force: true }); } catch {} }
 }
 
-// ---------- ayudas ----------
-// Nombre de captura que no existe todavía: nunca se pisan capturas de pruebas anteriores.
+
+
 function nextShot(root) {
   let rel;
   do { S.n++; rel = path.join('.agente', 'screens', String(S.n).padStart(3, '0') + '.png'); } while (fs.existsSync(path.join(root, rel)));
@@ -473,7 +473,7 @@ const dialogText = d => `Hay un diálogo de JavaScript abierto (${d.type}): "${d
 
 const UIA_ES = { Button: 'botón', SplitButton: 'botón', MenuItem: 'menú', TabItem: 'pestaña', CheckBox: 'casilla', RadioButton: 'radio', Hyperlink: 'enlace', Edit: 'campo', ComboBox: 'desplegable', ListItem: 'elemento', Slider: 'deslizador', TreeItem: 'nodo' };
 
-// Elementos del árbol de accesibilidad (Windows) en coordenadas de la imagen capturada.
+
 async function uiaItems(region, scale, signal) {
   if (!win.uia || !S.win || !S.win.hwnd) return [];
   try {
@@ -483,7 +483,7 @@ async function uiaItems(region, scale, signal) {
   } catch (e) { if (e && e.name === 'AbortError') throw e; return []; }
 }
 
-// Solo añade los que el OCR no leyó (iconos y botones sin texto visible).
+
 function uiaWords(ui, words) {
   const out = [];
   ui.forEach((u, i) => {
@@ -527,7 +527,7 @@ function pointTo(a, from) {
   return null;
 }
 
-// ---------- varias apps, reinicio y cambios de código ----------
+
 function sessionsInfo() {
   return [...SESSIONS.values()].map(st => `${st === S ? '→' : ' '} ${st.name}: ${alive(st) ? `${st.mode === 'cdp' ? 'DOM' : 'nativa'}${st.win && st.win.title ? ` · "${String(st.win.title).slice(0, 40)}"` : ''}` : 'sin app'}`).join('\n');
 }
@@ -564,7 +564,7 @@ async function closeAll(ctx) {
   return 'Todas las apps de prueba cerradas por completo.';
 }
 
-// ---------- hover, arrastrar, rellenar, seleccionar, subir ----------
+
 async function hover(a, ctx) {
   live();
   const p = point(a);
@@ -735,7 +735,7 @@ async function resize(a, ctx) {
   return afterAction(reset ? 'Tamaño original restaurado.' : `Ventana a ${w}×${h}${a.preset ? ' (' + a.preset + ')' : ''}.`, ctx);
 }
 
-// ---------- rendimiento ----------
+
 async function perf() {
   const L = ['Rendimiento:'];
   if (S.loadMs) L.push(`- Arranque (lanzar hasta pantalla lista): ${(S.loadMs / 1000).toFixed(1)} s`);
@@ -771,7 +771,7 @@ async function perf() {
   return L.join('\n');
 }
 
-// ---------- accesibilidad ----------
+
 async function a11yCheck(a, ctx) {
   if (S.mode !== 'cdp' || !S.cdp || S.cdp.closed) throw new Error('test_a11y funciona en web/Electron (modo DOM). En apps nativas revisa con test_look y test_key tab.');
   if (S.cdp.dialog) throw new Error(dialogText(S.cdp.dialog));
@@ -797,7 +797,7 @@ async function a11yCheck(a, ctx) {
   return a11y.format(res, kb);
 }
 
-// ---------- comparar pantallas ----------
+
 async function diff(a, ctx) {
   if (a.mark) {
     await look({}, ctx);

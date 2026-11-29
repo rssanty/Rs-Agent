@@ -1,4 +1,4 @@
-// Se ejecuta DENTRO de la página (vía CDP). Debe ser autocontenida.
+
 function scan() {
   const vw = innerWidth, vh = innerHeight;
   const clean = s => (s || '').replace(/\s+/g, ' ').trim();
@@ -71,7 +71,7 @@ function scan() {
     }
     let r = clean(el.innerText || el.textContent).slice(0, 60);
     if (!r) r = aria;
-    if (!r || (aria && r.length <= 2)) { /* icono con nombre accesible o sin texto */ }
+    if (!r || (aria && r.length <= 2)) {  }
     if (!clean(el.innerText || el.textContent)) {
       st.icon = true;
       if (!r) r = iconName(el);

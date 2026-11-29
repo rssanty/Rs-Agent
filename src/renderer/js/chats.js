@@ -1,4 +1,4 @@
-// Lista de chats, recientes, inicio y apertura de chats.
+
 function dateLabel(ts) {
   const d = new Date(ts), n = new Date();
   const day = x => new Date(x.getFullYear(), x.getMonth(), x.getDate());

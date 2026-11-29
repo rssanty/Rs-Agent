@@ -1,5 +1,5 @@
 'use strict';
-// Precios por modelo (userData/prices.json) para estimar el costo.
+
 const fs = require('fs');
 const { pricesFile } = require('../core/paths');
 

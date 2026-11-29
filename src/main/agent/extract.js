@@ -1,5 +1,5 @@
 'use strict';
-// Extrae texto legible de formatos comunes (Office, OpenDocument, RTF y accesos directos de Google) sin dependencias.
+
 const zlib = require('zlib');
 const MAX_OUT = 300 * 1024;
 const MAX_UNZIP = 20 * 1024 * 1024;
@@ -92,7 +92,7 @@ function google(ext, buf) {
   return `Acceso directo de Google ${GOOGLE[ext]}${url ? ': ' + url : ''}.\nEste archivo solo contiene el enlace, no el contenido. Si necesitas que lo lea, pide al usuario que lo exporte (Archivo > Descargar) y lo adjunte.`;
 }
 
-// Devuelve el texto extraído, o null si el formato no se reconoce o no tiene texto.
+
 function extractText(name, buf) {
   const ext = (name.match(/\.[^.]+$/) || [''])[0].toLowerCase();
   try {

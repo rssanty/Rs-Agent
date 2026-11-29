@@ -1,5 +1,5 @@
 'use strict';
-// Punto de entrada del proceso principal: ciclo de vida de la app.
+
 const { app, dialog, safeStorage, shell } = require('electron');
 const fs = require('fs');
 const path = require('path');
@@ -22,7 +22,7 @@ const userData = app.getPath('userData');
 log.init(path.join(userData, 'logs'));
 initStorage(userData);
 
-// Errores que antes se perdían: quedan en el registro (userData/logs/app.log) y se avisa una sola vez.
+
 let crashShown = false;
 process.on('uncaughtException', e => {
   log.error('uncaughtException', e);
@@ -32,7 +32,7 @@ process.on('unhandledRejection', r => log.error('unhandledRejection', r));
 app.on('render-process-gone', (_e, _wc, d) => log.error('render-process-gone', JSON.stringify(d)));
 app.on('child-process-gone', (_e, d) => log.error('child-process-gone', JSON.stringify(d)));
 
-// Una sola instancia: si se abre otra vez, se trae al frente la ventana existente.
+
 const gotLock = app.requestSingleInstanceLock();
 if (!gotLock) app.quit();
 else {
@@ -46,6 +46,7 @@ else {
   app.whenReady().then(() => {
     if (process.platform === 'win32') app.setAppUserModelId('com.rs.agentai');
     createWindow();
+    try { require('./services/analytics').ping({ app, log }); } catch (e) { log.error('analytics', e); }
     const file = oauthFile();
     oauth.init({ openExternal: u => shell.openExternal(u), read: () => JSON.parse(fs.readFileSync(file, 'utf8')), write: o => writeJson(file, o, 0o600), enc, dec });
     mcp.load(readMcp()).catch(e => log.error('mcp.load', e));

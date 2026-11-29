@@ -14,7 +14,7 @@ const walk = (dir, out = []) => {
   }
   return out;
 };
-// Todo el código del proceso principal (excepto preload y betatester) y todos los scripts del renderer.
+
 const mainSrc = () => ['src/main/main.js', ...['core', 'ipc', 'services', 'agent', 'mcp'].flatMap(d => walk('src/main/' + d))].map(read).join('\n');
 const rendererSrc = () => walk('src/renderer/js').map(read).join('\n');
 const listJs = (dir, out = []) => {

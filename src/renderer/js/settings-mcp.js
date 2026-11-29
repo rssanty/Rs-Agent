@@ -1,4 +1,4 @@
-// Ajustes: servidores MCP.
+
 const MCP_EXAMPLE = { name: 'memoria', type: 'stdio', command: 'npx', args: ['-y', '@modelcontextprotocol/server-memory'], env: {}, headers: {}, enabled: true, auto: false };
 const mcpNewId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
 function mcpSwitch(on, label, onClick) {

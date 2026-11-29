@@ -1,10 +1,10 @@
 'use strict';
-// OAuth 2.1 para servidores MCP remotos: descubrimiento, registro dinámico, PKCE y renovación de tokens.
+
 const http = require('http');
 const crypto = require('crypto');
 
-let io = null;   // { openExternal, read, write, enc, dec }
-let tokens = {}; // id -> { access, refresh, expires, client_id, token_endpoint, resource }
+let io = null;   
+let tokens = {}; 
 const inflight = new Map();
 const b64u = b => Buffer.from(b).toString('base64url');
 

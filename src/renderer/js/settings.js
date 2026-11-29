@@ -1,4 +1,4 @@
-// Ajustes: estructura, uso, general y proveedores.
+
 function renderConfig() {
   const v = $('vConfig');
   const menu = h('div', 'cmenu'), pane = h('div', 'cpane');

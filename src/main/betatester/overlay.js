@@ -1,6 +1,6 @@
 'use strict';
-// Marco azul con la etiqueta "Rs Studios AI" sobre las ventanas nativas que se están probando.
-// (En web/Electron el marco se inyecta en la propia página: ver cdp.js.)
+
+
 const HTML = `<!doctype html><meta charset="utf-8"><style>html,body{margin:0;height:100%;background:transparent;overflow:hidden}body{box-sizing:border-box;border:4px solid #1e90ff;position:relative}body::after{content:'Rs Studios AI';position:absolute;right:0;bottom:0;background:#1e90ff;color:#fff;font:600 12px/1 system-ui,'Segoe UI',sans-serif;padding:5px 9px;border-top-left-radius:6px}</style><body></body>`;
 
 const items = new Map();
@@ -27,7 +27,7 @@ function hide(key) {
   try { if (!it.w.isDestroyed()) it.w.destroy(); } catch {}
 }
 
-// track: async () => ({ x, y, w, h }) | null  (rectángulo de la ventana en píxeles de pantalla)
+
 function show(key, track) {
   const E = electron();
   if (!E) return false;
@@ -58,7 +58,7 @@ function show(key, track) {
   return true;
 }
 
-// Oculta el marco un instante para que no salga en las capturas ni en el OCR.
+
 async function suspend() {
   hidden = true;
   let any = false;

@@ -36,7 +36,7 @@ const norm = o => ({ comandos: cloneGroup(EMPTY.comandos, o.comandos), rutas: cl
 
 function load(root) {
   const f = file(root);
-  if (!fs.existsSync(f)) return { rules: norm(JSON.parse(template())), error: null }; // la protección que muestra la plantilla (.env) está activa desde el primer uso
+  if (!fs.existsSync(f)) return { rules: norm(JSON.parse(template())), error: null }; 
   try {
     const o = JSON.parse(fs.readFileSync(f, 'utf8'));
     const e = check(o);
@@ -66,7 +66,7 @@ function addCommand(root, cmd) {
   fs.writeFileSync(file(root), JSON.stringify(n, null, 2));
 }
 
-// ---- Clasificación de comandos para pedir menos permisos ----
+
 const FILTERS = new Set(['findstr', 'grep', 'egrep', 'fgrep', 'select-string', 'sls', 'sort', 'head', 'tail', 'wc', 'uniq', 'more', 'less', 'cut', 'tr']);
 const RO = new Set(['ls', 'dir', 'cat', 'type', 'pwd', 'echo', 'whoami', 'hostname', 'ipconfig', 'ifconfig', 'ip', 'uname', 'ver', 'date', 'where', 'which', 'tasklist', 'netstat', 'systeminfo', 'getmac', 'nslookup', 'ping', 'tracert', 'traceroute', 'arp', 'route', 'nbtstat', 'df', 'du', 'free', 'ps', 'id', 'uptime', 'lscpu', 'lsblk', 'ss', 'nvidia-smi', 'find', 'test-path', 'test-connection', 'resolve-dnsname', ...FILTERS]);
 const TWO = new Set(['git', 'npm', 'pnpm', 'yarn', 'pip', 'pip3', 'docker', 'dotnet', 'cargo', 'systemctl', 'winget', 'brew', 'apt', 'apt-get', 'go', 'kubectl']);
@@ -96,7 +96,7 @@ function readOnlySeg(p, args) {
   return RO.has(p);
 }
 
-// safe: solo lectura (no hace falta preguntar). families: programas implicados. eligible: se puede aprobar por familia.
+
 function classify(cmd) {
   const none = { safe: false, families: [], eligible: false };
   const c = String(cmd || '').replace(/\s2>&1/g, '').trim();
@@ -119,7 +119,7 @@ function classify(cmd) {
 
 const canRemember = cmd => typeof cmd === 'string' && cmd.trim() !== '' && !CHAIN.test(cmd) && !DESTRUCTIVE.some(r => r.test(cmd));
 
-// Un solo motor de glob (coherente con tools.globRe): "**/" = cero o más carpetas, sin "/" = a cualquier profundidad, sin distinguir mayúsculas (NTFS/APFS).
+
 const glob = g => {
   let s = g.trim().replace(/\\/g, '/').replace(/^\.\//, '');
   const anyDepth = !s.includes('/');
@@ -127,21 +127,21 @@ const glob = g => {
   return new RegExp('^' + (anyDepth ? '(?:.*/)?' : '') + e + '(/.*)?$', 'i');
 };
 
-// Rutas candidatas que aparecen en un comando (relativas a root, con / y sin comillas).
+
 function cmdPaths(cmd, root) {
   const out = [];
   for (let t of String(cmd).split(/[\s"'=,]+/)) {
     t = t.replace(/\\/g, '/').replace(/^\.\//, '');
     if (!t) continue;
     out.push(t);
-    const u = t.match(/^[a-z][a-z0-9+.-]*:\/\/[^/]*\/(.*)$/i); // ruta embebida en una URL: curl http://x/secrets/k
+    const u = t.match(/^[a-z][a-z0-9+.-]*:\/\/[^/]*\/(.*)$/i); // ruta embebida en una URL: curl http:
     if (u && u[1]) out.push(u[1].split(/[?#]/)[0]);
     if (root && path.isAbsolute(t)) { const r = path.relative(root, t).split(path.sep).join('/'); if (r && !r.startsWith('..')) out.push(r); }
   }
   return out;
 }
 
-// Compara por palabras completas (no por subcadena): "npm run build" no casa con "npm run build:prod".
+
 const tokPrefix = (list, c) => {
   const ct = c.trim().split(/\s+/);
   return list.some(p => {
@@ -150,7 +150,7 @@ const tokPrefix = (list, c) => {
     const eq = (a, b) => a.toLowerCase() === b.toLowerCase();
     for (let i = 0; i < pt.length - 1; i++) if (!eq(pt[i], ct[i])) return false;
     const rule = pt[pt.length - 1], last = ct[pt.length - 1];
-    // Última palabra: igual, o la prolonga con una ruta/URL/extensión ("curl http://x" bloquea "curl http://x/y"; "ls" no bloquea "lsof").
+    
     return eq(rule, last) || (last.toLowerCase().startsWith(rule.toLowerCase()) && /^[.:/\\]/.test(last.slice(rule.length)));
   });
 };

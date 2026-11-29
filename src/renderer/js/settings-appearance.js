@@ -1,4 +1,4 @@
-// Ajustes: fondo, aspecto y proyectos.
+
 const BG_DEF = { src: 'none', url: '', opacity: 100, blur: 0, dim: 0, fit: 'cover' };
 let bgData = null;
 const bgCfg = () => ({ ...BG_DEF, ...store.get('bg', {}) });

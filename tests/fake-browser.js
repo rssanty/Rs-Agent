@@ -1,5 +1,5 @@
 'use strict';
-// Navegador falso con el protocolo CDP mínimo, para probar sin Chrome.
+
 const http = require('http');
 const crypto = require('crypto');
 const cdp = require('../src/main/betatester/cdp');

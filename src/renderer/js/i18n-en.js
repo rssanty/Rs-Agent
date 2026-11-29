@@ -1,7 +1,7 @@
-// Diccionario español → inglés. Solo se traducen textos completos que coinciden exactamente;
-// los mensajes con datos variables (números, nombres) siguen en español.
+
+
 const I18N_EN = {
-  // Estructura fija (index.html)
+  
   'Alto': 'High', 'Auto': 'Auto', 'Bajo': 'Low', 'Medio': 'Medium', 'Cancelar': 'Cancel', 'Claro': 'Light', 'Oscuro': 'Dark',
   'Deshacer': 'Undo', 'Eliminar': 'Delete', 'Esfuerzo': 'Effort', 'Guardar': 'Save', 'Modelo': 'Model', 'Proveedor': 'Provider',
   'Permisos': 'Permissions', 'Permisos del proyecto': 'Project permissions', 'Quitar key activa': 'Remove active key', 'Resultado': 'Result',
@@ -13,7 +13,7 @@ const I18N_EN = {
   'Navegación principal': 'Main navigation', 'Nombre': 'Name', 'Nombre (ej. personal, trabajo)': 'Name (e.g. personal, work)', 'Nuevo chat': 'New chat',
   'Pega tu API key': 'Paste your API key', 'Reglas de permisos del proyecto': 'Project permission rules', 'Sesiones': 'Sessions',
   'o escribe el modelo': 'or type the model', 'Nueva skill': 'New skill',
-  // Aprobaciones y acciones del agente
+  
   'Rechazar': 'Reject', 'Siempre': 'Always', 'Sesión': 'Session', 'Permitir': 'Allow',
   'Permitir siempre este comando (se guarda en permisos.json)': 'Always allow this command (saved in permisos.json)',
   'Permitir las acciones del Betatester durante 10 minutos': 'Allow Betatester actions for 10 minutes',
@@ -27,7 +27,7 @@ const I18N_EN = {
   'Mirando pantalla…': 'Looking at the screen…', 'Pantalla leída': 'Screen read', 'Haciendo clic…': 'Clicking…', 'Clic hecho': 'Clicked', 'Texto escrito': 'Text typed',
   'Pulsando tecla…': 'Pressing key…', 'Tecla pulsada': 'Key pressed', 'Desplazando…': 'Scrolling…', 'Guardando reporte…': 'Saving report…', 'Reporte guardado': 'Report saved',
   'Cerrando app…': 'Closing app…', 'App cerrada': 'App closed', 'Pensando…': 'Thinking…', 'Rechazado': 'Rejected',
-  // Chats, proyectos, inicio
+  
   'Desfijar proyecto': 'Unpin project', 'Fijar proyecto': 'Pin project', 'Eliminar proyecto': 'Delete project', 'Sin chats todavía': 'No chats yet',
   'SIN CHATS TODAVÍA': 'NO CHATS YET', 'Sin título': 'Untitled', '¿Con qué modelo quieres empezar?': 'Which model do you want to start with?',
   'Tus claves se guardan solo en este equipo.': 'Your keys are stored only on this computer.', 'Sin clave': 'No key', 'Añadir clave': 'Add key',
@@ -39,20 +39,20 @@ const I18N_EN = {
   'Edita archivos y ejecuta comandos': 'Edits files and runs commands', 'Prueba el proyecto y reporta errores': 'Tests the project and reports bugs',
   'El proyecto ya no existe.': 'The project no longer exists.', 'Elige un proyecto para trabajar con el agente.': 'Choose a project to work with the agent.',
   'Cambiar proyecto': 'Change project', 'Carpeta vacía': 'Empty folder',
-  // Composer y diálogos
+  
   'Quitar skill': 'Remove skill', 'Quitar archivo': 'Remove file', 'Volver a pedir permisos': 'Ask for permissions again', 'Permisos: modo normal.': 'Permissions: normal mode.',
   'Permisos: todo permitido': 'Permissions: everything allowed', 'Permitir todo sin preguntar': 'Allow everything without asking',
   'Volver al modo normal (preguntar)': 'Back to normal mode (ask)', 'all = sin preguntar · no = normal': 'all = don\'t ask · no = normal',
   'Teclas del chat.': 'Chat keys.', 'Enviar mensaje': 'Send message', 'Salto de línea': 'New line', 'Activar una skill': 'Turn on a skill',
   'No hay cambios para deshacer.': 'There are no changes to undo.', 'Permisos guardados.': 'Permissions saved.',
-  // Proveedores y modelos
+  
   'sin keys': 'no keys', 'elige un modelo de la lista': 'choose a model from the list', 'escribe el modelo': 'type the model', 'sin modelos': 'no models',
-  // Panel de resultados
+  
   'No se pudo convertir': 'Could not convert', 'No se pudo copiar': 'Could not copy', 'No se pudo guardar': 'Could not save',
   'No se pudo mostrar el modelo 3D.': 'Could not display the 3D model.', '(sin contenido)': '(no content)', 'Cargando modelo 3D…': 'Loading 3D model…',
   'Abrir en el navegador': 'Open in browser', 'Imagen generada': 'Generated image', 'Modelo 3D': '3D model', 'Resultado de la herramienta': 'Tool result',
   'Ver resultado': 'View result', 'Se abre en el panel de la derecha': 'Opens in the right panel',
-  // Apariencia
+  
   'Elegir imagen…': 'Choose image…', 'Quitar fondo': 'Remove background', 'Una imagen de tu equipo o de internet detrás de la interfaz.': 'An image from your computer or the internet behind the interface.',
   'URL de la imagen': 'Image URL', 'Usar URL': 'Use URL', 'La dirección debe empezar con https://': 'The address must start with https://', 'Cargando…': 'Loading…',
   'No se pudo cargar esa imagen. Revisa la dirección.': 'Could not load that image. Check the address.', 'Desde una URL': 'From a URL',
@@ -66,12 +66,12 @@ const I18N_EN = {
   'Revierte el último cambio de archivos del chat de trabajo.': 'Reverts the last file change of the work chat.',
   'Cálido, con tarjetas de cristal. El estilo original.': 'Warm, with glass cards. The original style.', 'Monoespaciado, plano y con barras de acento.': 'Monospaced, flat, with accent bars.',
   'Grises neutros con un solo acento azul.': 'Neutral grays with a single blue accent.', 'Azul pizarra, tono frío y calmado.': 'Slate blue, cool and calm.',
-  // MCP
+  
   'Sin preguntar': 'Don\'t ask', 'Conectando…': 'Connecting…', '🔒 Requiere iniciar sesión': '🔒 Sign-in required', '· requiere iniciar sesión': '· sign-in required', '· sesión iniciada': '· signed in', 'Cerrar sesión': 'Sign out', 'Iniciar sesión': 'Sign in', 'Esperando al navegador…': 'Waiting for the browser…',
   'Añadir servidor': 'Add server', 'Añadir ejemplo (memoria)': 'Add example (memory)', 'ej. memoria': 'e.g. memory', 'Local (comando)': 'Local (command)',
   'Remoto (URL)': 'Remote (URL)', 'Un argumento por línea': 'One argument per line', 'CLAVE=valor (una por línea)': 'KEY=value (one per line)',
   'Variables de entorno': 'Environment variables', 'Sin preguntar (aprobar sus herramientas automáticamente)': 'Don\'t ask (approve its tools automatically)',
-  // Ajustes generales y costos
+  
   'General': 'General', 'Proveedores': 'Providers', 'Apariencia': 'Appearance', 'Proyectos': 'Projects', 'Atajos': 'Shortcuts', 'Skills': 'Skills', 'Idioma': 'Language', 'Idioma de la interfaz. Los mensajes con datos variables pueden seguir en español.': 'Interface language. Messages with variable data may remain in Spanish.',
   'Automático': 'Automatic', 'Uso y costos': 'Usage and costs', 'Volver al chat': 'Back to chat', 'Volver al proyecto': 'Back to project', 'Volver a Skills': 'Back to Skills',
   'Volver a Agent': 'Back to Agent', 'Volver al inicio': 'Back to home', 'Ejemplo (solo ilustrativo, no se guarda)': 'Example (illustrative only, not saved)',
@@ -92,11 +92,11 @@ const I18N_EN = {
   'Límite de pasos por turno': 'Step limit per turn', 'Máximo de llamadas al modelo antes de detenerse. El agente avisa al alcanzarlo.': 'Maximum model calls before stopping. The agent warns when it reaches it.',
   'Compactar chat desde (tokens)': 'Compact chat from (tokens)', 'Probando…': 'Testing…',
   'Las claves se guardan cifradas en este equipo. Puedes guardar varias por proveedor.': 'Keys are stored encrypted on this computer. You can save several per provider.',
-  // Skills y agentes
+  
   'Instrucciones reutilizables que se activan en tus chats.': 'Reusable instructions you turn on in your chats.', 'Editar skill': 'Edit skill',
   'Nombre e instrucciones son obligatorios.': 'Name and instructions are required.', 'Ese comando ya existe.': 'That command already exists.',
   'Abrir carpeta': 'Open folder', 'Guardado ✓': 'Saved ✓', 'Guardando…': 'Saving…',
-  // Tutorial
+  
   '¡Bienvenido a Rs-Agent-Ai!': 'Welcome to Rs-Agent-Ai!', 'Tus proveedores': 'Your providers', 'Chat o proyecto': 'Chat or project', 'Menú lateral': 'Side menu',
   'El menú ☰': 'The ☰ menu', 'Abre tus sesiones, el tema y la Configuración. Se cierra solo al elegir algo.': 'Opens your sessions, the theme and Settings. It closes by itself when you pick something.',
   'Proyectos y chats recientes': 'Recent projects and chats', 'Tema claro u oscuro': 'Light or dark theme', 'Cámbialo en cualquier momento. Se recuerda para la próxima vez.': 'Change it any time. It is remembered for next time.',
@@ -112,3 +112,92 @@ const I18N_EN = {
   'Fondo personalizado': 'Custom background', 'Configuración · Proyectos': 'Settings · Projects', 'Permisos y cambios': 'Permissions and changes',
   'Configuración · MCP': 'Settings · MCP', 'Servidores MCP': 'MCP servers', 'Añadir ejemplo': 'Add example', 'Configuración · Atajos': 'Settings · Shortcuts'
 };
+
+
+Object.assign(I18N_EN, {
+ "Bienvenida": "Welcome",
+ "Un agente de IA que conversa y trabaja sobre tus proyectos con el modelo que elijas. Este recorrido explica todo: chat, adjuntos, proyectos, skills, agentes, herramientas MCP y cada ajuste. Puedes saltarlo y repetirlo desde Configuración.": "An AI agent that chats and works on your projects with the model you choose. This tour explains everything: chat, attachments, projects, skills, agents, MCP tools and every setting. You can skip it and repeat it from Settings.",
+ "Inicio": "Home",
+ "Cada tarjeta es un proveedor (Claude, ChatGPT, Gemini, DeepSeek, NVIDIA, OpenRouter…). Verás \"Conectado\" si ya tiene clave; con \"Chatear\" empiezas, y con \"Añadir clave\" vas a Configuración. \"Otro proveedor\" acepta cualquier API compatible con URL base + clave.": "Each card is a provider (Claude, ChatGPT, Gemini, DeepSeek, NVIDIA, OpenRouter…). You will see \"Connected\" if it already has a key; \"Chat\" gets you started and \"Add key\" takes you to Settings. \"Other provider\" accepts any compatible API with a base URL + key.",
+ "Dos formas de trabajar: un chat normal para conversar, o un proyecto, donde el agente puede leer y editar los archivos de una carpeta de tu equipo.": "Two ways to work: a regular chat to talk, or a project, where the agent can read and edit the files in a folder on your computer.",
+ "Una conversación simple, sin acceso a archivos. Ideal para preguntas, ideas, textos o código suelto.": "A simple conversation with no file access. Great for questions, ideas, texts or loose code.",
+ "Elige una carpeta y el agente trabaja dentro de ella. Cada proyecto guarda sus chats por separado, y puedes tener todos los que quieras.": "Pick a folder and the agent works inside it. Each project keeps its chats separate, and you can have as many as you like.",
+ "Cada proyecto muestra sus chats debajo. Haz clic en el proyecto para ocultarlos o mostrarlos. Al pasar el mouse aparecen: fijar (sube al principio), eliminar (pide confirmación; no borra tus archivos) y + (nuevo chat en ese proyecto). Los chats sueltos van aparte.": "Each project shows its chats below it. Click the project to hide or show them. On hover you get: pin (moves it to the top), delete (asks for confirmation; your files are not deleted) and + (new chat in that project). Loose chats are listed separately.",
+ "Chat": "Chat",
+ "Muestra proveedor y modelo en uso, con su tiempo de respuesta si ya lo mediste. Haz clic para cambiarlos.": "Shows the provider and model in use, with its response time if you have measured it. Click to change them.",
+ "Elige el proveedor y el modelo. La lista muestra solo los modelos que de verdad funcionan, del más rápido al más lento y con su tiempo. El botón ↻ la vuelve a verificar; la verificación se guarda 6 horas.": "Pick the provider and the model. The list shows only the models that really work, from fastest to slowest with their time. The ↻ button checks it again; the check is kept for 6 hours.",
+ "Compara qué tan rápido responde cada modelo y deja marcado el más veloz, para que elijas con datos.": "Compares how fast each model responds and marks the fastest one, so you can choose with data.",
+ "Auto, Bajo, Medio o Alto. Más esfuerzo piensa más antes de responder (más lento y con más tokens). Solo aplica a modelos que lo soportan.": "Auto, Low, Medium or High. More effort thinks longer before answering (slower and with more tokens). Only applies to models that support it.",
+ "Enter envía y Shift+Enter hace un salto de línea. Escribe \"/\" para activar una skill. En proyectos, escribe \"@\" para mencionar un archivo de la carpeta y que el agente lo lea.": "Enter sends and Shift+Enter adds a line break. Type \"/\" to activate a skill. In projects, type \"@\" to mention a file in the folder so the agent reads it.",
+ "Con el clip (o arrastrando y pegando con Ctrl+V) envías imágenes, PDF, Word, Excel, PowerPoint, texto, código o cualquier otro archivo. El modelo ve las imágenes y los PDF, lee el texto y los documentos, y el resto se guarda para que el agente lo abra.": "With the paperclip (or by dragging and pasting with Ctrl+V) you send images, PDF, Word, Excel, PowerPoint, text, code or any other file. The model sees images and PDFs, reads text and documents, and the rest is saved so the agent can open it.",
+ "Escribe \"#\" y elige una herramienta de tus servidores MCP en el autocompletado: el agente la usará para tu petición y la verás resaltada en tu mensaje.": "Type \"#\" and pick a tool from your MCP servers in the autocomplete: the agent will use it for your request and you will see it highlighted in your message.",
+ "La flecha envía. Mientras el modelo responde, el botón cambia a detener para cortar la respuesta cuando quieras.": "The arrow sends. While the model is answering, the button turns into stop so you can cut the response whenever you want.",
+ "La etiqueta con flechas muestra los tokens del turno y el total del chat (↑ enviados, ↓ recibidos). Si defines precios en \"Uso y costos\", también ves el costo estimado.": "The label with arrows shows the tokens of the turn and the chat total (↑ sent, ↓ received). If you set prices in \"Usage and costs\", you also see the estimated cost.",
+ "Crear carpetas, escribir o leer archivos, ejecutar comandos y usar herramientas MCP se agrupan en un solo bloque \"Ejecutó N acciones\". Haz clic para ver cada paso y su salida. Las aprobaciones aparecen aparte para que decidas antes de ejecutar.": "Creating folders, writing or reading files, running commands and using MCP tools are grouped into a single \"Ran N actions\" block. Click to see each step and its output. Approvals appear separately so you can decide before running.",
+ "Las herramientas MCP muestran su resultado en un panel a la derecha: visor 3D para archivos .glb, imágenes, enlaces y los detalles completos. Se abre solo al terminar la tarea y se cierra con la ×.": "MCP tools show their result in a panel on the right: 3D viewer for .glb files, images, links and the full details. It opens by itself when the task ends and closes with the ×.",
+ "Muestra la carpeta del proyecto. Abre y cierra carpetas con la flecha; un punto de color marca los archivos que el agente cambió. \"Cambiar proyecto\" abre otra carpeta.": "Shows the project folder. Open and close folders with the arrow; a colored dot marks the files the agent changed. \"Change project\" opens another folder.",
+ "Plan: solo lee y propone un plan, sin tocar nada. Builder: edita archivos y ejecuta comandos. Betatester: prueba el proyecto y reporta errores (te pide permiso antes de controlar la app).": "Plan: only reads and proposes a plan, touching nothing. Builder: edits files and runs commands. Betatester: tests the project and reports errors (it asks for your permission before controlling the app).",
+ "Revierte el último cambio de archivos hecho por el agente. Puedes pulsarlo varias veces para ir hacia atrás.": "Reverts the last file change made by the agent. You can press it several times to go further back.",
+ "Reglas por proyecto, guardadas en .agente/permisos.json. Decides qué puede hacer el agente solo y qué debe preguntarte. Eliminar archivos y ejecutar comandos siempre piden permiso.": "Per-project rules, saved in .agente/permisos.json. You decide what the agent can do on its own and what it must ask you. Deleting files and running commands always ask for permission.",
+ "Instrucciones reutilizables. Cada tarjeta tiene un comando (por ejemplo /resumen): escríbelo en el chat para usarla. El interruptor la deja activa en todos tus chats; haz clic en la tarjeta para editarla.": "Reusable instructions. Each card has a command (for example /resumen): type it in the chat to use it. The switch keeps it active in all your chats; click the card to edit it.",
+ "Agent": "Agent",
+ "Empieza con general.md, que vale para todos los proveedores. Después cada proveedor tiene el suyo. Un punto marca los que tienen contenido.": "Start with general.md, which applies to all providers. Then each provider has its own. A dot marks the ones with content.",
+ "Por ejemplo: responder siempre en español o explicar antes de borrar. Se guarda solo mientras escribes y se aplica a todos tus chats: primero general.md y luego el del proveedor activo. Si queda vacío, se desactiva.": "For example: always answer in Spanish or explain before deleting. It saves by itself as you type and applies to all your chats: first general.md and then the active provider's. If left empty, it is turned off.",
+ "Ves el estado de guardado, puedes guardar al instante y abrir la carpeta donde viven estos archivos .md.": "You see the save status, you can save instantly and open the folder where these .md files live.",
+ "General, Proveedores, Uso y costos, Apariencia, Proyectos, MCP y Atajos. Vamos una por una.": "General, Providers, Usage and costs, Appearance, Projects, MCP and Shortcuts. Let's go one by one.",
+ "Volver": "Back",
+ "Esta flecha te devuelve al chat, al proyecto o al inicio, según desde dónde abriste Configuración.": "This arrow takes you back to the chat, the project or home, depending on where you opened Settings from.",
+ "El agente crea y edita archivos sin pedir permiso cada vez. Eliminar y ejecutar comandos siguen preguntando siempre.": "The agent creates and edits files without asking permission each time. Deleting and running commands still always ask.",
+ "Notificaciones": "Notifications",
+ "Te avisa cuando termina, cuando falta tu permiso o cuando se detiene por un error. Puedes limitarlo a cuando la ventana no está activa, elegir el estilo (propio, de Windows o ambos) y probarlo.": "Tells you when it finishes, when your permission is needed or when it stops because of an error. You can limit it to when the window is not active, choose the style (own, Windows or both) and test it.",
+ "El mismo control del selector de modelo, para dejarlo fijo. Solo aplica a modelos que lo soportan.": "The same control as the model selector, to keep it fixed. Only applies to models that support it.",
+ "Pega tu clave en cada proveedor. Se guardan cifradas en este equipo y puedes guardar varias por proveedor. \"Probar\" comprueba que funcione. En \"Custom\" usas cualquier servicio compatible con su URL base.": "Paste your key for each provider. They are stored encrypted on this computer and you can save several per provider. \"Test\" checks that it works. In \"Custom\" you use any service compatible with its base URL.",
+ "Escribe cuánto cuesta cada modelo (USD por millón de tokens, entrada y salida) y la app estima el costo de tus chats. Usa proveedor:* para aplicar el mismo precio a todos los modelos de un proveedor.": "Enter how much each model costs (USD per million tokens, input and output) and the app estimates the cost of your chats. Use provider:* to apply the same price to all the models of a provider.",
+ "Elige entre Ámbar (el original), OpenCode, Grafito y Nord. Cada uno cambia colores, tipografía y bordes, y todos funcionan en claro y oscuro.": "Choose between Amber (the original), OpenCode, Graphite and Nord. Each one changes colors, typography and borders, and all of them work in light and dark.",
+ "Tema": "Theme",
+ "Pon una imagen de tu equipo o de internet detrás de la interfaz. Ajusta cómo se acomoda, su opacidad, el desenfoque y el velo para que el texto siga legible, y restablece los valores cuando quieras.": "Put an image from your computer or the internet behind the interface. Adjust how it fits, its opacity, the blur and the veil so the text stays readable, and reset the values whenever you want.",
+ "Edita las reglas de permisos del proyecto abierto y deshaz el último cambio de archivos desde aquí también.": "Edit the permission rules of the open project and undo the last file change from here too.",
+ "Conecta herramientas externas. \"Añadir ejemplo\" prueba una al instante; un servidor local se lanza con un comando y uno remoto con una URL (con \"Iniciar sesión\" si pide cuenta). Cada llamada pide tu permiso, salvo que actives \"Sin preguntar\" en ese servidor.": "Connect external tools. \"Add example\" tries one instantly; a local server is launched with a command and a remote one with a URL (with \"Sign in\" if it asks for an account). Every call asks for your permission, unless you turn on \"Don't ask\" on that server.",
+ "Atajos de teclado": "Keyboard shortcuts",
+ "Enter envía, Shift+Enter salta de línea, /comando activa una skill, @archivo menciona un archivo y #herramienta una herramienta MCP. En este tutorial: Enter o → avanza, ← vuelve y Esc sale.": "Enter sends, Shift+Enter adds a line break, /command activates a skill, @file mentions a file and #tool a MCP tool. In this tutorial: Enter or → moves forward, ← goes back and Esc exits.",
+ "Final": "Finish",
+ "¡Todo listo!": "All set!",
+ "Ya conoces toda la app. Conecta un proveedor, abre un proyecto y escribe tu primer mensaje. Puedes repetir este recorrido en Configuración → General → Ver tutorial.": "You now know the whole app. Connect a provider, open a project and write your first message. You can repeat this tour in Settings → General → View tutorial.",
+ "Con \"Otro proveedor\" puedes usar, por ejemplo, https://api.groq.com/openai/v1 + tu clave, o un servidor propio.": "With \"Other provider\" you can use, for example, https://api.groq.com/openai/v1 + your key, or your own server.",
+ "Chat: «Explícame qué es una API REST».": "Chat: «Explain what a REST API is».",
+ "Proyecto: «Agrega un botón de modo oscuro a mi página».": "Project: «Add a dark mode button to my page».",
+ "Proyecto «mi-tienda» → chats «Carrito», «Pagos» y «Bug del login», cada uno con su propia conversación.": "Project «my-shop» → chats «Cart», «Payments» and «Login bug», each with its own conversation.",
+ "Bajo: «Corrige este error de ortografía».": "Low: «Fix this spelling mistake».",
+ "Alto: «Diseña la arquitectura de un sistema de pagos».": "High: «Design the architecture of a payment system».",
+ "Imagen: «¿Qué ves en esta captura de pantalla?»": "Image: «What do you see in this screenshot?»",
+ "Excel: «Resume las ventas por mes y dime cuál fue el mejor».": "Excel: «Summarize sales by month and tell me which was the best».",
+ "«Muéstrame mis proyectos con #list_projects» (el nombre exacto depende de tu servidor).": "«Show me my projects with #list_projects» (the exact name depends on your server).",
+ "Ejecutó 6 acciones · última: server.js → clic → ves cada carpeta creada, archivo escrito y comando.": "Ran 6 actions · last: server.js → click → you see every folder created, file written and command.",
+ "Prueba rápida: pulsa «Añadir ejemplo (memoria)».": "Quick test: press «Add example (memory)».",
+ "Remoto sin cuenta: https://mcp.deepwiki.com/mcp": "Remote without account: https://mcp.deepwiki.com/mcp",
+ "OpenCode: letra monoespaciada y barras de acento, cómodo para trabajar de noche.": "OpenCode: monospaced font and accent bars, comfortable for working at night.",
+ "Skill: /resumen pega aquí el texto": "Skill: /resumen paste the text here",
+ "Archivo (en proyectos): «Revisa @src/app.js y busca errores»": "File (in projects): «Review @src/app.js and look for errors»",
+ "Resume este texto en 3 puntos clave": "Summarize this text in 3 key points",
+ "Plan: «¿Cómo migro utils.js a TypeScript?» → te da el plan, no toca nada.": "Plan: «How do I migrate utils.js to TypeScript?» → gives you the plan, touches nothing.",
+ "Builder: «Migra utils.js a TypeScript» → lo hace.": "Builder: «Migrate utils.js to TypeScript» → does it.",
+ "Betatester: «Prueba el login y dime qué falla».": "Betatester: «Test the login and tell me what fails».",
+ "El agente borró un helper que sí hacía falta → pulsa Deshacer y el archivo vuelve a estar como antes.": "The agent deleted a helper that was actually needed → press Undo and the file is back as before.",
+ "No tocar .env, preguntar antes de editar package.json y trabajar libre dentro de src/.": "Don't touch .env, ask before editing package.json and work freely inside src/.",
+ "/resumen → «Resume el texto en 3 puntos y una conclusión».": "/resumen → «Summarize the text in 3 points and a conclusion».",
+ "/revisar → «Revisa el código buscando errores y mejoras».": "/revisar → «Review the code looking for errors and improvements».",
+ "Responde siempre en español, explica los cambios antes de aplicarlos y usa nombres de variables en inglés.": "Always answer in Spanish, explain the changes before applying them and use variable names in English.",
+ "Activado: «Crea un README.md» se hace sin preguntar. «Borra la carpeta tmp» sigue pidiendo tu permiso.": "On: «Create a README.md» happens without asking. «Delete the tmp folder» still asks for your permission.",
+ "Lanzas una tarea larga, cambias a otra ventana y recibes el aviso en cuanto termina o necesita tu permiso.": "You start a long task, switch to another window and get the alert as soon as it finishes or needs your permission.",
+ "Si un modelo cuesta 3 USD por millón de tokens de entrada y 15 de salida, escríbelos y verás cuánto cuesta cada chat.": "If a model costs 3 USD per million input tokens and 15 output, enter them and you will see how much each chat costs.",
+ "Una foto de tu ciudad con opacidad 40 %, desenfoque 8 y velo 30 % se ve bonita y deja el texto legible.": "A photo of your city with 40 % opacity, blur 8 and veil 30 % looks nice and keeps the text readable.",
+ "Prueba: «Explícame cómo funciona esta app».": "Try: «Explain how this app works».",
+ "O abre una carpeta y pide: «Dame un resumen de este proyecto».": "Or open a folder and ask: «Give me a summary of this project».",
+ "Aprobar ediciones solas": "Auto-approve edits",
+ "Idioma": "Language",
+ "Cambia el idioma de la interfaz: automático (según tu sistema), español o inglés. Los mensajes con datos variables pueden seguir en español.": "Changes the interface language: automatic (follows your system), Spanish or English. Messages with variable data may stay in Spanish.",
+ "Elige English y toda la pantalla cambia al instante, sin reiniciar.": "Pick English and the whole screen changes instantly, no restart needed.",
+ "Registro de errores": "Error log",
+ "Si algo falla, la app guarda el detalle en un archivo de registro. Este botón abre su carpeta; adjúntalo al reportar un problema.": "If something fails, the app saves the details in a log file. This button opens its folder; attach it when reporting a problem.",
+ "Un error inesperado aparece en pantalla → abres la carpeta y envías app.log para que lo revisen.": "An unexpected error shows up → you open the folder and send app.log so it can be reviewed."
+});

@@ -1,19 +1,22 @@
 {
   "name": "rs-agent-ai",
-  "version": "0.3.2-beta.2",
+  "version": "0.3.5-beta",
   "description": "Rs-Agent-Ai: agente de IA de escritorio multi-proveedor",
   "main": "src/main/main.js",
   "scripts": {
     "start": "electron .",
     "test": "node --test",
-    "test:coverage": "node --test --experimental-test-coverage",
-    "dist": "electron-builder",
-    "dist:dir": "electron-builder --dir",
-    "selftest": "node src/main/betatester/selftest.js"
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-lines=70 --test-coverage-functions=65",
+    "dist": "node scripts/dist.js",
+    "dist:dir": "node scripts/dist.js --dir",
+    "selftest": "node src/main/betatester/selftest.js",
+    "lint": "eslint ."
   },
   "devDependencies": {
     "electron": "^33.4.11",
     "electron-builder": "^25.1.8",
+    "eslint": "^9.39.5",
+    "globals": "^15.15.0",
     "jsdom": "^26.1.0"
   },
   "productName": "Rs-Agent-Ai",
@@ -26,7 +29,10 @@
       "!.github/**",
       "!.agente/**",
       "!docs/**",
-      "!security/**"
+      "!security/**",
+      "!.env",
+      "!.env.*",
+      "!scripts/**"
     ],
     "asarUnpack": [
       "src/main/betatester/inject.js"
@@ -70,7 +76,7 @@
   "author": "@Rs_Santi14",
   "license": "Apache-2.0",
   "engines": {
-    "node": ">=20.3"
+    "node": ">=20.12"
   },
   "allowScripts": {
     "electron@33.4.11": true

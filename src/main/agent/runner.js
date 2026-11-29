@@ -1,5 +1,5 @@
 'use strict';
-// Bucle del agente: llama al modelo, decide permisos, ejecuta herramientas y emite eventos al renderer.
+
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
@@ -73,7 +73,7 @@ function gitWarn(root, chatId) {
   });
 }
 
-// Si se pulsa Detener, la herramienta se abandona de inmediato aunque el servidor o el comando no respondan.
+
 function raceAbort(signal, fn) {
   if (signal.aborted) return Promise.reject(Object.assign(new Error('Detenido.'), { name: 'AbortError' }));
   let off;
@@ -216,7 +216,7 @@ async function runAgent(text, s) {
             }
             else if (c.name === 'fetch_url') needs = tools.isPrivateUrl(c.args.url) || !urlMentioned(history, c.args.url);
             else needs = decision === 'ask' ? true : !(decision === 'allow' || (!chatTab && s.autoEdits));
-            // /permiso-chat all: se aprueba todo sin preguntar; solo siguen bloqueadas las reglas "block" y las direcciones privadas.
+            
             if (s.autoAll === true && needs && !(c.name === 'fetch_url' && tools.isPrivateUrl(c.args.url))) { needs = false; canRemember = false; }
           }
         }

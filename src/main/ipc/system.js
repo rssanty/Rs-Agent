@@ -1,5 +1,5 @@
 'use strict';
-// IPC: fondo personalizado, descarga de recursos para el panel y apertura de enlaces.
+
 const fs = require('fs');
 const os = require('os');
 const path = require('path');

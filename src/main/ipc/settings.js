@@ -1,5 +1,5 @@
 'use strict';
-// IPC: agentes (instrucciones por proveedor), precios y skills.
+
 const fs = require('fs');
 const path = require('path');
 const { ipcMain, shell } = require('electron');

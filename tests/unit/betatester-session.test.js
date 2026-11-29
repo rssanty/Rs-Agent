@@ -1,4 +1,4 @@
-// Recorrido completo del Betatester (index + session + cdp) contra un navegador falso.
+
 const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs');
@@ -65,7 +65,7 @@ test('betatester: recorrido completo por todas las herramientas', async () => {
     assert.match(look, /Captura #\d+ \(\.agente\/screens\/\d{3}\.png\)/);
     assert.ok(fs.readdirSync(path.join(t.root, '.agente/screens')).length >= 1);
 
-    // clic, hover, arrastrar
+    
     await t.run('test_click', { item: t.item('Guardar') });
     assert.ok(t.st.cmds.some(m => m.method === 'Input.dispatchMouseEvent' && m.params.type === 'mousePressed' && m.params.x === 140 && m.params.y === 65));
     const hv = await t.run('test_hover', { item: t.item('Guardar') });
@@ -76,7 +76,7 @@ test('betatester: recorrido completo por todas las herramientas', async () => {
     assert.match(dr2, /Arrastrado de/);
     await assert.rejects(() => t.run('test_drag', { item: t.item('Guardar') }), /destino/);
 
-    // rellenar y seleccionar
+    
     const fl = await t.run('test_fill', { item: t.item('Nombre'), text: 'Ana', submit: true });
     assert.match(fl, /rellenado \(3 caracteres\) y enviado con Enter/);
     assert.ok(t.st.cmds.some(m => m.method === 'Input.insertText' || (m.method === 'Input.dispatchKeyEvent' && m.params.key === 'Enter')));
@@ -84,7 +84,7 @@ test('betatester: recorrido completo por todas las herramientas', async () => {
     assert.match(await t.run('test_select', { item: t.item('Color'), option: 'naranja' }), /Seleccionado "Naranja"/);
     await assert.rejects(() => t.run('test_select', { item: t.item('Color') }), /option/);
 
-    // subir archivos (solo dentro del proyecto)
+    
     fs.writeFileSync(path.join(t.root, 'foto.png'), 'x');
     assert.match(await t.run('test_upload', { item: t.item('Subir'), files: ['foto.png'] }), /Subí 1 archivo\(s\) por campo de archivo/);
     assert.ok(t.st.cmds.some(m => m.method === 'DOM.setFileInputFiles' && m.params.files[0] === path.join(t.root, 'foto.png')));
@@ -92,7 +92,7 @@ test('betatester: recorrido completo por todas las herramientas', async () => {
     await assert.rejects(() => t.run('test_upload', { item: t.item('Subir'), files: ['no-existe.png'] }), /No existe/);
     await assert.rejects(() => t.run('test_upload', { item: t.item('Subir') }), /files/);
 
-    // diálogo de JavaScript
+    
     await assert.rejects(() => t.run('test_dialog', { action: 'accept' }), /No hay ningún diálogo/);
     session.S.cdp.onMsg(JSON.stringify({ method: 'Page.javascriptDialogOpening', params: { type: 'alert', message: 'Hola' } }));
     assert.match(await t.run('test_look'), /diálogo de JavaScript abierto \(alert\)/);
@@ -103,7 +103,7 @@ test('betatester: recorrido completo por todas las herramientas', async () => {
     assert.ok(t.st.cmds.some(m => m.method === 'Page.handleJavaScriptDialog' && m.params.accept === false));
     session.S.cdp.dialog = null;
 
-    // tamaño, rendimiento, accesibilidad, esperas
+    
     assert.match(await t.run('test_resize', { preset: 'mobile' }), /375×667/);
     assert.ok(t.st.cmds.some(m => m.method === 'Emulation.setDeviceMetricsOverride' && m.params.width === 375 && m.params.mobile === true));
     assert.match(await t.run('test_resize', { preset: 'reset' }), /restaurado/);
@@ -123,7 +123,7 @@ test('betatester: recorrido completo por todas las herramientas', async () => {
     assert.match(await t.run('test_wait', { text: 'nunca', seconds: 1 }), /^Tiempo agotado/);
     assert.match(await t.run('test_wait', { seconds: 1 }), /^Esperé 1 s/);
 
-    // comparar pantallas
+    
     assert.match(await t.run('test_diff', { mark: true }), /Referencia guardada/);
     assert.match(await t.run('test_diff'), /Sin cambios visibles/);
     t.st.pngLevel = 40;
@@ -133,7 +133,7 @@ test('betatester: recorrido completo por todas las herramientas', async () => {
     assert.ok(fs.readdirSync(path.join(t.root, '.agente/screens')).some(f => f.startsWith('diff-')));
     t.st.pngLevel = 200;
 
-    // errores de uso
+    
     await assert.rejects(() => t.run('test_hover', {}), /item o cell/);
     await assert.rejects(() => t.run('test_fill', {}), /item o cell/);
     await assert.rejects(() => t.run('test_click', { item: 99 }), /No existe|elemento/);
@@ -168,7 +168,7 @@ test('betatester: guion grabado y reproducido', async () => {
     assert.match(bad, /✗ 3\. Esperar a que aparezca "Guardado"/);
     assert.match(bad, /test_report/);
 
-    // un elemento que ya no existe en pantalla
+    
     const f = path.join(t.root, '.agente/scripts/roto.json');
     fs.writeFileSync(f, JSON.stringify({ steps: [{ tool: 'test_click', args: { item: 1 }, text: 'Botón fantasma' }, { tool: 'test_key', args: { keys: 'tab' } }] }));
     const r1 = await t.run('test_replay', { name: 'roto' });
@@ -200,7 +200,7 @@ test('betatester: cambio de código reabre la app; varias sesiones', async () =>
     assert.match(await t.run('test_restart'), /cerrada por completo y abierta de nuevo/);
     assert.strictEqual(attaches(), 3);
 
-    // segunda app en otra sesión sin cerrar la primera
+    
     const second = await t.run('test_open', { attach: true, port: t.port, session: 'otra' });
     assert.match(second, /Guardar/);
     const list = await t.run('test_use');

@@ -1,4 +1,4 @@
-// Vistas, navegación lateral, arranque (init) y menús de la barra.
+
 const VIEWS = { home: 'vHome', chat: 'vChat', work: 'vChat', skills: 'vSkills', agent: 'vAgent', config: 'vConfig' };
 let backView = 'home';
 function go(v) {

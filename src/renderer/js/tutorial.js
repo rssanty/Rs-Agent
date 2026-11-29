@@ -1,5 +1,4 @@
-/* Tutorial de primera vez: recorrido detallado por toda la app, con animaciones y sonido.
-   Usa helpers de core.js y navigation.js (h, $, store, go, sfx, setDrawer, cfgSec). */
+
 (() => {
   const cfg = sec => () => { cfgSec = sec; go('config'); };
   const row = text => () => [...document.querySelectorAll('.cpane .setrow')].find(r => r.querySelector('strong')?.textContent.includes(text));
@@ -46,6 +45,8 @@
     { chap: 'Configuración · General', cfg: 'gen', target: row('Sonidos'), title: 'Sonidos', text: 'Pequeños avisos sonoros al aprobar, ejecutar, terminar o fallar.' },
     { chap: 'Configuración · General', cfg: 'gen', target: row('Notificaciones del sistema'), title: 'Notificaciones', text: 'Te avisa cuando termina, cuando falta tu permiso o cuando se detiene por un error. Puedes limitarlo a cuando la ventana no está activa, elegir el estilo (propio, de Windows o ambos) y probarlo.' },
     { chap: 'Configuración · General', cfg: 'gen', target: row('Esfuerzo de razonamiento'), title: 'Esfuerzo por defecto', text: 'El mismo control del selector de modelo, para dejarlo fijo. Solo aplica a modelos que lo soportan.' },
+    { chap: 'Configuración · General', cfg: 'gen', target: row('Idioma'), title: 'Idioma', text: 'Cambia el idioma de la interfaz: automático (según tu sistema), español o inglés. Los mensajes con datos variables pueden seguir en español.' },
+    { chap: 'Configuración · General', cfg: 'gen', target: row('Registro de errores'), title: 'Registro de errores', text: 'Si algo falla, la app guarda el detalle en un archivo de registro. Este botón abre su carpeta; adjúntalo al reportar un problema.' },
     { chap: 'Configuración · Proveedores', cfg: 'prov', target: '.cpane', title: 'Claves de API', text: 'Pega tu clave en cada proveedor. Se guardan cifradas en este equipo y puedes guardar varias por proveedor. "Probar" comprueba que funcione. En "Custom" usas cualquier servicio compatible con su URL base.' },
     { chap: 'Configuración · Uso y costos', cfg: 'use', target: '.cpane', title: 'Precios por modelo', text: 'Escribe cuánto cuesta cada modelo (USD por millón de tokens, entrada y salida) y la app estima el costo de tus chats. Usa proveedor:* para aplicar el mismo precio a todos los modelos de un proveedor.' },
     { chap: 'Configuración · Apariencia', cfg: 'look', target: '.stygrid', title: 'Estilo de la app', text: 'Elige entre Ámbar (el original), OpenCode, Grafito y Nord. Cada uno cambia colores, tipografía y bordes, y todos funcionan en claro y oscuro.' },
@@ -58,7 +59,7 @@
     { icon: true, confetti: true, chap: 'Final', title: '¡Todo listo!', text: 'Ya conoces toda la app. Conecta un proveedor, abre un proyecto y escribe tu primer mensaje. Puedes repetir este recorrido en Configuración → General → Ver tutorial.' }
   ];
 
-  // Ejemplos prácticos por paso: ex = texto de ejemplo; type = texto que se escribe solo en el chat (no se envía).
+  
   const EXTRA = {
     'Tus proveedores': { ex: 'Con "Otro proveedor" puedes usar, por ejemplo, https://api.groq.com/openai/v1 + tu clave, o un servidor propio.' },
     'Chat o proyecto': { ex: ['Chat: «Explícame qué es una API REST».', 'Proyecto: «Agrega un botón de modo oscuro a mi página».'] },
@@ -76,6 +77,8 @@
     'Skills': { ex: ['/resumen → «Resume el texto en 3 puntos y una conclusión».', '/revisar → «Revisa el código buscando errores y mejoras».'] },
     'Escribe tus instrucciones': { ex: 'Responde siempre en español, explica los cambios antes de aplicarlos y usa nombres de variables en inglés.' },
     'Aprobar ediciones solas': { ex: 'Activado: «Crea un README.md» se hace sin preguntar. «Borra la carpeta tmp» sigue pidiendo tu permiso.' },
+    'Idioma': { ex: 'Elige English y toda la pantalla cambia al instante, sin reiniciar.' },
+    'Registro de errores': { ex: 'Un error inesperado aparece en pantalla → abres la carpeta y envías app.log para que lo revisen.' },
     'Notificaciones': { ex: 'Lanzas una tarea larga, cambias a otra ventana y recibes el aviso en cuanto termina o necesita tu permiso.' },
     'Precios por modelo': { ex: 'Si un modelo cuesta 3 USD por millón de tokens de entrada y 15 de salida, escríbelos y verás cuánto cuesta cada chat.' },
     'Fondo personalizado': { ex: 'Una foto de tu ciudad con opacidad 40 %, desenfoque 8 y velo 30 % se ve bonita y deja el texto legible.' },

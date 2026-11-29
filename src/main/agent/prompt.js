@@ -1,5 +1,5 @@
 'use strict';
-// Prompt del sistema: instrucciones base, modo, proyecto, agentes y skills.
+
 const fs = require('fs');
 const os = require('os');
 const path = require('path');

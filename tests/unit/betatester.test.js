@@ -10,7 +10,7 @@ const ic = require('../../src/main/betatester/icons');
 const bt = require('../../src/main/betatester');
 const { tmp, rm } = require('../helpers');
 
-// ---- grid
+
 test('autoGrid: límites 4..24', () => {
   assert.deepStrictEqual(g.autoGrid(1100, 550), { cols: 10, rows: 5 });
   assert.deepStrictEqual(g.autoGrid(10, 10), { cols: 4, rows: 4 });
@@ -69,7 +69,7 @@ test('buildView: escala, celdas e ids ordenados', () => {
     { t: 'Arriba', l: 1, x: 20, y: 20, w: 40, h: 20 }
   ] });
   assert.deepStrictEqual(v.items.map(i => [i.id, i.text, i.col, i.row]), [[1, 'Arriba', 1, 1], [2, 'Abajo', 1, 4]]);
-  assert.strictEqual(v.items[0].x, 10 + 20); // región.x + centro
+  assert.strictEqual(v.items[0].x, 10 + 20); 
 });
 test('buildDomView: filtra fuera de región, prioriza no-texto y limita a 150', () => {
   const items = [{ text: 'fuera', kind: 'texto', x: 5000, y: 5, w: 10, h: 10 }, { text: 'btn', kind: 'botón', x: 10, y: 10, w: 20, h: 20 }];
@@ -94,7 +94,7 @@ test('render: encabezado, lista, truncado y vacío', () => {
   assert.match(g.render({ win, view: many, label: 'x', maxItems: 2 }), /3 más/);
 });
 
-// ---- detect
+
 const mk = (files) => { const d = tmp(); for (const [f, c] of Object.entries(files)) { fs.mkdirSync(path.dirname(path.join(d, f)), { recursive: true }); fs.writeFileSync(path.join(d, f), c); } return d; };
 test('detect: Electron', () => {
   const d = mk({ 'package.json': JSON.stringify({ devDependencies: { electron: '1' }, scripts: { start: 'electron .' } }) });
@@ -162,7 +162,7 @@ test('describe', () => {
   assert.match(det.describe({ kind: 'web', stack: 'a', evidence: ['e'], url: 'u', alternatives: [{ kind: 'console', stack: 'Z' }] }), /También parece: programa de consola \(Z\)/);
 });
 
-// ---- report
+
 test('report.write: genera markdown con errores, pasos, consola y capturas', () => {
   const d = tmp();
   try {
@@ -203,7 +203,7 @@ test('report.write: solo últimas 5 capturas', () => {
   } finally { rm(d); }
 });
 
-// ---- icons
+
 const crc = (() => { const T = []; for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; T[n] = c >>> 0; } return b => { let c = 0xffffffff; for (const x of b) c = T[(c ^ x) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }; })();
 const chunk = (type, data) => { const l = Buffer.alloc(4); l.writeUInt32BE(data.length); const td = Buffer.concat([Buffer.from(type), data]); const c = Buffer.alloc(4); c.writeUInt32BE(crc(td)); return Buffer.concat([l, td, c]); };
 function png(w, h, px, ct = 0) {
@@ -223,7 +223,7 @@ test('decodePng: gris, RGB y RGBA', () => {
 test('decodePng: entradas inválidas', () => {
   assert.strictEqual(ic.decodePng(Buffer.alloc(10)), null);
   assert.strictEqual(ic.decodePng(Buffer.alloc(100)), null);
-  const bad = png(2, 2, () => 0); bad[24] = 16; // bit depth 16 no soportado
+  const bad = png(2, 2, () => 0); bad[24] = 16; 
   assert.strictEqual(ic.decodePng(bad), null);
 });
 test('decodePng: decodifica el logo real del proyecto', () => {
@@ -257,7 +257,7 @@ test('findIcons: detecta un bloque oscuro del tamaño de un icono', () => {
   } finally { rm(d); }
 });
 
-// ---- index
+
 test('betatester: DEFS, isTool, needsApproval, describe', () => {
   assert.strictEqual(bt.DEFS.length, 25);
   assert.ok(bt.DEFS.every(d => d.name.startsWith('test_') && d.parameters.type === 'object'));

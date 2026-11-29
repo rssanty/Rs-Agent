@@ -1,4 +1,4 @@
-// Regresión de la auditoría de seguridad (AUDITORIA-SEGURIDAD.md)
+
 const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs');
@@ -46,7 +46,7 @@ test('H-11: comandos bloqueados se comparan por palabras completas', () => {
   assert.strictEqual(p.evaluate(r, 'run_command', { command: 'npm run build --silent' }, root), 'block');
   assert.strictEqual(p.evaluate(r, 'run_command', { command: 'NPM  run   build' }, root), 'block');
   assert.strictEqual(p.evaluate(r, 'run_command', { command: 'echo x && npm run build' }, root), 'block');
-  assert.strictEqual(p.evaluate(r, 'run_command', { command: 'npm run build:prod' }, root), 'block'); // R-03: sufijos de ruta/URL/script
+  assert.strictEqual(p.evaluate(r, 'run_command', { command: 'npm run build:prod' }, root), 'block'); 
   assert.strictEqual(p.evaluate(r, 'run_command', { command: 'curl http://banido/x' }, root), 'block');
   assert.strictEqual(p.evaluate(R({}, { bloquear: ['ls'] }), 'run_command', { command: 'lsof' }, root), 'default');
   assert.strictEqual(p.evaluate(R({}, { bloquear: ['del datos.txt'] }), 'run_command', { command: 'del datos.txt.bak' }, root), 'block');
@@ -145,7 +145,7 @@ test('B-07: el script temporal de comandos largos no deja residuos en %TEMP%', {
   } finally { rm(d); }
 });
 
-// ---- main.js: comprobaciones estáticas (no se puede cargar sin Electron)
+
 const walk = dir => fs.readdirSync(dir, { withFileTypes: true }).flatMap(e => (e.isDirectory() ? walk(path.join(dir, e.name)) : e.name.endsWith('.js') ? [path.join(dir, e.name)] : []));
 const mainRoot = path.join(__dirname, '../../src/main');
 const main = ['main.js', ...['core', 'ipc', 'services', 'agent', 'mcp'].flatMap(d => walk(path.join(mainRoot, d)).map(f => path.relative(mainRoot, f)))].map(f => fs.readFileSync(path.join(mainRoot, f), 'utf8')).join('\n');

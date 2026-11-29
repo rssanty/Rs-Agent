@@ -1,5 +1,5 @@
 'use strict';
-// Cliente MCP (Model Context Protocol) sin dependencias: servidores locales (stdio) y remotos (HTTP).
+
 const { spawn, execFile } = require('child_process');
 const os = require('os');
 const oauth = require('./oauth');
@@ -132,8 +132,8 @@ class Http {
   close() { if (this.sid) fetch(this.cfg.url, { method: 'DELETE', headers: this.headers() }).catch(() => {}); }
 }
 
-const servers = new Map(); // id -> { cfg, key, client, tools, status, error }
-let byName = new Map();    // nombre expuesto -> { sid, tool }
+const servers = new Map(); 
+let byName = new Map();    
 let defsCache = [];
 
 function rebuild() {
@@ -182,7 +182,7 @@ async function startServer(cfg, key) {
   rebuild();
 }
 
-// Arranca los servidores activos y detiene los demás; los que no cambiaron se conservan.
+
 async function load(list) {
   const want = new Map(list.filter(c => c.enabled).map(c => [c.id, c]));
   for (const [id, st] of [...servers]) {

@@ -1,5 +1,5 @@
 'use strict';
-// Skills: instrucciones reutilizables que se activan por chat.
+
 const fs = require('fs');
 const { skillsFile } = require('../core/paths');
 const { readJson } = require('../core/storage');

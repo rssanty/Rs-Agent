@@ -287,7 +287,7 @@ test('speedTest: ok, tps y error', async () => {
 });
 test('workingModels: filtra, ordena y reporta progreso', async () => {
   const { s, url } = await server((q, r) => {
-    let b = ''; // el cuerpo ya fue leído por el helper; se responde según modelo en reqs
+    let b = ''; 
     r.end('{}');
   });
   s.close();
@@ -321,7 +321,7 @@ test('probeModel vía workingModels: reintenta con max_completion_tokens', async
   } finally { global.fetch = orig; }
 });
 
-// ---- Gemini: firma de pensamiento (thought_signature) en las llamadas a herramientas
+
 const geminiStream = calls => sse([{ choices: [{ delta: { tool_calls: calls } }] }, '[DONE]']);
 const toolCall = (id, name, args, sig) => ({ index: 0, id, type: 'function', function: { name, arguments: JSON.stringify(args) }, ...(sig ? { extra_content: { google: { thought_signature: sig } } } : {}) });
 
@@ -372,7 +372,7 @@ test('chat: otros proveedores nunca reciben extra_content', async () => {
   } finally { global.fetch = orig; }
 });
 
-// ---- Razonamiento que hay que devolver (DeepSeek y OpenRouter) y alcance por proveedor
+
 const delta = d => ({ choices: [{ delta: d }] });
 const capture = () => { const o = { sent: null, orig: global.fetch }; global.fetch = async (u, r) => { o.sent = JSON.parse(r.body); return new Response(sse(['[DONE]']), { status: 200 }); }; return o; };
 const tool = [{ name: 'run_command', description: 'x', parameters: { type: 'object', properties: {} } }];

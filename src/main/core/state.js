@@ -1,6 +1,6 @@
 'use strict';
-// Estado mutable compartido del proceso principal (un único objeto para todos los módulos).
-const BT_TTL = 10 * 60 * 1000; // la autorización del Betatester caduca a los 10 min
+
+const BT_TTL = 10 * 60 * 1000; 
 
 const state = {
   win: null,

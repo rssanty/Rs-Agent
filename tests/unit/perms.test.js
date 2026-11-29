@@ -76,7 +76,7 @@ test('evaluate: rutas bloqueadas con glob', () => {
   assert.strictEqual(p.evaluate(r, 'read_file', { path: 'secrets/a/b' }, root), 'block');
   assert.strictEqual(p.evaluate(r, 'read_file', { path: 'k.pem' }, root), 'block');
   assert.strictEqual(p.evaluate(r, 'write_file', { path: '.env' }, root), 'block');
-  assert.strictEqual(p.evaluate(r, 'read_file', { path: 'src/k.pem' }, root), 'block'); // sin "/" = a cualquier profundidad (H-10)
+  assert.strictEqual(p.evaluate(r, 'read_file', { path: 'src/k.pem' }, root), 'block'); 
 });
 test('evaluate: lecturas permitidas, mutaciones por defecto', () => {
   const root = path.resolve('/tmp/proj');

@@ -1,4 +1,4 @@
-// Utilidades base: DOM, almacenamiento local, iconos, estado global y tema.
+
 const $ = id => document.getElementById(id);
 const store = {
   get: (k, d) => { try { const v = localStorage.getItem('rs.' + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
@@ -69,11 +69,11 @@ function setTheme(t) {
 }
 document.querySelectorAll('#themeSeg button').forEach(b => b.onclick = () => { setTheme(b.dataset.th); if (view === 'config') renderConfig(); });
 
-// Herramientas MCP mencionables con #nombre (se refresca al arrancar y al cambiar los servidores).
+
 let mentionList = [];
 const refreshMentions = async () => { try { mentionList = await api.mcpTools(); } catch { mentionList = []; } return mentionList; };
 
-// Estilos de la app: paleta, tipografía y bordes viven en styles/app.css bajo [data-style].
+
 const STYLES = [
   { id: 'ambar', name: 'Rs Agent', desc: 'Cálido, con tarjetas de cristal. El estilo original.' },
   { id: 'opencode', name: 'OpenCode', desc: 'Monoespaciado, plano y con barras de acento.' },

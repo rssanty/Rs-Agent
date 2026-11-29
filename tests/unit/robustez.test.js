@@ -1,4 +1,4 @@
-// Registro de errores, almacenamiento, anti DNS rebinding, instancia única e idioma.
+
 const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs');
@@ -16,7 +16,7 @@ const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'rob-'));
 const rm = d => fs.rmSync(d, { recursive: true, force: true });
 const src = (...p) => fs.readFileSync(path.join(__dirname, '../../src', ...p), 'utf8');
 
-// ---- registro
+
 test('log: escribe con fecha y nivel, y oculta claves y tokens', () => {
   const d = tmp();
   try {
@@ -50,7 +50,7 @@ test('log: rota al pasar de 1 MB y funciona sin carpeta', () => {
   } finally { log.init(null); rm(d); }
 });
 
-// ---- almacenamiento
+
 test('storage: cifrado local sin keyring, ida y vuelta, y compatibilidad con valores antiguos', () => {
   const d = tmp();
   try {
@@ -67,7 +67,7 @@ test('storage: cifrado local sin keyring, ida y vuelta, y compatibilidad con val
     const bad = Buffer.from(a.slice(3), 'base64'); bad[bad.length - 1] ^= 1;
     assert.throws(() => storage.dec('v2:' + bad.toString('base64')));
     assert.strictEqual(storage.dec(Buffer.from('antigua').toString('base64')), 'antigua');
-    // la misma semilla sigue valiendo después de reiniciar
+    
     storage.init(d);
     assert.strictEqual(storage.dec(a), 'sk-clave-secreta');
   } finally { rm(d); }
@@ -105,7 +105,7 @@ test('storage.readJson: guarda una copia del archivo dañado y lo registra', () 
   } finally { log.init(null); rm(d); }
 });
 
-// ---- anti DNS rebinding
+
 test('fetch_url: se conecta solo a las direcciones ya validadas (no vuelve a resolver el nombre)', async () => {
   const dns = require('dns');
   const origLookup = dns.promises.lookup, origCb = dns.lookup;
@@ -142,7 +142,7 @@ test('fetch_url: un nombre que cambia a una red privada después de validar no s
   } finally { dns.promises.lookup = orig; global.fetch = origFetch; rm(d); }
 });
 
-// ---- Betatester: el aviso dice a qué se conecta
+
 test('describe test_open: dice puerto, ventana y URL (nunca "undefined")', () => {
   assert.match(bt.describe('test_open', { attach: true, port: 9222 }), /puerto 9222/);
   assert.match(bt.describe('test_open', { attach: true, port: 9222, title: 'Mi sesión' }), /puerto 9222 \(ventana "Mi sesión"\)/);
@@ -153,7 +153,7 @@ test('describe test_open: dice puerto, ventana y URL (nunca "undefined")', () =>
   assert.match(bt.describe('test_open', { url: 'http://localhost:3000', session: 'b' }), /en http:\/\/localhost:3000 \(sesión b\)/);
 });
 
-// ---- main.js y textos (comprobaciones estáticas: no se puede cargar sin Electron)
+
 test('main.js: instancia única, registro de errores y avisos', () => {
   const m = src('main', 'main.js');
   assert.match(m, /requestSingleInstanceLock\(\)/);
@@ -182,7 +182,7 @@ test('textos de autorización del Betatester: 10 minutos, no "hasta cerrar la ap
   assert.match(src('main', 'core', 'state.js'), /BT_TTL = 10 \* 60 \* 1000/);
 });
 
-// ---- idioma
+
 function domEnv(lang) {
   class Text { constructor(v) { this.nodeType = 3; this.nodeValue = v; } }
   class El {
@@ -226,7 +226,7 @@ test('i18n: en inglés traduce textos y atributos; en español no toca nada', ()
   assert.strictEqual(e.I18N.t('Sesiones'), 'Sessions');
   assert.strictEqual(e.I18N.t('algo raro'), 'algo raro');
 
-  // vuelve al español y a inglés sin perder el original
+  
   e.mem.lang = 'es'; e.I18N.apply();
   assert.strictEqual(t1.nodeValue, 'Guardar');
   assert.strictEqual(t2.nodeValue, '  Enviar mensaje  ');
@@ -247,7 +247,7 @@ test('i18n: idioma automático según el sistema y textos que la app cambia desp
   e2.body.childNodes.push(new e2.El('span', {}, [t]));
   e2.I18N.apply();
   assert.strictEqual(t.nodeValue, 'Save');
-  t.nodeValue = 'Cancelar'; // la app pone otro texto
+  t.nodeValue = 'Cancelar'; 
   e2.I18N.apply();
   assert.strictEqual(t.nodeValue, 'Cancel');
   assert.strictEqual(domEnv('fr').I18N.tr('Guardar', 'fr'), 'Guardar');

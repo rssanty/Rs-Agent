@@ -1,5 +1,5 @@
 'use strict';
-// API keys por proveedor: lectura/escritura cifrada, orden de uso y validaciones.
+
 const fs = require('fs');
 const { PROVIDERS } = require('../agent/providers');
 const { keysFile } = require('../core/paths');
@@ -12,7 +12,7 @@ function readKeys() {
   return out;
 }
 const writeKeys = k => writeJson(keysFile(), k, 0o600);
-// Sin keyring: pasa las claves guardadas en base64 al cifrado local. Devuelve cuántas cambió.
+
 function upgradeKeys() {
   const k = readKeys();
   let n = 0;

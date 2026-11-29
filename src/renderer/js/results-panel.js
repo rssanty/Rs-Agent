@@ -1,4 +1,4 @@
-// Panel de resultados (herramientas MCP y futuras) y enrutado de acciones.
+
 let turnMcp = [], rpToken = 0, rpUrls = [], mvReady = null, thumbHook = null;
 const linkify = text => {
   const box = h('div', 'mrtext');
@@ -48,7 +48,7 @@ async function toPng(blob) {
   return new Promise((ok, no) => c.toBlob(b => (b ? ok(b) : no(new Error('No se pudo convertir'))), 'image/png'));
 }
 const extOf = m => ({ 'image/jpeg': 'jpg', 'image/svg+xml': 'svg' }[m] || (String(m).split('/')[1] || 'png'));
-// Imagen con botones Copiar y Descargar debajo. src: URL o { data, mime }.
+
 function imgBlock(src, name) {
   const sec = h('div', 'rpsec rpimgbox'), im = document.createElement('img'), bar = h('div', 'rpbar');
   const cp = h('button', 'btn', 'Copiar'), dl = h('button', 'btn', 'Descargar');
@@ -81,7 +81,7 @@ function imgBlock(src, name) {
   if (thumbHook) thumbHook(im.src);
   return sec;
 }
-// El servicio de imágenes pone su logo en la franja inferior: se pide un 7 % más de alto y se recorta esa franja.
+
 async function cropData(b64, mime) {
   const bm = await createImageBitmap(b64Blob(b64, mime || 'image/png'));
   const hh = Math.round(bm.height * 0.93), c = document.createElement('canvas');

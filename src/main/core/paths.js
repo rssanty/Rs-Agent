@@ -1,5 +1,5 @@
 'use strict';
-// Rutas de la app: recursos empaquetados y datos del usuario (userData).
+
 const { app } = require('electron');
 const path = require('path');
 

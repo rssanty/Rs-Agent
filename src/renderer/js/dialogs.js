@@ -1,4 +1,4 @@
-// Diálogos: claves, permisos y deshacer cambios.
+
 function cfgKeys(p) {
   p.append(h('h1', '', 'Atajos'), h('p', 'sub', 'Teclas del chat.'));
   const list = h('div', 'card list');

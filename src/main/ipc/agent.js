@@ -1,5 +1,5 @@
 'use strict';
-// IPC: envío de mensajes al agente, aprobaciones y parada.
+
 const { ipcMain } = require('electron');
 const state = require('../core/state');
 const { emit } = require('../core/window');
@@ -15,7 +15,7 @@ function register() {
     ctl?.abort();
     for (const r of pending.values()) r({ ok: false });
     pending.clear();
-    // Si la tarea no termina sola en 4 s, se libera para que la app no quede bloqueada.
+    
     setTimeout(() => { if (state.running && state.abort === ctl) { state.running = false; emit({ type: 'error', text: 'Detenido.' }); } }, 4000);
   });
 

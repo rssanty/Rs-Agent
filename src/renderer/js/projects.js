@@ -1,4 +1,4 @@
-// Modos de trabajo, proyectos y chats nuevos.
+
 const MODES = [
   { id: 'plan', name: 'Plan', desc: 'Solo lee y propone un plan', icon: 'list' },
   { id: 'build', name: 'Builder', desc: 'Edita archivos y ejecuta comandos', icon: 'pencil' },

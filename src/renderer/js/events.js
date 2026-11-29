@@ -1,6 +1,6 @@
-// Eventos del agente (stream, acciones, uso) y arranque.
+
 const MUTATING = ['write_file', 'edit_file', 'make_dir', 'delete_path'];
-// Al detener o terminar, las tarjetas de permiso pendientes pierden sus botones.
+
 function clearPending() {
   document.querySelectorAll('.dec').forEach(d => d.remove());
   document.querySelectorAll('.cstat').forEach(c => { if (/^Esperando aprobación/.test(c.textContent)) { c.className = 'cstat error'; c.textContent = 'Cancelado'; } });

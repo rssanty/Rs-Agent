@@ -1,4 +1,4 @@
-// Proveedores, claves y lista de modelos.
+
 async function refreshProviders() {
   providers = await api.providers();
   for (const o of $('provider').options) o.text = providers[o.value].label + (providers[o.value].hasKey ? '' : ' (sin key)');

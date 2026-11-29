@@ -1,4 +1,4 @@
-// Prueba de extremo a extremo con Electron real. Se omite si no hay Electron instalado o no hay pantalla.
+
 const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs');

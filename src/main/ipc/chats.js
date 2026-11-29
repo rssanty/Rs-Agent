@@ -1,5 +1,5 @@
 'use strict';
-// IPC: lista, apertura, borrado, renombrado y fijado de chats.
+
 const fs = require('fs');
 const path = require('path');
 const { ipcMain } = require('electron');

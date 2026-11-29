@@ -1,4 +1,4 @@
-// Vista y editor de skills.
+
 function renderSkills() {
   const v = $('vSkills');
   const top = h('div', 'vtop'), hd = h('div');

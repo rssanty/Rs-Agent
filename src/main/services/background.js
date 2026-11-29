@@ -1,5 +1,5 @@
 'use strict';
-// Imagen de fondo personalizada.
+
 const fs = require('fs');
 const path = require('path');
 const { bgDir } = require('../core/paths');

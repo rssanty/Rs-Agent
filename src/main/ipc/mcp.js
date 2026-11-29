@@ -1,5 +1,5 @@
 'use strict';
-// IPC: servidores MCP (configuración, sesión OAuth y herramientas disponibles).
+
 const { ipcMain } = require('electron');
 const mcp = require('../mcp/client');
 const oauth = require('../mcp/oauth');

@@ -1,7 +1,10 @@
 node_modules/
 dist/
 .env
-package-lock.json
 *.log
 .DS_Store
 .agente/
+
+.env
+.env.*
+src/main/services/analytics.config.json

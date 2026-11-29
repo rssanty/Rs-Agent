@@ -1,15 +1,15 @@
-// Código que corre dentro de la página (scan.js y a11y.js) ejecutado en un DOM de prueba (jsdom).
+
 const test = require('node:test');
 const assert = require('node:assert');
 const { JSDOM } = require('jsdom');
 const scan = require('../../src/main/betatester/scan');
 const a11y = require('../../src/main/betatester/a11y');
 
-// Los objetos que salen de jsdom son de otro "realm": se copian para poder compararlos.
+
 const out = v => (v === undefined ? v : JSON.parse(JSON.stringify(v)));
 
-// jsdom no calcula posiciones: cada elemento declara su caja con data-box="izq,arr,ancho,alto".
-// Tampoco da los valores por defecto de un navegador (opacity 1, background-image none): se añaden con una hoja de estilos.
+
+
 function page(html, { width = 1000, height = 700 } = {}) {
   const dom = new JSDOM('<!doctype html><html><head><title>Demo</title><style>*{opacity:1;background-image:none}</style></head><body>' + html + '</body></html>', { runScripts: 'outside-only', url: 'http://demo.test/p' });
   const w = dom.window;
@@ -121,7 +121,7 @@ test('scan: scroll vertical y componentes con shadow DOM', () => {
   assert.strictEqual(r.scrollY, 200);
 });
 
-// ---- accesibilidad
+
 const types = r => r.issues.map(i => i.type);
 
 test('a11y.audit: detecta imágenes, campos, controles, orden y repetidos', () => {

@@ -37,7 +37,7 @@ const DEFS = [
 
 const NO_APPROVAL = new Set(['test_detect', 'test_look', 'test_wait', 'test_diff', 'test_perf', 'test_a11y', 'test_use', 'test_record', 'test_console', 'test_report', 'test_close']);
 const ALWAYS_ASK = new Set(['test_open', 'test_restart', 'test_replay']);
-// Herramientas que usan la app abierta: si cambió el código, antes se reabre sola.
+
 const FRESHEN = new Set(['test_look', 'test_wait', 'test_click', 'test_hover', 'test_drag', 'test_fill', 'test_select', 'test_upload', 'test_dialog', 'test_type', 'test_key', 'test_scroll', 'test_diff', 'test_resize', 'test_perf', 'test_a11y']);
 const RECORD = new Set(['test_open', 'test_wait', 'test_click', 'test_hover', 'test_drag', 'test_fill', 'test_select', 'test_upload', 'test_dialog', 'test_type', 'test_key', 'test_scroll', 'test_resize']);
 
@@ -115,7 +115,7 @@ async function wait(a, ctx) {
   return head + '\n\n' + await session.look({}, ctx);
 }
 
-// Guarda el texto de los elementos usados (los números # cambian entre ejecuciones).
+
 function stepMeta(name, a) {
   const items = (session.S.view && session.S.view.items) || [];
   const txt = id => { const it = items.find(i => i.id === Number(id)); return it ? it.text : null; };
@@ -203,7 +203,7 @@ async function run(name, a = {}, ctx) {
   return out;
 }
 
-// Llamar cuando el agente cambia archivos del proyecto: la app abierta se cerrará y abrirá de nuevo sola.
+
 const codeChanged = p => { if (!/^[.\\/]*\.agente([\\/]|$)/.test(String(p || ''))) session.markDirty(); };
 
 module.exports = { DEFS, isTool, needsApproval, alwaysAsk, describe, run, codeChanged, shutdown: session.shutdown };

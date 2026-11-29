@@ -1,4 +1,4 @@
-// Tarjetas de acciones del agente: archivos, comandos, web y betatester, agrupadas.
+
 const EXT_COLOR = { ts: '#2B6CB0', tsx: '#2B6CB0', js: '#D9A441', jsx: '#D9A441', mjs: '#D9A441', css: '#7040C0', html: '#C2410C', json: '#4D7C0F', md: '#5C5C58', py: '#2B6CB0' };
 function badge(path) {
   const name = String(path || '').split('/').pop();

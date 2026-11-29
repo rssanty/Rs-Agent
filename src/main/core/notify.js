@@ -1,5 +1,5 @@
 'use strict';
-// Avisos: tarjeta propia (toast) y notificación del sistema.
+
 const { BrowserWindow, Notification, screen } = require('electron');
 const path = require('path');
 const state = require('./state');

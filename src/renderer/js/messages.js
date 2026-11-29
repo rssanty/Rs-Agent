@@ -1,4 +1,4 @@
-// Mensajes: Markdown ligero, mensajes del usuario (con adjuntos y menciones) y de la IA.
+
 const INLINE = /(`[^`\n]+`)|(\*\*[^*\n]+?\*\*)|(__[^_\n]+?__)|(\*[^*\s][^*\n]*?\*)|(\[[^\]\n]+\]\(https?:\/\/[^)\s]+\))|(https?:\/\/[^\s<>"')\]]+)/g;
 function mdLink(text, url) {
   const a = h('a', 'mdl', text);
@@ -72,7 +72,7 @@ function setAi(el, raw) {
   });
 }
 const MENTION_RE = /(^|\s)(#[\w.:-]+)/g;
-// Parte el texto en nodos, resaltando los #menciones que corresponden a una herramienta MCP.
+
 function mentionNodes(text) {
   const names = new Set(mentionList.flatMap(t => [t.mention, t.slug, t.serverKey + '.' + t.slug].map(x => x.toLowerCase())));
   const out = [];

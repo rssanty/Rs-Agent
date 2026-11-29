@@ -1,9 +1,9 @@
-// Traducción de la interfaz (español ↔ inglés) sin tocar cada pantalla: cambia textos y atributos
-// que coinciden exactamente con el diccionario, y vigila los cambios del DOM para traducir lo que se cree después.
+
+
 const I18N = (() => {
   const ATTRS = ['placeholder', 'title', 'aria-label'];
-  const textRec = new WeakMap(); // nodo de texto → { src, out }
-  const attrRec = new WeakMap(); // elemento → { atributo: { src, out } }
+  const textRec = new WeakMap(); 
+  const attrRec = new WeakMap(); 
   let lang = 'es', observer = null, busy = false;
 
   const dict = () => (typeof I18N_EN !== 'undefined' ? I18N_EN : {});
@@ -13,7 +13,7 @@ const I18N = (() => {
     return /^es/i.test(navigator.language || 'es') ? 'es' : 'en';
   };
 
-  // Traduce conservando los espacios de los extremos.
+  
   function tr(s, to) {
     if (to !== 'en') return s;
     const m = /^(\s*)([\s\S]*?)(\s*)$/.exec(s);
@@ -23,7 +23,7 @@ const I18N = (() => {
 
   function doText(n) {
     let rec = textRec.get(n);
-    if (!rec || n.nodeValue !== rec.out) rec = { src: n.nodeValue, out: n.nodeValue }; // texto nuevo puesto por la app
+    if (!rec || n.nodeValue !== rec.out) rec = { src: n.nodeValue, out: n.nodeValue }; 
     const out = tr(rec.src, lang);
     if (n.nodeValue !== out) n.nodeValue = out;
     rec.out = out;
@@ -50,8 +50,8 @@ const I18N = (() => {
     if (root.nodeType === 3) return doText(root);
     if (root.nodeType !== 1) return;
     if (/^(SCRIPT|STYLE)$/.test(root.tagName)) return;
-    doAttrs(root); // también el placeholder y el título de campos de texto
-    if (/^(TEXTAREA|CODE|PRE)$/.test(root.tagName)) return; // su contenido es del usuario, no de la interfaz
+    doAttrs(root); 
+    if (/^(TEXTAREA|CODE|PRE)$/.test(root.tagName)) return; 
     for (const c of root.childNodes) walk(c);
   }
 

@@ -1,5 +1,5 @@
 'use strict';
-// Servidor MCP mínimo por stdio para las pruebas (JSON-RPC por líneas).
+
 const rl = require('readline').createInterface({ input: process.stdin });
 const send = m => process.stdout.write(JSON.stringify(m) + '\n');
 const text = t => ({ content: [{ type: 'text', text: t }] });

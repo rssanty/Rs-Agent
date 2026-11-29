@@ -1,5 +1,5 @@
 'use strict';
-// Registro de todos los canales IPC (un módulo por dominio).
+
 const modules = [
   require('./workspace'),
   require('./providers'),

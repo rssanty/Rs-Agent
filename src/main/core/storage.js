@@ -1,5 +1,5 @@
 'use strict';
-// Cifrado con el almacén seguro del sistema (o, sin él, con una clave local) y lectura/escritura atómica de JSON.
+
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
@@ -10,8 +10,8 @@ const { restrict } = require('./private');
 const ss = () => { try { return require('electron').safeStorage; } catch { return undefined; } };
 const avail = () => { const s = ss(); return !!(s && s.isEncryptionAvailable && s.isEncryptionAvailable()); };
 
-// Sin keyring: AES-256-GCM con una semilla aleatoria (0600) guardada en la carpeta de datos.
-// Evita claves en texto casi plano en copias y capturas, pero no protege si alguien copia también la semilla.
+
+
 let seedDir = process.env.RSAGENT_DATA || path.join(os.homedir(), '.rs-agent-ai');
 const init = d => { seedDir = d; };
 function seed() {
@@ -48,7 +48,7 @@ function writeJson(f, data, mode) {
   if (mode && !restrict(f)) log.warn('permisos', 'No se pudo restringir el acceso a ' + f);
 }
 
-// Lee un JSON. Si está dañado, lo registra y guarda una copia para no perderlo al sobrescribirlo.
+
 function readJson(f, fallback, label) {
   let txt;
   try { txt = fs.readFileSync(f, 'utf8'); } catch (e) { if (e.code !== 'ENOENT') log.warn(label || f, e); return fallback; }
@@ -59,7 +59,7 @@ function readJson(f, fallback, label) {
   }
 }
 
-// Sin keyring, un valor antiguo (base64 sin cifrar) se vuelve a guardar cifrado con la clave local.
+
 function upgrade(v) {
   if (avail() || typeof v !== 'string' || v.startsWith('v2:')) return v;
   let plain;

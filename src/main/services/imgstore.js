@@ -1,5 +1,5 @@
 'use strict';
-// Imágenes en memoria (MCP o generadas) para mostrarlas en el panel sin pasarlas al modelo.
+
 const store = new Map();
 let seq = 0;
 function stash(data, mime, crop) {
