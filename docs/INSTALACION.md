@@ -1,6 +1,6 @@
 # Instalación de Rs-Agent-Ai
 
-<img width="400" height="370" alt="Rs-Agent-Ai" src="docs/image/icon.png">
+<img width="400" height="370" alt="Rs-Agent-Ai" src="../build/icon.png">
 
 ## Qué necesitas
 

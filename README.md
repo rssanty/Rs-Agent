@@ -1,82 +1,41 @@
-# Instalación de Rs-Agent-Ai
+# Rs-Agent-Ai
 
-<img width="400" height="370" alt="Rs-Agent-Ai" src="docs/image/icon.png">
+<img width="200" alt="Rs-Agent-Ai" src="build/icon.png">
 
-## Qué necesitas
+Agente de IA de escritorio multi-proveedor, hecho con Electron. Conversa con el modelo que prefieras, trabaja sobre carpetas de tu equipo y, en modo **Betatester**, prueba tus aplicaciones como lo haría una persona y te entrega un reporte con capturas.
 
-- Windows 10 u 11, o Linux con escritorio gráfico **X11** (o XWayland).
-- Una **clave de API** de al menos un proveedor: Claude (Anthropic), ChatGPT (OpenAI), Gemini (Google), DeepSeek, NVIDIA NIM, OpenRouter o cualquier servicio compatible con OpenAI. Se crea en la web de cada proveedor.
-- Internet para hablar con el proveedor.
+## Características
 
-## Windows
+- **Multi-proveedor:** Claude (Anthropic), ChatGPT (OpenAI), Gemini (Google), DeepSeek, NVIDIA NIM, OpenRouter o cualquier servicio compatible con OpenAI. Puedes guardar varias claves por proveedor.
+- **Tres modos de agente:**
+  - **Plan:** solo lee y propone un plan.
+  - **Builder:** edita archivos y ejecuta comandos pidiendo permiso.
+  - **Betatester:** prueba la app y reporta errores.
+- **Permisos por proyecto:** reglas en `.agente/permisos.json` para permitir, preguntar o bloquear comandos y rutas. Eliminar y ejecutar comandos siempre preguntan.
+- **Deshacer** los cambios de archivos del agente.
+- **Adjuntos:** imágenes, PDF, Word, Excel, PowerPoint, texto y código.
+- **Skills, agentes y MCP:** instrucciones reutilizables y herramientas externas (servidores locales o remotos con inicio de sesión).
+- **Betatester:** herramientas `test_*` para apps web y de escritorio (Windows y Linux/X11): ver pantalla, clic, escribir, arrastrar, diálogos, accesibilidad, rendimiento y pruebas repetibles. Más detalle en [`docs/betatester.md`](docs/betatester.md).
+- **Seguro por diseño:** `contextIsolation` activo, claves cifradas en el almacén del sistema y revisión de seguridad con PoC en [`security/`](security/REVISION.md).
 
-1. Descarga el instalador `.exe` de la página de **Releases** del proyecto y comprueba que su suma coincide con la de `SHA256SUMS.txt`.
-2. Haz doble clic en el `.exe`.
-3. Abre **Rs-Agent-Ai** desde el menú Inicio.
+## Instalación
 
-**Para que el Betatester funcione al 100 %:** no necesitas instalar nada más, pero Windows debe tener un idioma con *reconocimiento de texto* (OCR), por ejemplo español: *Configuración › Hora e idioma › Idioma y región › Agregar un idioma*. Para probar páginas web hace falta Edge o Chrome (Edge ya viene con Windows).
+Descarga el instalador desde la página de **Releases**:
 
-**Si tu antivirus pregunta algo** (Avast, por ejemplo, con la protección de carpetas): la app guarda capturas dentro de la carpeta del proyecto que estés probando. Pulsa **Permitir aplicación** o añade Rs-Agent-Ai a las excepciones.
+| Sistema | Archivo |
+|---|---|
+| Windows 10/11 | `.exe` |
+| Linux (Debian, Ubuntu, Mint…) | `.deb` |
+| Linux (cualquier distribución) | `.AppImage` |
 
-## Linux
+Los pasos completos, los requisitos del Betatester y cómo desinstalar están en [`docs/INSTALACION.md`](docs/INSTALACION.md).
 
-Elige **una** de estas dos formas.
-
-### Paquete `.deb` (Debian, Ubuntu, Mint…) — recomendado
-
-```bash
-sudo apt install ./Rs-Agent-Ai_*.deb
-```
-
-`apt` instala solo lo que el Betatester necesita (`xdotool`, `imagemagick`, `tesseract-ocr` y el idioma español). Opcional, para leer los nombres de botones e iconos de apps de escritorio y probar páginas web:
-
-```bash
-sudo apt install python3-gi gir1.2-atspi-2.0 chromium
-```
-
-### AppImage (cualquier distribución)
-
-```bash
-chmod +x Rs-Agent-Ai-*.AppImage
-./Rs-Agent-Ai-*.AppImage
-```
-
-El AppImage no puede instalar paquetes del sistema. Para usar el Betatester ejecuta una vez:
-
-```bash
-sudo apt install xdotool imagemagick tesseract-ocr tesseract-ocr-spa
-```
-
-(en otras distribuciones, busca los mismos paquetes con su gestor: `dnf`, `pacman`, `zypper`…). Si falta algo, la app te lo dice con el comando exacto.
-
-### Notas de Linux
-
-- **Wayland puro** no permite controlar ventanas de otras apps: inicia sesión con *Xorg* o usa XWayland.
-- Instala un **keyring** (`gnome-keyring` o `kwallet`) para que tus claves se guarden en el almacén seguro del sistema. Sin él, la app las cifra con una clave local, que es menos seguro, y te avisa al abrir.
-
-## Primer arranque
+## Primeros pasos
 
 1. Abre **☰ › Configuración › Proveedores** y pega tu clave de API.
 2. Elige proveedor y modelo arriba y escribe tu primer mensaje.
-3. Si quieres la interfaz en inglés: **Configuración › General › Idioma**.
 
-## Dónde guarda la app tus datos
-
-| Qué | Dónde |
-|---|---|
-| Claves de API (cifradas), chats, ajustes | Carpeta de datos de la app: `%APPDATA%\Rs-Agent-Ai` en Windows, `~/.config/Rs-Agent-Ai` en Linux |
-| Registro de errores | `logs/app.log` dentro de esa carpeta (botón **Configuración › General › Abrir registro**) |
-| Permisos, capturas y reportes de cada proyecto | Carpeta `.agente` dentro del proyecto |
-
-## Desinstalar
-
-- Windows: *Configuración › Aplicaciones* y desinstala Rs-Agent-Ai.
-- Linux: `sudo apt remove rs-agent-ai` (`.deb`) o borra el AppImage.
-- Para borrar también tus datos, elimina la carpeta de datos de la tabla anterior.
-
-## Si algo falla
-
-Mira [`GUIA-DE-USO.md`](docs/GUIA-DE-USO.md). Al pedir ayuda, adjunta el registro de errores (**Abrir registro**): oculta tus claves automáticamente.
+Guía completa: [`docs/GUIA-DE-USO.md`](docs/GUIA-DE-USO.md).
 
 ## Rs Studios AI
 
@@ -115,3 +74,40 @@ El Betatester muestra un marco azul con la etiqueta **Rs Studios AI** en la vent
 ## Betatester durante 10 minutos
 
 La autorización del Betatester dura **10 minutos** y se revoca al parar. No es "hasta cerrar la app".
+
+## Desarrollo
+
+Requisitos: Node.js 20.12 o superior (la integración continua usa Node 22).
+
+```bash
+npm install          # instala dependencias
+npm start            # abre la app con Electron
+npm test             # pruebas (node --test)
+npm run lint         # ESLint
+npm run selftest     # prueba nativa del Betatester (en Linux: xvfb-run -a npm run selftest)
+npm run dist         # crea los instaladores en dist/
+npm run dist:dir     # empaqueta sin instalador (más rápido para probar)
+```
+
+Para los instaladores, copia `.env.example` como `.env` y rellena lo que necesites (analítica y firma del `.exe`). `.env` nunca se sube a git ni entra en el instalador.
+
+En Linux, el Betatester necesita `xdotool`, `imagemagick`, `tesseract-ocr` y `tesseract-ocr-spa`.
+
+### Estructura
+
+| Carpeta | Contenido |
+|---|---|
+| `src/main/` | Proceso principal: agente, proveedores, herramientas, MCP y Betatester |
+| `src/renderer/` | Interfaz |
+| `tests/` | Pruebas unitarias, de integración y e2e |
+| `scripts/` | Utilidades de compilación |
+| `security/` | Revisión de seguridad y PoC |
+| `docs/` | Documentación |
+
+Más detalle en [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+
+## Licencia
+
+Apache-2.0. Ver [`LICENSE`](LICENSE) y [`NOTICE`](NOTICE).
+
+Autor: @Rs_Santi14
