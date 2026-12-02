@@ -1,6 +1,6 @@
 'use strict';
 
-const { app, dialog, safeStorage, shell } = require('electron');
+const { app, clipboard, dialog, safeStorage, shell } = require('electron');
 const fs = require('fs');
 const path = require('path');
 
@@ -46,6 +46,7 @@ else {
   app.whenReady().then(() => {
     if (process.platform === 'win32') app.setAppUserModelId('com.rs.agentai');
     createWindow();
+    try { require('./services/deps').notify({ dialog, clipboard, win: state.win, log }); } catch (e) { log.error('deps', e); }
     try { require('./services/analytics').ping({ app, log }); } catch (e) { log.error('analytics', e); }
     const file = oauthFile();
     oauth.init({ openExternal: u => shell.openExternal(u), read: () => JSON.parse(fs.readFileSync(file, 'utf8')), write: o => writeJson(file, o, 0o600), enc, dec });

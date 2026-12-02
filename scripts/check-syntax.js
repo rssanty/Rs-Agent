@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
 
-const root = 'C:/Users/santi/Desktop/Rs-Agent';
+const root = path.join(__dirname, '..');
 const dirs = ['src', 'tests'];
 
 for (const dir of dirs) {

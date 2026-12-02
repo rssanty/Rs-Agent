@@ -26,6 +26,7 @@ Descarga el instalador desde la página de **Releases**:
 |---|---|
 | Windows 10/11 | `.exe` |
 | Linux (Debian, Ubuntu, Mint…) | `.deb` |
+| Linux (Fedora, RHEL, openSUSE…) | `.rpm` |
 | Linux (cualquier distribución) | `.AppImage` |
 
 Los pasos completos, los requisitos del Betatester y cómo desinstalar están en [`docs/INSTALACION.md`](docs/INSTALACION.md).

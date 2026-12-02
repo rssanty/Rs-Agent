@@ -41,3 +41,14 @@ test('docs: la guía de uso nombra los modos, los ajustes y las herramientas del
   const cfg = fs.readFileSync(path.join(root, 'src/renderer/js/settings.js'), 'utf8');
   for (const s of ['General', 'Proveedores', 'Uso y costos', 'Apariencia', 'Proyectos', 'MCP', 'Atajos']) { assert.ok(cfg.includes(`'${s}'`), s); assert.ok(g.includes(`| ${s} |`), 'tabla: ' + s); }
 });
+
+test('paquete: el .rpm está en los objetivos de Linux, en el workflow y en la guía', () => {
+  const p = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
+  assert.ok(p.build.linux.target.includes('rpm'));
+  for (const pkg of ['xdotool', 'ImageMagick', 'tesseract', 'tesseract-langpack-spa']) assert.ok(p.build.rpm.depends.includes(pkg), pkg);
+  const wf = fs.readFileSync(path.join(root, '.github/workflows/release.yml'), 'utf8');
+  assert.match(wf, /dist\/\*\.rpm/);
+  assert.match(wf, /apt-get install -y rpm/);
+  const inst = fs.readFileSync(path.join(root, 'docs/INSTALACION.md'), 'utf8');
+  for (const pkg of p.build.rpm.depends.filter(x => /xdotool|ImageMagick|tesseract/.test(x))) assert.ok(inst.includes(pkg), 'INSTALACION.md: ' + pkg);
+});

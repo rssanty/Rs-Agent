@@ -20,7 +20,7 @@
 
 ## Linux
 
-Elige **una** de estas dos formas.
+Elige **una** de estas formas.
 
 ### Paquete `.deb` (Debian, Ubuntu, Mint…) — recomendado
 
@@ -32,6 +32,18 @@ sudo apt install ./Rs-Agent-Ai_*.deb
 
 ```bash
 sudo apt install python3-gi gir1.2-atspi-2.0 chromium
+```
+
+### Paquete `.rpm` (Fedora, RHEL, openSUSE…)
+
+```bash
+sudo dnf install ./Rs-Agent-Ai-*.rpm
+```
+
+`dnf` instala solo lo que el Betatester necesita (`xdotool`, `ImageMagick`, `tesseract` y el idioma español `tesseract-langpack-spa`). En Fedora la app queda en el menú de aplicaciones, sin ejecutar nada a mano. Opcional, para leer los nombres de botones e iconos de apps de escritorio:
+
+```bash
+sudo dnf install python3-gobject at-spi2-core chromium
 ```
 
 ### AppImage (cualquier distribución)
@@ -48,6 +60,10 @@ sudo apt install xdotool imagemagick tesseract-ocr tesseract-ocr-spa
 ```
 
 (en otras distribuciones, busca los mismos paquetes con su gestor: `dnf`, `pacman`, `zypper`…). Si falta algo, la app te lo dice con el comando exacto.
+
+### Aviso de dependencias
+
+Si falta algo de lo que necesita el Betatester (`xdotool`, ImageMagick, Tesseract o su idioma español), la app muestra un aviso **cada vez que la abres**, con el comando exacto para tu distribución (`apt`, `dnf`, `pacman` o `zypper`) y un botón para copiarlo. El aviso desaparece cuando instalas lo que falta. El resto de la app funciona igual mientras tanto.
 
 ### Notas de Linux
 
@@ -71,7 +87,7 @@ sudo apt install xdotool imagemagick tesseract-ocr tesseract-ocr-spa
 ## Desinstalar
 
 - Windows: *Configuración › Aplicaciones* y desinstala Rs-Agent-Ai.
-- Linux: `sudo apt remove rs-agent-ai` (`.deb`) o borra el AppImage.
+- Linux: `sudo apt remove rs-agent-ai` (`.deb`), `sudo dnf remove rs-agent-ai` (`.rpm`) o borra el AppImage.
 - Para borrar también tus datos, elimina la carpeta de datos de la tabla anterior.
 
 ## Si algo falla
