@@ -52,6 +52,10 @@
     },
     "icon": "build/icon.png",
     "rpm": {
+      "fpm": [
+        "--rpm-rpmbuild-define",
+        "_build_id_links none"
+      ],
       "depends": [
         "gtk3",
         "libnotify",
